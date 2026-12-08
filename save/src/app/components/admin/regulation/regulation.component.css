@@ -1,0 +1,363 @@
+/* =========================================================
+   TITRE DE PAGE
+========================================================= */
+
+.page-title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-right: 10px;
+  border-radius: 12px;
+  background: rgba(var(--bs-primary-rgb), 0.1);
+  color: var(--bs-primary);
+  font-size: 20px;
+}
+
+
+.section-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+
+
+/* =========================================================
+   CARTES RÈGLEMENTS
+========================================================= */
+
+.regulation-card {
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.regulation-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08) !important;
+}
+
+.regulation-header {
+  background: #fff;
+  padding: 1.25rem 1.25rem 0.75rem;
+}
+
+.regulation-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--bs-primary-rgb), 0.1);
+  color: var(--bs-primary);
+  font-size: 20px;
+}
+
+.regulation-card .card-body {
+  padding: 1.25rem;
+}
+
+.regulation-card .card-footer {
+  padding: 0 1.25rem 1.25rem;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.description-box {
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 1px solid #edf0f2;
+  min-height: 120px;
+}
+
+.description-title {
+  color: var(--bs-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.description-text {
+  color: #6c757d;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+
+/* =========================================================
+   DATES
+========================================================= */
+
+.regulation-dates {
+  color: #6c757d;
+  font-size: 0.82rem;
+}
+
+.date-item {
+  display: flex;
+  align-items: center;
+}
+
+.date-item strong {
+  color: #495057;
+  margin-left: 3px;
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.action-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+
+/* =========================================================
+   ÉTAT VIDE
+========================================================= */
+
+.empty-regulation {
+  border: 1px dashed #dee2e6;
+  border-radius: 12px;
+  background: #fafbfc;
+}
+
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--bs-primary-rgb), 0.1);
+  color: var(--bs-primary);
+  font-size: 26px;
+}
+
+/* =========================================================
+   SUPRRESSION
+========================================================= */
+
+.delete-warning-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff8e6;
+  color: #997404;
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   MODALES
+========================================================= */
+
+.modal-content {
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+  padding: 1rem 1.25rem;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  padding: 1rem 1.25rem;
+}
+
+.modal-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.15);
+  color: inherit;
+  font-size: 18px;
+}
+
+
+/* =========================================================
+   FORMULAIRES
+========================================================= */
+
+.form-section-title {
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #343a40;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.form-label {
+  color: #343a40;
+  margin-bottom: 0.5rem;
+}
+
+.form-icon-wrapper {
+  min-width: 46px;
+  justify-content: center;
+  background: #f8f9fa;
+  color: #6c757d;
+  border-color: #dee2e6;
+}
+
+.input-group .form-control,
+.input-group .form-select {
+  min-height: 42px;
+}
+
+textarea.form-control {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.1);
+}
+
+
+/* =========================================================
+   SUCCÈS
+========================================================= */
+
+.success-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--bs-success-rgb), 0.1);
+  color: var(--bs-success);
+}
+
+.success-state-icon {
+  width: 64px;
+  height: 64px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--bs-success-rgb), 0.1);
+  color: var(--bs-success);
+  font-size: 30px;
+}
+
+
+/* =========================================================
+   AVERTISSEMENT / SUPPRESSION
+========================================================= */
+
+.warning-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--bs-warning-rgb), 0.12);
+  color: var(--bs-warning);
+}
+
+.danger-confirmation-icon {
+  width: 64px;
+  height: 64px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--bs-danger-rgb), 0.1);
+  color: var(--bs-danger);
+  font-size: 26px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 767.98px) {
+
+  .container-fluid {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 1rem;
+  }
+
+  .card-header .btn {
+    width: 100%;
+  }
+
+  .regulation-header {
+    padding: 1rem;
+  }
+
+  .regulation-card .card-body {
+    padding: 1rem;
+  }
+
+  .regulation-card .card-footer {
+    padding: 0 1rem 1rem;
+  }
+
+  .regulation-dates {
+    width: 100%;
+  }
+
+  .regulation-actions {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .modal-body {
+    padding: 1rem;
+  }
+
+  .modal-dialog {
+    margin: 0.75rem;
+  }
+
+}

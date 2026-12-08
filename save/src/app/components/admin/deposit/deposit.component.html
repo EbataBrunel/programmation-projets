@@ -1,0 +1,1640 @@
+<div class="container-fluid px-4">
+
+  <!-- ========================================================= -->
+  <!-- PAGE HEADER -->
+  <!-- ========================================================= -->
+
+  <h2
+    class="mt-4 {{ setting.textColor }}"
+    *ngIf="setting$ | async as setting">
+    <span class="page-title-icon">
+      <i class="fa fa-rocket me-2"></i>
+    </span>
+    Dépôts
+  </h2>
+
+  <ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item">
+      <a routerLink="/dashboard" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <i class="fa fa-home me-1"></i>
+        Tableau de bord
+      </a>
+    </li>
+
+    <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+      <i class="fa fa-rocket me-1"></i>
+      Dépôts
+    </li>
+  </ol>
+
+
+  <!-- ========================================================= -->
+  <!-- DEPOT MANAGEMENT -->
+  <!-- ========================================================= -->
+
+  <div class="card mb-4 shadow-sm border-0">
+
+    <!-- HEADER -->
+    <div class="card-header page-card-header">
+
+      <div class="d-flex align-items-center">
+
+        <div class="page-header-icon">
+          <i class="fa fa-rocket"></i>
+        </div>
+
+        <div>
+          <h5 class="mb-0 fw-semibold">
+            Gestion des dépôts
+          </h5>
+
+          <small class="text-muted">
+            Consultez et gérez les dépôts des clients
+          </small>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- BODY -->
+    <div class="card-body">
+
+      <!-- ADD BUTTON -->
+      <div class="d-flex justify-content-end mb-3">
+
+        <button
+          type="button"
+          class="btn btn-primary btn-sm shadow-sm"
+          (click)="openAddModal()">
+
+          <i class="fa fa-plus-circle me-2"></i>
+          Ajouter un dépôt
+
+        </button>
+
+      </div>
+
+
+      <!-- ======================================================= -->
+      <!-- DEPOSITS TABLE -->
+      <!-- ======================================================= -->
+
+      <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+          <div class="table-responsive">
+
+            <table
+              id="datatablesSimple"
+              class="table table-hover align-middle mb-0">
+
+              <thead class="table-light">
+
+                <tr>
+
+                  <th>
+                    <i class="fa fa-user me-1"></i>
+                    CLIENT
+                  </th>
+
+                  <th>
+                    <i class="fa fa-database me-1"></i>
+                    NOMBRE CARTES
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fa fa-cogs me-1"></i>
+                    ACTION
+                  </th>
+
+                </tr>
+
+              </thead>
+
+              <tbody></tbody>
+
+            </table>
+
+          </div>
+
+          <br>
+
+          <button
+            *ngIf="isSupAdmin$ | async"
+            type="button"
+            class="btn btn-success btn-sm shadow-sm"
+            (click)="openAllHistoryModal()">
+
+            <i class="fa fa-history me-2"></i>
+            Historique
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- CARDS LIST MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="cardsModal"
+    tabindex="-1"
+    aria-labelledby="cardsModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered  modal-dialog-scrollable modal-xl">
+
+      <div class="modal-content">
+
+        <!-- HEADER -->
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-credit-card"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title mb-0 {{ setting.textColor }}"
+                id="cardsModalLabel">
+
+                Liste des cartes
+
+              </h4>
+
+              <small class="{{ setting.textColor }} opacity-75">
+                Cartes associées au client
+              </small>
+
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+        <div class="modal-body">
+
+          <!-- CUSTOMER SUMMARY -->
+          <div class="information-card mb-4">
+
+            <div class="information-card-icon">
+              <i class="fa fa-user"></i>
+            </div>
+
+            <div class="information-card-content">
+
+              <span class="information-label">
+                CLIENT
+              </span>
+
+              <strong class="information-value">
+                {{ customerName }}
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <!-- TABLE -->
+          <div class="table-responsive">
+
+            <table
+              id="cardsTable"
+              class="table table-hover align-middle">
+
+              <thead class="table-light">
+
+                <tr>
+
+                  <th class="text-center">
+                    <i class="fa fa-credit-card me-1"></i>
+                    NUMERO
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fas fa-money-bill-wave me-1"></i>
+                    MONTANT
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fas fa-money-bill-wave me-1"></i>
+                    AUTORISE
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fas fa-money-bill-wave me-1"></i>
+                    TOTAL
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fas fa-money-bill-wave me-1"></i>
+                    RETRAIT
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fa fa-clock me-1"></i>
+                    FIN
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fa fa-lock me-1"></i>
+                    CLÔTURE
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fa fa-cogs me-1"></i>
+                    ACTION
+                  </th>
+
+                </tr>
+
+              </thead>
+
+              <tbody></tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- DEPOSITS LIST MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="depositsModal"
+    tabindex="-1"
+    aria-labelledby="depositsModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+      <div class="modal-content">
+
+        <!-- HEADER -->
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-list-alt"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title mb-0 {{ setting.textColor }}"
+                id="depositsModalLabel">
+
+                Liste des dépôts
+
+              </h4>
+
+              <small class="{{ setting.textColor }} opacity-75">
+                Historique des dépôts de la carte
+              </small>
+
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+        <div class="modal-body">
+
+
+          <!-- =================================================== -->
+          <!-- CARD SUMMARY -->
+          <!-- =================================================== -->
+
+          <div class="card-summary mb-4">
+
+            <!-- CUSTOMER SUMMARY -->
+            <div class="text-center">
+                <h4><i class="fa fa-user-plus"></i> {{ customerName }}</h4>
+              </div>
+            <hr>
+            <div class="card-summary-top">
+
+              <div class="card-summary-icon">
+                <i class="fa fa-credit-card"></i>
+              </div>
+
+              <div class="card-summary-info">
+
+                <span class="summary-label">
+                  CARTE
+                </span>
+
+                <strong class="summary-card-number">
+                  {{ cardNum }}
+                </strong>
+
+              </div>
+
+
+              <!-- STATUS -->
+
+              <span
+                *ngIf="closed"
+                class="status-badge status-closed">
+
+                <i class="fa fa-lock me-1"></i>
+                Clôturée
+
+              </span>
+
+
+              <span
+                *ngIf="!closed"
+                class="status-badge status-active">
+
+                <i class="fa fa-hourglass-half me-1"></i>
+                En cours
+
+              </span>
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- AMOUNT -->
+
+            <div class="amount-summary">
+
+              <div class="amount-summary-icon">
+                <i class="fas fa-money-bill-wave"></i>
+              </div>
+
+              <div>
+
+                <span class="summary-label">
+                  MONTANT
+
+                  <span *ngIf="setting$ | async as setting">
+                    ({{ setting.currency }})
+                  </span>
+                </span>
+
+                <strong class="amount-value">
+                  {{ amount }}
+                </strong>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- =================================================== -->
+          <!-- DEPOSITS TABLE -->
+          <!-- =================================================== -->
+
+          <div class="table-responsive">
+
+            <table
+              id="depositsTable"
+              class="table table-hover align-middle">
+
+              <thead class="table-light">
+                <tr>
+
+                  <th class="text-center">
+                    <i class="fas fa-money-bill-wave me-1"></i>
+                    MONTANT
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fa fa-calendar me-1"></i>
+                    DATE
+                  </th>
+
+                  <th>
+                    <i class="fa fa-user me-1"></i>
+                    ADMIN
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fa fa-cogs me-1"></i>
+                    ACTIONS
+                  </th>
+
+                </tr>
+              </thead>
+
+              <tbody></tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- ADD DEPOSIT MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="addDepositModal"
+    tabindex="-1"
+    aria-labelledby="addDepositModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content">
+
+        <!-- HEADER -->
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-plus"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title mb-0 {{ setting.textColor }}"
+                id="addDepositModalLabel">
+
+                Ajouter un dépôt
+
+              </h4>
+
+              <small class="{{ setting.textColor }} opacity-75">
+                Enregistrer un nouveau dépôt
+              </small>
+
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+        <div class="modal-body">
+
+          <form
+            [formGroup]="depositForm"
+            (ngSubmit)="addDeposit()"
+            autocomplete="off">
+
+
+            <!-- ================================================= -->
+            <!-- CLIENT -->
+            <!-- ================================================= -->
+
+            <div class="form-field mb-3">
+
+              <label
+                for="customerId"
+                class="form-label custom-form-label">
+
+                <i class="fa fa-user text-primary me-2"></i>
+                Client
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-user input-icon"></i>
+
+                <select
+                  [value]="customerId"
+                  id="customerId"
+                  class="form-select custom-form-control"
+                  (change)="onCustomerChange($event)"
+                  [class.is-invalid]="customerId === null && submitted">
+
+                  <option
+                    value="null"
+                    selected
+                    disabled>
+
+                    -- Sélectionnez un client --
+
+                  </option>
+
+                  <option
+                    [value]="customer.id"
+                    *ngFor="let customer of countCardsByCustomer">
+
+                    {{ customer.customerLastName | uppercase }}
+                    {{ customer.customerFirstName | titlecase }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <!-- ERROR -->
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="customerId === null && submitted">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+                Le client est obligatoire.
+
+              </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- CARD -->
+            <!-- ================================================= -->
+
+            <div
+              class="form-field mb-3"
+              *ngIf="customerId">
+
+              <label
+                for="addCardId"
+                class="form-label custom-form-label">
+
+                <i class="fa fa-credit-card text-primary me-2"></i>
+                Carte
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-credit-card input-icon"></i>
+
+                <select
+                  formControlName="cardId"
+                  name="cardId"
+                  id="addCardId"
+                  class="form-select custom-form-control"
+                  [class.is-invalid]="
+                    depositForm.get('cardId')?.invalid &&
+                    depositForm.get('cardId')?.touched
+                  ">
+
+                  <option
+                    [ngValue]="null"
+                    disabled>
+
+                    -- Sélectionnez une carte --
+
+                  </option>
+
+                  <option
+                    [value]="card.id"
+                    *ngFor="let card of cards">
+
+                    {{ card.number }} → {{ card.amount }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <!-- ERROR -->
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="
+                  depositForm.get('cardId')?.hasError('required') &&
+                  depositForm.get('cardId')?.touched
+                ">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+                La carte est obligatoire.
+
+              </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- AMOUNT -->
+            <!-- ================================================= -->
+
+            <div class="form-field mb-3">
+
+              <label
+                for="addAmount"
+                class="form-label custom-form-label">
+
+                <i class="fas fa-money-bill-wave text-primary me-2"></i>
+                Montant
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fas fa-money-bill-wave input-icon"></i>
+
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  formControlName="amount"
+                  name="amount"
+                  id="addAmount"
+                  class="form-control custom-form-control"
+                  placeholder="Ex. 5000"
+                  [class.is-invalid]="
+                    depositForm.get('amount')?.invalid &&
+                    depositForm.get('amount')?.touched
+                  ">
+
+              </div>
+
+
+              <!-- REQUIRED -->
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="
+                  depositForm.get('amount')?.hasError('required') &&
+                  depositForm.get('amount')?.touched
+                ">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+                Le montant est obligatoire.
+
+              </div>
+
+
+              <!-- MIN -->
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="
+                  depositForm.get('amount')?.hasError('min') &&
+                  depositForm.get('amount')?.touched
+                ">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+                Le montant doit être supérieur ou égal à 0.
+
+              </div>
+
+
+              <!-- SERVER ERROR -->
+
+              <div
+                *ngIf="errorMessage"
+                class="form-error-message">
+
+                <i class="fa fa-exclamation-triangle me-2"></i>
+
+                {{ errorMessage }}
+
+              </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- FORM SUMMARY -->
+            <!-- ================================================= -->
+
+            <div class="form-information-box">
+
+              <i class="fa fa-info-circle"></i>
+
+              <span>
+                Vérifiez les informations avant d'enregistrer
+                le dépôt.
+              </span>
+
+            </div>
+
+
+            <hr class="my-4">
+
+
+            <!-- ================================================= -->
+            <!-- ACTIONS -->
+            <!-- ================================================= -->
+
+            <div class="d-flex justify-content-end gap-2">
+
+              <button
+                type="button"
+                class="btn btn-light btn-sm"
+                data-bs-dismiss="modal">
+
+                <i class="fa fa-times me-1"></i>
+                Annuler
+
+              </button>
+
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-sm"
+                [disabled]="depositForm.invalid || customerId === null">
+
+                <i class="fa fa-check me-1"></i>
+                Enregistrer le dépôt
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- UPDATE DEPOSIT MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="updateDepositModal"
+    tabindex="-1"
+    aria-labelledby="updateDepositModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content">
+
+        <!-- HEADER -->
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-pencil"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title mb-0 {{ setting.textColor }}"
+                id="updateDepositModalLabel">
+
+                Modifier le dépôt
+
+              </h4>
+
+              <small class="{{ setting.textColor }} opacity-75">
+                Modifier les informations du dépôt
+              </small>
+
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+        <div class="modal-body">
+
+          <form
+            [formGroup]="depositForm"
+            (ngSubmit)="updDeposit()"
+            autocomplete="off">
+
+
+            <!-- ================================================= -->
+            <!-- CLIENT -->
+            <!-- ================================================= -->
+
+            <div class="form-field mb-3">
+
+              <label
+                for="customerId"
+                class="form-label custom-form-label">
+
+                <i class="fa fa-user text-primary me-2"></i>
+                Client
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-user input-icon"></i>
+
+                <select
+                  [value]="customerId"
+                  id="customerId"
+                  class="form-select custom-form-control"
+                  (change)="onCustomerChange($event)"
+                  required>
+
+                  <option
+                    [value]="customer.id"
+                    *ngFor="let customer of countCardsByCustomer">
+
+                    {{ customer.customerLastName | uppercase }}
+                    {{ customer.customerFirstName | titlecase }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- CARD -->
+            <!-- ================================================= -->
+
+            <div
+              class="form-field mb-3"
+              *ngIf="customerId">
+
+              <label
+                for="updateCardId"
+                class="form-label custom-form-label">
+
+                <i class="fa fa-credit-card text-primary me-2"></i>
+                Carte
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-credit-card input-icon"></i>
+
+                <select
+                  formControlName="cardId"
+                  name="cardId"
+                  id="updateCardId"
+                  class="form-select custom-form-control"
+                  [class.is-invalid]="
+                    depositForm.get('cardId')?.invalid &&
+                    depositForm.get('cardId')?.touched
+                  ">
+
+                  <option
+                    [ngValue]="null"
+                    disabled>
+
+                    -- Sélectionnez une carte --
+
+                  </option>
+
+                  <option
+                    [ngValue]="card.id"
+                    *ngFor="let card of cards">
+
+                    {{ card.number }} → {{ card.amount }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="
+                  depositForm.get('cardId')?.hasError('required') &&
+                  depositForm.get('cardId')?.touched
+                ">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+                La carte est obligatoire.
+
+              </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- AMOUNT -->
+            <!-- ================================================= -->
+
+            <div class="form-field mb-3">
+
+              <label
+                for="updateAmount"
+                class="form-label custom-form-label">
+
+                <i class="fas fa-money-bill-wave text-primary me-2"></i>
+                Montant
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-money-bill-wave input-icon"></i>
+
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  formControlName="amount"
+                  name="amount"
+                  id="updateAmount"
+                  class="form-control custom-form-control"
+                  placeholder="Ex. 5000"
+                  [class.is-invalid]="
+                    depositForm.get('amount')?.invalid &&
+                    depositForm.get('amount')?.touched
+                  ">
+
+              </div>
+
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="
+                  depositForm.get('amount')?.hasError('required') &&
+                  depositForm.get('amount')?.touched
+                ">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+                Le montant est obligatoire.
+
+              </div>
+
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="
+                  depositForm.get('amount')?.hasError('min') &&
+                  depositForm.get('amount')?.touched
+                ">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+                Le montant doit être supérieur ou égal à 0.
+
+              </div>
+
+
+              <div
+                *ngIf="errorMessage"
+                class="form-error-message">
+
+                <i class="fa fa-exclamation-triangle me-2"></i>
+
+                {{ errorMessage }}
+
+              </div>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="form-information-box">
+
+              <i class="fa fa-info-circle"></i>
+
+              <span>
+                Vérifiez les informations avant de confirmer
+                la modification.
+              </span>
+
+            </div>
+
+
+            <hr class="my-4">
+
+
+            <!-- ACTIONS -->
+
+            <div class="d-flex justify-content-end gap-2">
+
+              <button
+                type="button"
+                class="btn btn-light btn-sm"
+                data-bs-dismiss="modal">
+
+                <i class="fa fa-times me-1"></i>
+                Annuler
+
+              </button>
+
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-sm"
+                [disabled]="depositForm.invalid">
+
+                <i class="fa fa-check me-1"></i>
+                Enregistrer les modifications
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- DELETE DEPOSIT MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="deleteModal"
+    tabindex="-1"
+    aria-labelledby="deleteModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content">
+
+        <!-- HEADER -->
+        <div class="modal-header delete-modal-header">
+
+          <div class="modal-title-wrapper">
+
+            <div class="delete-header-icon">
+              <i class="fa fa-trash"></i>
+            </div>
+
+            <h5
+              class="modal-title mb-0"
+              id="deleteModalLabel">
+
+              Supprimer le dépôt
+
+            </h5>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+        <div class="modal-body delete-modal-body">
+
+          <div class="delete-warning-icon">
+
+            <i class="fa fa-trash"></i>
+
+          </div>
+
+
+          <h5 class="text-center fw-bold mb-2">
+            Confirmer la suppression
+          </h5>
+
+
+          <p class="text-center text-muted mb-0">
+
+            Voulez-vous vraiment supprimer ce dépôt ?
+
+          </p>
+
+
+          <div class="delete-warning-box mt-3">
+
+            <i class="fa fa-exclamation-triangle"></i>
+
+            <span>
+              Cette opération est irréversible.
+            </span>
+
+          </div>
+
+          <div
+                *ngIf="errorMessage"
+                class="form-error-message">
+
+                <i class="fa fa-exclamation-triangle me-2"></i>
+
+                {{ errorMessage }}
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-light btn-sm"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Annuler
+
+          </button>
+
+
+          <button
+            type="button"
+            class="btn btn-danger btn-sm"
+            *ngIf="selectedDeposit"
+            (click)="deleteContribution(selectedDeposit?.publicId)">
+
+            <i class="fa fa-trash me-1"></i>
+            Supprimer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- SUCCESS / INFORMATION MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="infoModal"
+    tabindex="-1"
+    aria-labelledby="infoModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content success-modal">
+
+        <!-- HEADER -->
+        <div class="modal-header success-modal-header">
+
+          <div class="modal-title-wrapper">
+
+            <div class="success-header-icon">
+              <i class="fa fa-check-circle"></i>
+            </div>
+
+            <h5
+              class="modal-title mb-0"
+              id="infoModalLabel">
+
+              Opération réussie
+
+            </h5>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+        <div class="modal-body text-center py-4">
+
+          <div class="success-icon-large">
+
+            <i class="fa fa-check"></i>
+
+          </div>
+
+
+          <div *ngIf="statusInfo">
+
+            <h5 class="fw-bold text-success mt-3">
+              Dépôt enregistré !
+            </h5>
+
+            <p class="text-muted mb-0">
+              Le dépôt a été enregistré avec succès.
+            </p>
+
+          </div>
+
+
+          <div *ngIf="!statusInfo">
+
+            <h5 class="fw-bold text-success mt-3">
+              Dépôt modifié !
+            </h5>
+
+            <p class="text-muted mb-0">
+              Le dépôt a été modifié avec succès.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="modal-footer justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-success btn-sm px-4"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-check me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+<!-- ========================================================= -->
+<!-- DEPOSIT HISTORY MODAL -->
+<!-- ========================================================= -->
+
+<div
+  class="modal fade"
+  id="depositHistoryModal"
+  tabindex="-1"
+  aria-labelledby="depositHistoryModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+
+      <!-- HEADER -->
+      <div
+        *ngIf="setting$ | async as setting"
+        class="modal-header {{ setting.bodyTheme }}">
+
+        <div class="modal-title-wrapper">
+          <div class="modal-header-icon">
+            <i class="fa fa-history"></i>
+          </div>
+
+          <div>
+            <h4
+              class="modal-title mb-0 {{ setting.textColor }}"
+              id="depositHistoryModalLabel">
+              Historique du dépôt
+            </h4>
+
+            <small class="{{ setting.textColor }} opacity-75">
+              Consultez toutes les modifications effectuées
+            </small>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body">
+
+        <!-- SUMMARY -->
+        <div class="history-summary-card mb-4">
+
+            <!-- ICON -->
+            <div class="history-summary-icon">
+              <i class="fas fa-database"></i>
+            </div>
+
+            <!-- OPERATIONS COUNT -->
+            <div class="flex-grow-1">
+              <span class="history-summary-label">
+                Nombre d'opérations enregistrées
+              </span>
+
+              <h4 class="history-summary-value mb-0">
+                {{ depositHistory.length }}
+              </h4>
+            </div>
+
+            <!-- STATUS -->
+            <div class="history-summary-status">
+              <i class="fas fa-check-circle me-1"></i>
+              Historique disponible
+            </div>
+
+        </div>
+
+        <!-- DEPOSIT SUMMARY -->
+        <div class="information-card mb-4" *ngIf="selectedDeposit">
+          <div class="information-card-icon">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+
+          <div class="information-card-content">
+            <span class="information-label">DÉPÔT</span>
+            <strong class="information-value">
+              {{ selectedDeposit?.publicId }}
+            </strong>
+            <div class="text-muted small mt-1">
+              Montant actuel :
+              {{ selectedDeposit?.amount ?? '—' }}
+            </div>
+          </div>
+        </div>
+
+        <!-- LOADING -->
+        <div
+          *ngIf="historyLoading"
+          class="text-center py-5">
+
+          <div
+            class="spinner-border text-primary"
+            role="status">
+          </div>
+
+          <p class="text-muted mt-3 mb-0">
+            Chargement de l'historique...
+          </p>
+        </div>
+
+        <!-- ERROR -->
+        <div
+          *ngIf="!historyLoading && historyError"
+          class="alert alert-danger">
+
+          <i class="fa fa-exclamation-circle me-2"></i>
+          {{ historyError }}
+        </div>
+
+        <!-- HISTORY TABLE -->
+        <div
+          *ngIf="!historyLoading && !historyError"
+          class="table-responsive">
+
+          <table
+            class="table table-hover table-bordered align-middle">
+
+            <thead class="table-light">
+              <tr>
+                <th><i class="fa fa-calendar"></i> DATE</th>
+                <th><i class="fa fa-cogs"></i> OPERATION</th>
+                <th><i class="fa fa-money-bill-wave"></i> ANCIEN MONTANT</th>
+                <th><i class="fa fa-money-bill-wave"></i> NOUVEAU MONTANT</th>
+                <th><i class="fa fa-credit-card"></i> ANCIENNE CARTE</th>
+                <th><i class="fa fa-credit-card"></i> NOUVELLE CARTE</th>
+                <th><i class="fa fa-user"></i> ADMIN RESPONSABLE</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let item of depositHistory">
+
+                <td>
+                  <div class="history-date">
+                        <i class="far fa-calendar-alt"></i>
+
+                        <div>
+                          <span class="history-date-main">
+                            {{ item.changedAt | date:'dd/MM/yyyy' }}
+                          </span>
+
+                          <small class="history-date-time">
+                            {{ item.changedAt | date:'HH:mm' }}
+                          </small>
+                        </div>
+                  </div>
+                </td>
+
+                <td>
+                  <span
+                    class="badge"
+                    [ngClass]="{
+                      'bg-success': item.operation === 'CREATE',
+                      'bg-primary': item.operation === 'UPDATE',
+                      'bg-danger': item.operation === 'DELETE'
+                    }">
+
+                    <i
+                          class="fas"
+                          [ngClass]="{
+                            'fa-plus-circle': item.operation === 'CREATE',
+                            'fa-edit': item.operation === 'UPDATE',
+                            'fa-trash-alt': item.operation === 'DELETE'
+                          }">
+                    </i>
+
+                    {{ item.operation }}
+                  </span>
+                </td>
+
+                <td class="text-end">
+                  {{ item.amountBefore ?? '—' }}
+                </td>
+
+                <td class="text-end">
+                  {{ item.amountAfter ?? '—' }}
+                </td>
+
+                <td>
+                  {{ item.cardNumBefore ?? '—' }}
+                </td>
+
+                <td>
+                  {{ item.cardNumAfter ?? '—' }}
+                </td>
+
+                <td>
+                  <div class="history-admin">
+                    <div class="history-admin-icon">
+                      <i class="fas fa-user-shield"></i>
+                    </div>
+                    <span>
+                    {{ item.changedByUserName ?? '—' }}
+                    </span>
+                  </div>
+                </td>
+
+              </tr>
+
+              <tr *ngIf="depositHistory.length === 0">
+                <td colspan="7" class="text-center py-4">
+                  <i class="fa fa-info-circle me-2 text-muted"></i>
+                  Aucun historique disponible pour ce dépôt.
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          data-bs-dismiss="modal">
+
+          <i class="fa fa-times me-1"></i>
+          Fermer
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+

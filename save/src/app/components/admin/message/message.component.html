@@ -1,0 +1,615 @@
+<div class="container-fluid px-4">
+
+  <!-- =========================
+       EN-TÊTE
+  ========================== -->
+  <div class="page-heading">
+
+    <h1
+      class="mt-4 mb-2 fw-bold"
+      *ngIf="setting$ | async as setting"
+      [ngClass]="setting.textColor">
+
+      <span class="page-title-icon">
+        <i class="fa fa-comments me-2"></i>
+      </span>
+      Discussion
+
+    </h1>
+
+    <ol class="breadcrumb mb-4">
+
+      <li class="breadcrumb-item">
+        <a routerLink="/dashboard" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+          <i class="fa fa-home me-1"></i>
+          Tableau de bord
+        </a>
+      </li>
+
+      <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <i class="fas fa-comments me-1"></i>
+        Messages
+      </li>
+
+    </ol>
+
+  </div>
+
+
+  <!-- =========================
+       CARTE PRINCIPALE
+  ========================== -->
+  <div class="card border-0 shadow-sm mb-4 messaging-card">
+
+    <div class="card-header messaging-header border-0">
+
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+
+        <div class="d-flex align-items-center">
+
+          <div class="header-icon me-3">
+            <i class="fa fa-envelope"></i>
+          </div>
+
+          <div>
+
+            <h4 class="mb-1 fw-bold">
+              Messages
+            </h4>
+
+            <p class="text-muted mb-0">
+              Consultez vos conversations et échangez avec les membres.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- Nouveau message -->
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="openUserModal()">
+
+          <i class="fa fa-plus me-2"></i>
+          Nouveau message
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+      <!-- =========================
+           LISTE DES CONVERSATIONS
+      ========================== -->
+      <div class="conversation-wrapper">
+
+        <div
+          class="conversation-list"
+          *ngIf="conversations && conversations.length > 0">
+
+          <div
+            class="conversation-item"
+            *ngFor="let conversation of conversations"
+            (click)="openConversation(conversation)">
+
+            <!-- Checkbox -->
+            <div class="conversation-check">
+
+              <input
+                type="checkbox"
+                class="form-check-input"
+                (click)="$event.stopPropagation()">
+
+            </div>
+
+
+            <!-- Nombre de messages non lus -->
+            <div class="conversation-unread">
+
+              <span
+                *ngIf="conversation.unreadCount > 0"
+                class="unread-badge">
+
+                {{ conversation.unreadCount }}
+
+              </span>
+
+            </div>
+
+
+            <!-- Avatar -->
+            <div class="conversation-avatar">
+
+              <img
+                *ngIf="conversation.userPhoto"
+                [src]="'http://127.0.0.1:8080/uploads/' + conversation.userPhoto"
+                class="rounded-circle"
+                alt="Photo de profil">
+
+              <span
+                *ngIf="!conversation.userPhoto"
+                class="avatar-placeholder">
+
+                <i class="fa fa-user"></i>
+
+              </span>
+
+            </div>
+
+
+            <!-- Nom -->
+            <div class="conversation-user">
+
+              <div class="conversation-name">
+
+                {{ conversation.userName }}
+
+              </div>
+
+              <div class="conversation-status">
+
+                <i class="fa fa-circle me-1"></i>
+                Conversation
+
+              </div>
+
+            </div>
+
+
+            <!-- Dernier message -->
+            <div class="conversation-message">
+
+              <span
+                [class.fw-bold]="conversation.unreadCount > 0">
+
+                {{ conversation.lastMessage | slice:0:60 }}
+
+                <span *ngIf="conversation.lastMessage.length > 60">
+                  ...
+                </span>
+
+              </span>
+
+            </div>
+
+
+            <!-- Date -->
+            <div class="conversation-date">
+
+              {{ conversation.lastMessageDate | date:"dd/MM/yyyy HH:mm" }}
+
+            </div>
+
+
+            <!-- Chevron -->
+            <div class="conversation-arrow">
+
+              <i class="fa fa-chevron-right"></i>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- =========================
+             ÉTAT VIDE
+        ========================== -->
+        <div
+          *ngIf="!conversations || conversations.length === 0"
+          class="empty-conversations text-center py-5">
+
+          <div class="empty-icon mb-3">
+            <i class="fa fa-comments"></i>
+          </div>
+
+          <h5 class="fw-bold">
+            Aucune conversation
+          </h5>
+
+          <p class="text-muted mb-3">
+            Vous n'avez encore aucune conversation.
+          </p>
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="openUserModal()">
+
+            <i class="fa fa-plus me-2"></i>
+            Démarrer une conversation
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- =====================================================
+           MODALE : NOUVEAU MESSAGE
+      ====================================================== -->
+      <div
+        class="modal fade"
+        id="usersModal"
+        tabindex="-1"
+        aria-labelledby="usersModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-md">
+
+          <div class="modal-content border-0 shadow-lg">
+
+            <div
+              *ngIf="setting$ | async as setting"
+              class="modal-header border-0 {{ setting.bodyTheme }}">
+
+              <div class="d-flex align-items-center">
+
+                <div class="modal-icon me-3">
+                  <i class="fa fa-user-plus"></i>
+                </div>
+
+                <div>
+
+                  <h5
+                    id="usersModalLabel"
+                    class="modal-title fw-bold {{ setting.textColor }}">
+
+                    Nouveau message
+
+                  </h5>
+
+                  <small class="text-muted {{ setting.textColor }}">
+                    Sélectionnez un membre pour démarrer une discussion.
+                  </small>
+
+                </div>
+
+              </div>
+
+
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Fermer">
+              </button>
+
+            </div>
+
+
+            <div class="modal-body p-4">
+
+              <!-- Sélection utilisateur -->
+              <div class="form-section">
+
+                <label
+                  for="messageUserSelect"
+                  class="form-label fw-semibold">
+
+                  <i class="fa fa-user me-2 text-primary"></i>
+                  Destinataire
+
+                </label>
+
+
+                <div class="input-group input-group-lg">
+
+                  <span class="input-group-text form-icon-wrapper">
+                    <i class="fa fa-users"></i>
+                  </span>
+
+                  <select
+                    id="messageUserSelect"
+                    value="userId"
+                    (change)="onUserChange($event)"
+                    class="form-select"
+                    required>
+
+                    <option value="null" selected>
+                      -- Sélectionnez un membre --
+                    </option>
+
+                    <option
+                      [value]="user.id"
+                      *ngFor="let user of users">
+
+                      {{ user.userProfile.lastName }}
+                      {{ user.userProfile.firstName }}
+
+                    </option>
+
+                  </select>
+
+                </div>
+
+              </div>
+
+
+              <!-- Message -->
+              <div
+                class="form-section mt-4"
+                *ngIf="selectedUserId">
+
+                <label
+                  for="newMessageInput"
+                  class="form-label fw-semibold">
+
+                  <i class="fa fa-comment me-2 text-primary"></i>
+                  Votre message
+
+                </label>
+
+
+                <div class="message-composer">
+
+                  <textarea
+                    id="newMessageInput"
+                    [(ngModel)]="newMessage"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Écrivez votre message..."
+                    (keyup.enter)="send()">
+                  </textarea>
+
+
+                  <div class="composer-footer">
+
+                    <small class="text-muted">
+                      <i class="fa fa-info-circle me-1"></i>
+                      Appuyez sur Entrée pour envoyer.
+                    </small>
+
+                    <button
+                      type="button"
+                      class="btn btn-primary"
+                      [disabled]="!currentUserId || !selectedUserId || !newMessage"
+                      (click)="send()">
+
+                      <i class="fa fa-paper-plane me-2"></i>
+                      Envoyer
+
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- Message si aucun utilisateur sélectionné -->
+              <div
+                class="select-user-hint mt-4"
+                *ngIf="!selectedUserId">
+
+                <i class="fa fa-info-circle me-2"></i>
+
+                Sélectionnez un membre pour afficher la zone de rédaction.
+
+              </div>
+
+            </div>
+
+
+            <div class="modal-footer border-0">
+
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal">
+
+                <i class="fa fa-times me-1"></i>
+                Fermer
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+           MODALE : CONVERSATION
+      ====================================================== -->
+      <div
+        class="modal fade"
+        id="conversationModal"
+        tabindex="-1"
+        aria-labelledby="conversationModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+
+          <div class="modal-content border-0 shadow-lg conversation-modal d-flex flex-column">
+
+            <!-- Header conversation -->
+            <div
+              *ngIf="setting$ | async as setting"
+              class="modal-header border-0 {{ setting.bodyTheme }}">
+
+              <div class="d-flex align-items-center">
+
+                <!-- Photo -->
+                <div class="conversation-modal-avatar me-3">
+
+                  <img
+                    *ngIf="selectedUserPhoto"
+                    [src]="'http://127.0.0.1:8080/uploads/' + selectedUserPhoto"
+                    class="rounded-circle"
+                    alt="Photo de profil">
+
+                  <span
+                    *ngIf="!selectedUserPhoto"
+                    class="avatar-placeholder">
+
+                    <i class="fa fa-user"></i>
+
+                  </span>
+
+                </div>
+
+
+                <div>
+
+                  <h5
+                    id="conversationModalLabel"
+                    class="modal-title fw-bold {{ setting.textColor }}">
+
+                    {{ selectedUserName }}
+
+                  </h5>
+
+                  <small class="text-muted">
+                    <i class="fa fa-circle me-1 conversation-online"></i>
+                    Conversation
+                  </small>
+
+                </div>
+
+              </div>
+
+
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Fermer">
+              </button>
+
+            </div>
+
+
+            <!-- Corps conversation -->
+            <div class="modal-body conversation-body">
+
+              <div class="messages" #messagesContainer>
+
+                <!-- État vide -->
+                <div
+                  *ngIf="!messages || messages.length === 0"
+                  class="empty-messages text-center">
+
+                  <div class="empty-message-icon">
+                    <i class="fa fa-comments"></i>
+                  </div>
+
+                  <p class="text-muted mb-0">
+                    Aucun message dans cette conversation.
+                  </p>
+
+                </div>
+
+
+                <!-- Messages -->
+                <div
+                  *ngFor="let msg of messages"
+                  class="message-row"
+                  [class.message-row-mine]="isMine(msg)"
+                  [class.message-row-other]="!isMine(msg)">
+
+                  <div
+                    class="message-bubble"
+                    [class.message-mine]="isMine(msg)"
+                    [class.message-other]="!isMine(msg)">
+
+                    <div class="message-content">
+                      {{ msg.content }}
+                    </div>
+
+
+                    <!-- Actions message -->
+                    <div
+                      class="message-actions"
+                      *ngIf="isMine(msg)">
+
+                      <button
+                        type="button"
+                        class="btn btn-sm message-delete-btn"
+                        (click)="deleteMessage(msg)"
+                        title="Supprimer le message">
+
+                        <i class="fa fa-trash"></i>
+
+                      </button>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- Zone de saisie -->
+              <div class="conversation-composer">
+
+                <div class="input-group">
+
+                  <input
+                    type="text"
+                    [(ngModel)]="newMessage"
+                    class="form-control"
+                    placeholder="Écrivez votre message..."
+                    (keyup.enter)="send()">
+
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    [disabled]="!currentUserId || !selectedUserId || !newMessage"
+                    (click)="send()">
+
+                    <i class="fa fa-paper-plane"></i>
+
+                  </button>
+
+                </div>
+
+                <small class="text-muted mt-2 d-block">
+                  Appuyez sur Entrée pour envoyer.
+                </small>
+
+              </div>
+
+            </div>
+
+
+            <div class="modal-footer border-0">
+
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal">
+
+                <i class="fa fa-times me-1"></i>
+                Fermer
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>

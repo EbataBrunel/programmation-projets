@@ -1,0 +1,707 @@
+
+/* =========================================================
+   PAGE SCHEULE
+========================================================= */
+
+.container-fluid {
+  max-width: 1600px;
+}
+
+
+/* =========================================================
+   TITRE DE PAGE
+========================================================= */
+
+.page-title-icon {
+  width: 38px;
+  height: 38px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: rgba(13, 110, 253, 0.10);
+  color: #0d6efd;
+
+  margin-right: 8px;
+}
+
+h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+
+/* =========================================================
+   BREADCRUMB
+========================================================= */
+
+.breadcrumb {
+  background: transparent;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+  color: #6c757d;
+  transition: 0.2s ease;
+}
+
+.breadcrumb a:hover {
+  color: #0d6efd;
+}
+
+.breadcrumb-item.active {
+  color: #495057;
+}
+
+
+/* =========================================================
+   CARTES
+========================================================= */
+
+.card {
+  border-radius: 14px !important;
+  overflow: hidden;
+  border: 1px solid #edf0f3 !important;
+}
+
+.card.shadow-sm {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.055) !important;
+}
+
+.card-body {
+  padding: 1.35rem;
+}
+
+.card-header {
+  background: #fff;
+  border-bottom: 1px solid #edf0f3;
+  padding: 1rem 1.25rem;
+}
+
+
+/* =========================================================
+   SECTION ICON
+========================================================= */
+
+.section-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background: rgba(13, 110, 253, 0.10);
+  color: #0d6efd;
+
+  font-size: 1rem;
+}
+
+.card h5 {
+  color: #212529;
+}
+
+.card small {
+  color: #6c757d;
+}
+
+
+/* =========================================================
+   BOUTONS
+========================================================= */
+
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  box-shadow: 0 3px 8px rgba(13, 110, 253, 0.18);
+}
+
+.btn-dark {
+  box-shadow: 0 3px 8px rgba(33, 37, 41, 0.15);
+}
+
+.btn-secondary {
+  box-shadow: none;
+}
+
+.btn-danger {
+  box-shadow: 0 3px 8px rgba(220, 53, 69, 0.15);
+}
+
+
+/* =========================================================
+   TABLEAU
+========================================================= */
+
+.table-responsive {
+  border-radius: 10px;
+}
+
+.table {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+.table thead th {
+  padding: 0.85rem 1rem;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+
+  color: #6c757d;
+
+  border-bottom: 1px solid #e9ecef;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 0.9rem 1rem;
+  vertical-align: middle;
+
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f8faff;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+
+/* =========================================================
+   ICÔNES TABLEAU
+========================================================= */
+
+.table th i {
+  font-size: 0.85rem;
+}
+
+
+/* =========================================================
+   MODALES
+========================================================= */
+
+.modal-content {
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.15);
+}
+
+.modal-dialog {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-header {
+  padding: 1.1rem 1.35rem;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.modal-body {
+  padding: 1.4rem;
+}
+
+.modal-footer {
+  padding: 0.9rem 1.35rem;
+
+  background: #fafbfc;
+
+  border-top: 1px solid #edf0f3;
+}
+
+.modal-header-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.modal-header-subtitle {
+  opacity: 0.75;
+  font-size: 12px;
+  display: block;
+  margin-top: 2px;
+}
+
+.modal-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+  .modal-header-icon,
+  .modal-danger-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .modal-title {
+    font-size: 16px;
+  }
+
+
+/* =========================================================
+   ICÔNE MODALE
+========================================================= */
+
+.modal-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  font-size: 1.05rem;
+}
+
+
+/* =========================================================
+   FORMULAIRES
+========================================================= */
+
+.form-section {
+  padding: 1.1rem;
+
+  background: #f8f9fa;
+
+  border: 1px solid #edf0f3;
+  border-radius: 12px;
+}
+
+.form-section-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  color: #343a40;
+
+  display: flex;
+  align-items: center;
+}
+
+.form-label {
+  font-size: 0.85rem;
+  color: #343a40;
+}
+
+.form-control,
+.form-select {
+  min-height: 40px;
+
+  border-radius: 8px;
+
+  border: 1px solid #dfe3e7;
+
+  font-size: 0.88rem;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #86b7fe;
+
+  box-shadow:
+    0 0 0 0.18rem rgba(13, 110, 253, 0.10);
+}
+
+.input-group-text {
+  border-color: #dfe3e7;
+  background: #f8f9fa;
+  color: #6c757d;
+}
+
+.form-icon-wrapper {
+  min-width: 42px;
+  justify-content: center;
+}
+
+
+/* =========================================================
+   VALIDATION
+========================================================= */
+
+.invalid-feedback {
+  font-size: 0.76rem;
+}
+
+.form-control.is-invalid {
+  background-image: none;
+}
+
+.form-control.is-invalid:focus {
+  box-shadow:
+    0 0 0 0.18rem rgba(220, 53, 69, 0.10);
+}
+
+.form-error-message {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  background: #fff1f1;
+  border: 1px solid #ffd7d7;
+  color: #dc3545;
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   ALERTS / NOTES
+========================================================= */
+
+.alert {
+  border-radius: 9px;
+  font-size: 0.82rem;
+}
+
+.alert-light {
+  background: #f8f9fa;
+  border-color: #e9ecef !important;
+}
+
+
+/* =========================================================
+   MODALE DÉTAIL
+========================================================= */
+
+.info-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  padding: 0.8rem 0;
+
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.info-item:last-child {
+  border-bottom: 0;
+}
+
+.info-label {
+  color: #6c757d;
+
+  font-size: 0.82rem;
+  font-weight: 500;
+
+  display: flex;
+  align-items: center;
+}
+
+.info-value {
+  color: #212529;
+
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  text-align: right;
+}
+
+.info-item .card-header {
+  background: #f8f9fa;
+}
+
+
+/* =========================================================
+   MODALE SUCCÈS
+========================================================= */
+
+.success-icon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(25, 135, 84, 0.10);
+  color: #198754;
+}
+
+.success-state-icon {
+  width: 58px;
+  height: 58px;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(25, 135, 84, 0.10);
+
+  color: #198754;
+
+  font-size: 1.7rem;
+}
+
+.success-state h6 {
+  color: #212529;
+}
+
+
+/* =========================================================
+   MODALE SUPPRESSION
+========================================================= */
+
+.warning-icon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(255, 193, 7, 0.12);
+  color: #d39e00;
+}
+
+.danger-confirmation-icon {
+  width: 58px;
+  height: 58px;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(220, 53, 69, 0.10);
+
+  color: #dc3545;
+
+  font-size: 1.5rem;
+}
+
+.delete-warning-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 0.7rem 0.9rem;
+
+  border-radius: 8px;
+
+  background: rgba(220, 53, 69, 0.06);
+
+  color: #dc3545;
+
+  font-size: 0.78rem;
+}
+
+
+/* =========================================================
+   MODALE STATISTIQUES
+========================================================= */
+
+#statModal .modal-body {
+  background: #f8f9fa;
+}
+
+
+/* =========================================================
+   BOUTON CLOSE
+========================================================= */
+
+.modal-header .btn-close {
+  opacity: 0.75;
+}
+
+.modal-header .btn-close:hover {
+  opacity: 1;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .container-fluid {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .card-header {
+    padding: 1rem;
+  }
+
+  .table {
+    font-size: 0.82rem;
+  }
+
+  .table thead th,
+  .table tbody td {
+    padding: 0.7rem;
+  }
+
+  .modal-dialog {
+    margin: 0.5rem;
+  }
+
+  .modal-body {
+    padding: 1rem;
+  }
+
+  .form-section {
+    padding: 0.9rem;
+  }
+
+  .info-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .info-value {
+    text-align: left;
+  }
+}
+
+
+@media (max-width: 576px) {
+
+  .section-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .page-title-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .modal-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .card-header .btn,
+  .card-body > .btn {
+    width: 100%;
+  }
+
+}
+
+
+/* ============================================================
+   CUSTOMER SUMMARY
+   ============================================================ */
+
+.customer-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  border: 1px solid #e9ecef;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f8fbff, #ffffff);
+}
+
+.customer-summary-icon {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  border-radius: 14px;
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+}
+
+.customer-summary-content {
+  flex: 1;
+}
+
+.summary-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: #8a94a6;
+  margin-bottom: 3px;
+}
+
+.customer-total {
+  text-align: right;
+}
+
+.customer-total span {
+  display: block;
+  color: #6c757d;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.customer-total strong {
+  display: block;
+  color: #198754;
+  font-size: 20px;
+  margin-top: 3px;
+}
+

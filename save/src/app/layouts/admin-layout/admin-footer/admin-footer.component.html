@@ -1,0 +1,29 @@
+<footer class="py-4 bg-light mt-auto {{ setting.footTheme }}" *ngIf="setting$ | async as setting">
+
+  <div class="container-fluid px-4">
+
+    <div class="d-flex align-items-center justify-content-between small">
+
+      <div class="{{ setting.textColor }}">
+        Copyright &copy; {{ setting.nameApp}} 2026
+      </div>
+
+      <div>
+
+        <a routerLink="/home" class="text-decoration">
+          Notre site
+        </a>
+
+        &middot;
+
+        <a href="#" class="text-decoration">
+          Terms &amp; Conditions
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>

@@ -1,0 +1,30 @@
+
+<footer class="py-3 bg-light mt-auto {{ bgFoot }}">
+
+  <div class="container-fluid px-4">
+
+    <div class="d-flex align-items-center justify-content-between small">
+
+      <div class="{{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        Copyright &copy; {{ setting.nameApp }} 2026
+      </div>
+
+      <div>
+
+        <a routerLink="/home" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+          {{ setting.nameApp }}
+        </a>
+
+        &middot;
+
+        <a href="#" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+          Termes &amp; Conditions
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>

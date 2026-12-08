@@ -1,0 +1,426 @@
+/* =========================================================
+   PAGE PARAMÈTRES
+   ========================================================= */
+
+.page-heading {
+  min-height: 80px;
+}
+
+
+/* =========================================================
+   CARTE PRINCIPALE
+   ========================================================= */
+
+.settings-card {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.settings-header {
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid #eef0f3 !important;
+}
+
+.header-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+  font-size: 20px;
+}
+
+/* =========================================================
+   TITRE DE PAGE
+========================================================= */
+
+.page-title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-right: 10px;
+  border-radius: 12px;
+  background: rgba(var(--bs-primary-rgb), 0.1);
+  color: var(--bs-primary);
+  font-size: 20px;
+}
+
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+
+.form-section {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.form-section:first-child {
+  padding-top: 0;
+}
+
+.form-section:last-of-type {
+  border-bottom: 0;
+}
+
+.form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.form-section-title h5 {
+  font-weight: 700;
+  color: #212529;
+}
+
+.form-section-title p {
+  font-size: 0.875rem;
+}
+
+.section-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 10px;
+  background: #f1f5ff;
+  color: #0d6efd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+
+
+/* =========================================================
+   FORMULAIRES
+   ========================================================= */
+
+.form-label {
+  color: #343a40;
+  margin-bottom: 0.55rem;
+}
+
+.settings-input-group {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.settings-input-group .input-group-text {
+  min-width: 46px;
+  justify-content: center;
+  background: #f8f9fa;
+  border-color: #dee2e6;
+  color: #6c757d;
+}
+
+.settings-input-group .form-control,
+.settings-input-group .form-select {
+  min-height: 44px;
+  border-color: #dee2e6;
+}
+
+.settings-input-group .form-control:focus,
+.settings-input-group .form-select:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.1);
+}
+
+.settings-input-group:focus-within .input-group-text {
+  color: #0d6efd;
+  background: #f1f6ff;
+  border-color: #86b7fe;
+}
+
+.form-control,
+.form-select {
+  border-radius: 8px;
+}
+
+.invalid-feedback {
+  font-size: 0.82rem;
+  margin-top: 0.4rem;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: #dc3545;
+}
+
+
+/* =========================================================
+   UPLOAD LOGO
+   ========================================================= */
+
+.upload-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px dashed #cfd6df;
+  border-radius: 12px;
+  background: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.upload-box:hover {
+  border-color: #0d6efd;
+  background: #f5f8ff;
+}
+
+.upload-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+  font-size: 20px;
+}
+
+.upload-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  color: #212529;
+}
+
+
+/* =========================================================
+   DIMENSIONS LOGO
+   ========================================================= */
+
+.logo-dimensions-card {
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: #f8f9fa;
+  border: 1px solid #eef0f3;
+}
+
+.dimensions-header {
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #343a40;
+}
+
+
+/* =========================================================
+   PRÉVISUALISATION LOGO
+   ========================================================= */
+
+.logo-preview-wrapper {
+  border: 1px solid #e9ecef;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.preview-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #eef0f3;
+  background: #f8f9fa;
+}
+
+.logo-preview {
+  min-height: 180px;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(45deg, #f8f9fa 25%, transparent 25%),
+    linear-gradient(-45deg, #f8f9fa 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f8f9fa 75%),
+    linear-gradient(-45deg, transparent 75%, #f8f9fa 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+
+.logo-preview img {
+  max-width: 100%;
+  object-fit: contain;
+  border: 1px solid #dee2e6;
+  padding: 6px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   FOOTER FORMULAIRE
+   ========================================================= */
+
+.settings-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eef0f3;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-info {
+  color: #6c757d;
+  font-size: 0.875rem;
+}
+
+.settings-footer .btn {
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.18);
+}
+
+.settings-footer .btn:disabled {
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.modal-content {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 1.25rem 1.5rem;
+}
+
+.modal-body {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.modal-footer {
+  padding: 1rem 1.5rem 1.25rem;
+}
+
+.success-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(25, 135, 84, 0.1);
+  color: #198754;
+  font-size: 30px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+
+  .settings-card .card-body {
+    padding: 1.25rem !important;
+  }
+
+  .form-section {
+    padding: 1.25rem 0;
+  }
+
+}
+
+
+@media (max-width: 767.98px) {
+
+  .page-heading h1 {
+    font-size: 1.6rem;
+  }
+
+  .settings-header {
+    padding: 1rem;
+  }
+
+  .header-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    font-size: 17px;
+  }
+
+  .settings-header h4 {
+    font-size: 1rem;
+  }
+
+  .settings-header p {
+    font-size: 0.8rem;
+  }
+
+  .form-section-title {
+    align-items: flex-start;
+  }
+
+  .section-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .settings-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .settings-footer .btn {
+    width: 100%;
+  }
+
+  .footer-info {
+    text-align: center;
+  }
+
+}
+
+
+@media (max-width: 575.98px) {
+
+  .container-fluid {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .settings-card {
+    border-radius: 12px;
+  }
+
+  .settings-card .card-body {
+    padding: 1rem !important;
+  }
+
+  .form-section-title h5 {
+    font-size: 1rem;
+  }
+
+  .upload-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logo-preview {
+    min-height: 140px;
+    padding: 1rem;
+    overflow: auto;
+  }
+
+}

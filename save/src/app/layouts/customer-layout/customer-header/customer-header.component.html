@@ -1,0 +1,408 @@
+
+<nav class="sb-topnav navbar navbar-expand navbar-dark {{ bgHead }}">
+
+  <!-- Logo / Nom application -->
+  <a
+    class="navbar-brand ps-3 logo-brand"
+    [routerLink]="(customer$ | async) ? '/db-customer' : '/home'"
+    *ngIf="setting$ | async as setting">
+
+    <span *ngIf="setting.logo; else another" class="logo-container">
+      <img
+        [src]="'http://127.0.0.1:8080/uploads/' + setting.logo"
+        [alt]="setting.nameApp"
+        class="app-logo"
+        [style.width.px]="setting.width"
+        [style.height.px]="setting.height">
+    </span>
+
+    <ng-template #another>
+      <span class="app-name">
+        <b>{{ setting.nameApp }}</b>
+      </span>
+    </ng-template>
+
+  </a>
+
+
+  <!-- Bouton menu mobile -->
+  <button
+    class="navbar-toggler ms-2"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#customerNavbar"
+    aria-controls="customerNavbar"
+    aria-expanded="false"
+    aria-label="Toggle navigation">
+
+    <i class="fas fa-bars"></i>
+
+  </button>
+
+
+  <!-- Menu principal -->
+  <div class="collapse navbar-collapse" id="customerNavbar">
+
+    <ul class="navbar-nav me-auto ms-3" *ngIf="!(customer$ | async)">
+
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          href="#home">
+          <i class="fas fa-home me-2"></i>
+          Accueil
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          href="#about">
+          <i class="fas fa-info-circle me-2"></i>
+          À propos
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          href="#contact">
+          <i class="fas fa-envelope me-2"></i>
+          Contact
+        </a>
+      </li>
+
+    </ul>
+
+
+    <!-- Partie droite de la navbar -->
+<div class="navbar-right ms-auto d-flex align-items-center">
+
+  <!-- Recherche -->
+  <form
+    class="d-none d-md-inline-block form-inline me-3 my-2 my-md-0">
+
+    <div class="input-group">
+
+      <input
+        class="form-control"
+        type="text"
+        placeholder="Rechercher..."
+        aria-label="Rechercher"
+      />
+
+      <button
+        class="btn btn-primary"
+        id="btnNavbarSearch"
+        type="button">
+
+        <i class="fas fa-search"></i>
+
+      </button>
+
+    </div>
+
+    </form>
+
+      <!-- Utilisateur connecté -->
+      <ul
+        class="navbar-nav me-3 me-lg-4"
+        *ngIf="customer$ | async as customer">
+
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            id="navbarDropdown"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+
+            <!-- Photo utilisateur -->
+            <img
+              *ngIf="customer?.photo"
+              [src]="'http://127.0.0.1:8080/uploads/' + customer?.photo"
+              class="user-avatar">&nbsp;
+              <!-- Photo par défaut -->
+
+            {{ customer.lastName | titlecase }}
+            {{ customer.firstName | titlecase }}
+
+          </a>
+
+          <ul
+            class="dropdown-menu dropdown-menu-end"
+            aria-labelledby="navbarDropdown">
+
+            <li>
+              <a
+                class="dropdown-item"
+                routerLink="/profile-customer">
+
+                <i class="fas fa-user-plus me-2"></i>
+                Mon profile
+
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider"/>
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                routerLink="logout-customer">
+
+                <i class="fas fa-sign-in-alt me-2"></i>
+                Se deconnecter
+
+              </a>
+            </li>
+
+          </ul>
+
+        </li>
+
+      </ul>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CONNEXION -->
+    <!-- ========================================================= -->
+    <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4" *ngIf="!(customer$ | async)">
+
+      <li class="nav-item">
+        <button
+          type="button"
+          class="nav-link btn btn-link text-white border-0"
+          data-bs-toggle="modal"
+          data-bs-target="#loginModal">
+
+          <i class="fas fa-sign-in-alt me-2"></i>
+          Se connecter
+
+        </button>
+
+      </li>
+
+    </ul>
+
+  </div>
+
+</nav>
+
+
+<!-- ========================================================= -->
+<!-- FENÊTRE MODALE DE CONNEXION -->
+<!-- ========================================================= -->
+
+<div
+  class="modal fade"
+  id="loginModal"
+  tabindex="-1"
+  aria-labelledby="loginModalLabel"
+  aria-hidden="true"
+  data-bs-backdrop="false">
+
+  <div class="modal-dialog modal-dialog-centered  modal-dialog-scrollable">
+
+    <div class="modal-content save-login {{ setting.headTheme }}" *ngIf="setting$ | async as setting">
+
+      <!-- =================================================== -->
+      <!-- EN-TÊTE DE LA MODAL -->
+      <!-- =================================================== -->
+
+      <div class="modal-header">
+
+        <!--
+          TITRE DE LA FENÊTRE
+
+          Vous pouvez modifier ce texte.
+        -->
+        <h5 class="modal-title" id="loginModalLabel">
+
+          <i class="fas fa-user-circle me-2"></i>
+          Connexion
+
+        </h5>
+
+        <!-- Bouton X pour fermer la fenêtre -->
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+
+      </div>
+
+
+      <!-- =================================================== -->
+      <!-- CORPS DE LA MODAL -->
+      <!-- =================================================== -->
+
+      <div class="modal-body">
+
+        <!--
+          MESSAGE D'ACCUEIL
+
+          Vous pouvez modifier ce texte.
+        -->
+        <p class="text-center mb-4">
+          Connectez-vous à votre compte pour accéder à votre espace.
+        </p>
+
+
+        <!-- ================================================= -->
+        <!-- FORMULAIRE DE CONNEXION -->
+        <!-- ================================================= -->
+
+        <form [formGroup]="form" (ngSubmit)="customerLogin()">
+
+          <!-- EMAIL -->
+          <div class="mb-3">
+
+            <!--
+              TEXTE DU LABEL
+              Vous pouvez le modifier ici.
+            -->
+            <label for="username" class="form-label">
+              Nom utilisateur
+            </label>
+
+            <div class="input-group">
+
+              <span class="input-group-text">
+                <i class="fas fa-envelope"></i>
+              </span>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="username"
+                id="username"
+                name="username"
+                placeholder="Entrez votre adresse e-mail">
+
+            </div>
+
+          </div>
+
+
+          <!-- MOT DE PASSE -->
+          <div class="mb-3">
+
+            <!--
+              TEXTE DU LABEL
+              Vous pouvez le modifier ici.
+            -->
+            <label for="loginPassword" class="form-label">
+              Mot de passe
+            </label>
+
+            <div class="input-group">
+
+              <span class="input-group-text">
+                <i class="fas fa-lock"></i>
+              </span>
+
+              <input
+                type="password"
+                class="form-control"
+                formControlName="password"
+                id="password"
+                name="password"
+                placeholder="Entrez votre mot de passe">
+
+            </div>
+
+          </div>
+          <br>
+          <div *ngIf="errorMessage" class="alert alert-danger">
+            {{ errorMessage }}
+          </div>
+
+
+          <!-- ================================================= -->
+          <!-- SE SOUVENIR DE MOI -->
+          <!-- ================================================= -->
+
+          <div class="form-check mb-3">
+
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="rememberMe">
+
+            <label
+              class="form-check-label"
+              for="rememberMe">
+
+              Se souvenir de moi
+
+            </label>
+
+          </div>
+
+
+          <!-- ================================================= -->
+          <!-- BOUTON CONNEXION -->
+          <!-- ================================================= -->
+
+          <div class="d-grid">
+
+            <!--
+              TEXTE DU BOUTON
+              Vous pouvez modifier "Se connecter".
+            -->
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="form.invalid">
+
+              <i class="fas fa-sign-in-alt me-2"></i>
+              Se connecter
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+
+      <!-- =================================================== -->
+      <!-- PIED DE LA MODAL -->
+      <!-- =================================================== -->
+
+      <div class="modal-footer justify-content-center">
+
+        <!--
+          TEXTE PERSONNALISABLE
+        -->
+        <small class="{{ setting.textColor }}">
+          Si vous avez oublié votre mot de passe,
+          contactez l'administrateur.
+        </small>
+
+        <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal">
+
+            <i class="fas fa-times me-1"></i>
+            Fermer
+
+        </button>
+
+      </div>
+
+
+
+    </div>
+
+  </div>
+
+</div>
+

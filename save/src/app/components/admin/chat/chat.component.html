@@ -1,0 +1,410 @@
+
+<div class="container-fluid px-4">
+
+  <!-- Titre -->
+  <div class="page-heading mt-4 mb-4"
+       *ngIf="setting$ | async as setting">
+
+    <h2 class="{{ setting.textColor }}">
+      <span class="page-title-icon">
+        <i class="fas fa-comments me-2"></i>
+      </span>
+      Discussion
+    </h2>
+
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item">
+        <a routerLink="/dashboard" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+          Tableau de bord
+        </a>
+      </li>
+      <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        Chats
+      </li>
+    </ol>
+
+  </div>
+
+
+  <!-- Card principale -->
+  <div class="chat-card mb-4">
+
+    <!-- Header -->
+    <div class="chat-header">
+
+      <div>
+        <h4 class="mb-1">
+          <i class="fas fa-comments me-2"></i>
+          Chats
+        </h4>
+
+        <small>
+          Vos conversations
+        </small>
+      </div>
+
+      <button
+        type="button"
+        class="users-button"
+        (click)="openCustomerModal()"
+        title="Nouveau message"
+      >
+        <i class="fa fa-users"></i>
+      </button>
+
+    </div>
+
+
+    <!-- Liste des conversations -->
+    <div class="chat-list">
+
+      <div
+        *ngFor="let conversation of conversations"
+        class="conversation-item"
+        (click)="openConversation(conversation)"
+      >
+
+        <!-- Checkbox -->
+        <div class="conversation-check"
+             (click)="$event.stopPropagation()">
+
+          <input
+            type="checkbox"
+            class="form-check-input"
+          />
+
+        </div>
+
+
+        <!-- Badge messages non lus -->
+        <div class="conversation-unread">
+
+          <span
+            *ngIf="conversation.unreadCount > 0"
+            class="unread-badge"
+          >
+            {{ conversation.unreadCount }}
+          </span>
+
+        </div>
+
+
+        <!-- Avatar -->
+        <div class="conversation-avatar">
+
+          <img
+            *ngIf="conversation.userPhoto"
+            [src]="'http://127.0.0.1:8080/uploads/' + conversation.userPhoto"
+            class="avatar-image"
+            alt="User Image"
+          />
+
+          <span
+            *ngIf="!conversation.userPhoto"
+            class="avatar-placeholder"
+          >
+            <i class="fa fa-user"></i>
+          </span>
+
+        </div>
+
+
+        <!-- Informations -->
+        <div class="conversation-info">
+
+          <div class="conversation-top">
+
+            <span
+              class="conversation-name"
+              [class.unread]="conversation.unreadCount > 0"
+            >
+              {{ conversation.userName }}
+            </span>
+
+            <span class="conversation-date">
+              {{ conversation.lastMessageDate | date:"dd/MM/yyyy HH:mm" }}
+            </span>
+
+          </div>
+
+
+          <div
+            class="conversation-message"
+            [class.unread]="conversation.unreadCount > 0"
+          >
+
+            {{ conversation.lastMessage | slice:0:70 }}
+
+            <span
+              *ngIf="conversation.lastMessage.length > 70"
+            >
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- Chevron -->
+        <div class="conversation-arrow">
+          <i class="fa fa-chevron-right"></i>
+        </div>
+
+      </div>
+
+
+      <!-- Aucun résultat -->
+      <div
+        *ngIf="!conversations || conversations.length === 0"
+        class="empty-conversations"
+      >
+
+        <i class="fas fa-comments"></i>
+
+        <h5>Aucune conversation</h5>
+
+        <p>
+          Vous n'avez aucune conversation pour le moment.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       MODAL : NOUVEAU MESSAGE
+  ====================================================== -->
+
+  <div
+    class="modal fade"
+    id="customerModal"
+    tabindex="-1"
+    aria-hidden="true"
+  >
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content modern-modal">
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}"
+        >
+
+          <h4 class="modal-title {{ setting.textColor }}">
+            <i class="fas fa-users me-2"></i>
+            Clients
+          </h4>
+
+        </div>
+
+
+        <div class="modal-body">
+
+          <select
+            value="userId"
+            (change)="onCustomerChange($event)"
+            class="form-select"
+            required
+          >
+
+            <option value="null" selected>
+              -- Sélectionnez un client --
+            </option>
+
+            <option
+              value="{{ customer.id }}"
+              *ngFor="let customer of customers"
+            >
+              {{ customer.lastName | uppercase }}
+              {{ customer.firstName | titlecase }}
+            </option>
+
+          </select>
+
+
+          <div
+            class="message-input"
+            *ngIf="selectedCustomerId"
+          >
+
+            <input
+              type="text"
+              [(ngModel)]="newMessage"
+              placeholder="Votre message..."
+              (keyup.enter)="send()"
+            />
+
+            <button
+              type="button"
+              [disabled]="
+                !currentUserId ||
+                !selectedCustomerId ||
+                !newMessage
+              "
+              (click)="send()"
+            >
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal"
+          >
+            Fermer
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       MODAL : CONVERSATION
+  ====================================================== -->
+
+  <div
+    class="modal fade"
+    id="conversationModal"
+    tabindex="-1"
+    aria-hidden="true"
+  >
+
+    <div
+      class="modal-dialog modal-dialog-centered modal-dialog-scrollable"
+    >
+
+      <div class="modal-content conversation-modal">
+
+        <!-- Header conversation -->
+        <div
+          *ngIf="setting$ | async as setting"
+          class="conversation-modal-header {{ setting.bodyTheme }}"
+        >
+
+          <div class="selected-user">
+
+            <img
+              *ngIf="selectedUserPhoto"
+              [src]="'http://127.0.0.1:8080/uploads/' + selectedUserPhoto"
+              class="selected-user-avatar"
+              alt="User Image"
+            />
+
+            <span
+              *ngIf="!selectedUserPhoto"
+              class="selected-user-placeholder"
+            >
+              <i class="fa fa-user"></i>
+            </span>
+
+            <div>
+
+              <strong class="{{ setting.textColor }}">
+                {{ selectedUserName }}
+              </strong>
+
+              <small>
+                Conversation
+              </small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="conversation-body">
+
+  <!-- Zone scrollable -->
+  <div
+    #messagesContainer
+    class="messages"
+  >
+
+    <div
+      *ngFor="let chat of chats"
+      class="message"
+      [class.mine]="!isMine(chat)"
+      [class.other]="isMine(chat)"
+    >
+
+      <span>
+        {{ chat.content }}
+      </span>
+
+      <a
+        *ngIf="isMine(chat)"
+        class="delete-message"
+        (click)="deleteChat(chat)"
+      >
+        <i class="fa fa-trash"></i>
+      </a>
+
+    </div>
+
+  </div>
+
+
+  <!-- Input fixe en bas -->
+  <div class="message-input">
+
+    <input
+      type="text"
+      [(ngModel)]="newMessage"
+      placeholder="Votre message..."
+      (keyup.enter)="send()"
+    />
+
+    <button
+      type="button"
+      [disabled]="
+        !currentUserId ||
+        !selectedCustomerId ||
+        !newMessage
+      "
+      (click)="send()"
+    >
+      <i class="fa-solid fa-paper-plane"></i>
+    </button>
+
+  </div>
+
+</div>
+
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal"
+          >
+            Fermer
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

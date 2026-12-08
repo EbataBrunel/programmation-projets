@@ -1,0 +1,988 @@
+<div class="container-fluid px-4">
+
+  <!-- =========================================================
+       EN-TÊTE
+  ========================================================== -->
+  <h2
+    class="mt-4 {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+
+    <span class="page-title-icon">
+      <i class="fa fa-book"></i>
+    </span>
+
+    Règlements
+
+  </h2>
+
+  <ol class="breadcrumb mb-4">
+
+    <li class="breadcrumb-item">
+      <a routerLink="/dashboard" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <i class="fa fa-home me-1"></i>
+        Tableau de bord
+      </a>
+    </li>
+    <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+      Règlements
+    </li>
+
+  </ol>
+
+
+  <!-- =========================================================
+       GESTION DES RÈGLEMENTS
+  ========================================================== -->
+  <div class="card border-0 shadow-sm mb-4">
+
+    <!-- HEADER -->
+    <div class="card-header d-flex justify-content-between align-items-center">
+
+      <div>
+        <div class="d-flex align-items-center mb-1">
+          <div class="section-icon me-3">
+            <i class="fa fa-dashboard"></i>
+          </div>
+
+          <h5 class="mb-0 fw-semibold">
+            Gestion des règlements
+          </h5>
+        </div>
+
+        <small class="text-muted">
+          Consultez et gérez les règlements de l'organisation.
+        </small>
+
+      </div>
+
+      <div *ngIf="isSupAdmin$ | async">
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          (click)="openAddModal()">
+
+          <i class="fa fa-plus-circle me-2"></i>
+          Ajouter un règlement
+
+        </button>
+      </div>
+    </div>
+
+
+    <!-- BODY -->
+    <div class="card-body">
+
+      <!-- =====================================================
+           TITRE DE LA LISTE
+      ====================================================== -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+          <h5 class="fw-semibold mb-1">
+            <i class="fa fa-list me-2 text-primary"></i>
+            Liste des règlements
+          </h5>
+
+          <p class="text-muted small mb-0">
+            Retrouvez ici les différentes réglementations de l'organisation.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- =====================================================
+           LISTE DES RÈGLEMENTS
+      ====================================================== -->
+      <div class="row g-4">
+
+        <div
+          class="col-12 col-lg-6"
+          *ngFor="let regulation of regulations">
+
+          <div class="card regulation-card border-0 shadow-sm h-100">
+
+            <!-- HEADER DE LA CARTE -->
+            <div class="card-header regulation-header border-0">
+
+              <div class="d-flex align-items-center">
+
+                <div class="regulation-icon me-3">
+                  <i class="fa fa-file-text"></i>
+                </div>
+
+                <div class="flex-grow-1">
+
+                  <h5 class="mb-1 fw-bold">
+                    {{ regulation.name }}
+                  </h5>
+
+                  <small class="text-muted">
+                    <i class="fa fa-book me-1"></i>
+                    Règlement
+                  </small>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- CORPS -->
+            <div class="card-body">
+
+              <div class="description-box">
+
+                <div class="description-title mb-2">
+                  <i class="fa fa-align-left me-2"></i>
+                  Description
+                </div>
+
+                <p class="description-text mb-0">
+                  {{ regulation.description }}
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <div class="card-footer bg-white border-0">
+
+              <div
+                class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <!-- DATES -->
+                <div class="regulation-dates">
+
+                  <div class="date-item">
+
+                    <i class="fa fa-calendar-plus text-muted me-2"></i>
+
+                    <span>
+                      Enregistré le
+                      <strong>
+                        {{ regulation.createdAt | date:'dd/MM/yyyy' }}
+                      </strong>
+                    </span>
+
+                  </div>
+
+
+                  <div
+                    class="date-item mt-2"
+                    *ngIf="regulation.updateAt">
+
+                    <i class="fa fa-calendar-check text-muted me-2"></i>
+
+                    <span>
+                      Modifié le
+                      <strong>
+                        {{ regulation.updateAt | date:'dd/MM/yyyy' }}
+                      </strong>
+                    </span>
+
+                  </div>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+                <div
+                  class="regulation-actions"
+                  *ngIf="isSupAdmin$ | async">
+
+                  <button
+                    type="button"
+                    class="btn btn-outline-warning btn-sm action-btn"
+                    (click)="openUpdateModal(regulation.publicId)"
+                    title="Modifier"
+                    aria-label="Modifier">
+
+                    <i class="fa fa-pencil"></i>
+
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger btn-sm action-btn ms-2"
+                    (click)="openDeleteModal(regulation)"
+                    title="Supprimer"
+                    aria-label="Supprimer">
+
+                    <i class="fa fa-trash"></i>
+
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =====================================================
+           AUCUN RÈGLEMENT
+      ====================================================== -->
+      <div
+        *ngIf="regulations.length === 0"
+        class="empty-regulation text-center py-5">
+
+        <div class="empty-icon mb-3">
+          <i class="fa fa-file-text"></i>
+        </div>
+
+        <h5 class="fw-bold">
+          Aucun règlement
+        </h5>
+
+        <p class="text-muted mb-0">
+          Aucun règlement n'est disponible pour le moment.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODALE : AJOUT D'UN RÈGLEMENT
+========================================================== -->
+<div
+  class="modal fade"
+  id="addRegulationModal"
+  tabindex="-1"
+  aria-labelledby="addRegulationModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+
+    <div class="modal-content">
+
+      <!-- HEADER -->
+      <div
+        *ngIf="setting$ | async as setting"
+        class="modal-header {{ setting.bodyTheme }}">
+
+        <div class="d-flex align-items-center">
+
+          <div class="modal-icon me-3">
+            <i class="fa fa-plus-circle"></i>
+          </div>
+
+          <div>
+
+            <h4
+              id="addRegulationModalLabel"
+              class="modal-title {{ setting.textColor }} fw-semibold mb-0">
+
+              Ajouter un règlement
+
+            </h4>
+
+            <small class="{{ setting.textColor }} opacity-75">
+              Enregistrer un nouveau règlement
+            </small>
+
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+
+      </div>
+
+
+      <!-- BODY -->
+      <div class="modal-body">
+
+        <form
+          [formGroup]="regulationForm"
+          autocomplete="off"
+          (ngSubmit)="addRegulation()">
+
+          <div class="form-section">
+
+            <div class="form-section-title mb-4">
+
+              <i class="fa fa-info-circle me-2 text-primary"></i>
+
+              Informations du règlement
+
+            </div>
+
+
+            <!-- NOM -->
+            <div class="mb-4">
+
+              <label
+                for="addRegulationName"
+                class="form-label fw-semibold">
+
+                Nom
+                <span class="text-danger">*</span>
+
+              </label>
+
+              <div class="input-group">
+
+                <span class="input-group-text form-icon-wrapper">
+                  <i class="fa fa-file-text"></i>
+                </span>
+
+                <select
+                  id="addRegulationName"
+                  name="name"
+                  formControlName="name"
+                  class="form-select"
+                  [class.is-invalid]="
+                    regulationForm.get('name')?.invalid &&
+                    regulationForm.get('name')?.touched
+                  "
+                  required>
+
+                  <option
+                    [ngValue]="null"
+                    disabled>
+
+                    -- Sélectionnez un nom --
+
+                  </option>
+
+                  <option
+                    *ngFor="let name of regulationNames"
+                    [value]="name">
+
+                    {{ name }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="
+                  regulationForm.get('name')?.invalid &&
+                  regulationForm.get('name')?.touched
+                ">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+                Le nom est obligatoire.
+
+              </div>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+            <div class="mb-3">
+
+              <label
+                for="addRegulationDescription"
+                class="form-label fw-semibold">
+
+                Description
+                <span class="text-danger">*</span>
+
+              </label>
+
+              <div class="input-group">
+
+                <span
+                  class="input-group-text form-icon-wrapper align-items-start pt-2">
+
+                  <i class="fa fa-align-left"></i>
+
+                </span>
+
+                <textarea
+                  id="addRegulationDescription"
+                  name="description"
+                  formControlName="description"
+                  class="form-control"
+                  rows="6"
+                  placeholder="Saisissez la description du règlement..."
+                  [class.is-invalid]="
+                    regulationForm.get('description')?.invalid &&
+                    regulationForm.get('description')?.touched
+                  "
+                  required></textarea>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="
+                  regulationForm.get('description')?.invalid &&
+                  regulationForm.get('description')?.touched
+                ">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+                La description est obligatoire.
+
+              </div>
+
+            </div>
+
+
+            <!-- ERREUR -->
+            <div
+              *ngIf="errorMessage"
+              class="alert alert-danger d-flex align-items-start mt-3 mb-0">
+
+              <i class="fa fa-exclamation-triangle me-2 mt-1"></i>
+
+              <span>
+                {{ errorMessage }}
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- NOTE -->
+          <div class="alert alert-light border d-flex align-items-start mt-4 mb-0">
+
+            <i class="fa fa-info-circle text-primary me-2 mt-1"></i>
+
+            <small class="text-muted">
+
+              Les champs marqués d'un
+              <span class="text-danger">*</span>
+              sont obligatoires.
+
+            </small>
+
+          </div>
+
+
+          <!-- ACTIONS -->
+          <div class="d-flex justify-content-end gap-2 mt-4">
+
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              data-bs-dismiss="modal">
+
+              <i class="fa fa-times me-1"></i>
+              Annuler
+
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-sm"
+              [disabled]="regulationForm.invalid">
+
+              <i class="fa fa-check me-1"></i>
+              Enregistrer
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODALE : MODIFICATION
+========================================================== -->
+<div
+  class="modal fade"
+  id="updateRegulationModal"
+  tabindex="-1"
+  aria-labelledby="updateRegulationModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+
+    <div class="modal-content">
+
+      <!-- HEADER -->
+      <div
+        *ngIf="setting$ | async as setting"
+        class="modal-header {{ setting.bodyTheme }}">
+
+        <div class="d-flex align-items-center">
+
+          <div class="modal-icon me-3">
+            <i class="fa fa-pencil"></i>
+          </div>
+
+          <div>
+
+            <h4
+              id="updateRegulationModalLabel"
+              class="modal-title {{ setting.textColor }} fw-semibold mb-0">
+
+              Modifier le règlement
+
+            </h4>
+
+            <small class="{{ setting.textColor }} opacity-75">
+              Modifier les informations du règlement
+            </small>
+
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+
+      </div>
+
+
+      <!-- BODY -->
+      <div class="modal-body">
+
+        <form
+          [formGroup]="regulationForm"
+          autocomplete="off"
+          (ngSubmit)="updRegulation()">
+
+          <div class="form-section">
+
+            <div class="form-section-title mb-4">
+
+              <i class="fa fa-edit me-2 text-primary"></i>
+
+              Informations du règlement
+
+            </div>
+
+
+            <!-- NOM -->
+            <div class="mb-4">
+
+              <label
+                for="updateRegulationName"
+                class="form-label fw-semibold">
+
+                Nom
+                <span class="text-danger">*</span>
+
+              </label>
+
+              <div class="input-group">
+
+                <span class="input-group-text form-icon-wrapper">
+                  <i class="fa fa-file-text"></i>
+                </span>
+
+                <select
+                  id="updateRegulationName"
+                  name="name"
+                  formControlName="name"
+                  class="form-select"
+                  [class.is-invalid]="
+                    regulationForm.get('name')?.invalid &&
+                    regulationForm.get('name')?.touched
+                  "
+                  required>
+
+                  <option
+                    [ngValue]="null"
+                    disabled>
+
+                    -- Sélectionnez un nom --
+
+                  </option>
+
+                  <option
+                    *ngFor="let name of regulationNames"
+                    [value]="name">
+
+                    {{ name }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="
+                  regulationForm.get('name')?.invalid &&
+                  regulationForm.get('name')?.touched
+                ">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+                Le nom est obligatoire.
+
+              </div>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+            <div class="mb-3">
+
+              <label
+                for="updateRegulationDescription"
+                class="form-label fw-semibold">
+
+                Description
+                <span class="text-danger">*</span>
+
+              </label>
+
+              <div class="input-group">
+
+                <span
+                  class="input-group-text form-icon-wrapper align-items-start pt-2">
+
+                  <i class="fa fa-align-left"></i>
+
+                </span>
+
+                <textarea
+                  id="updateRegulationDescription"
+                  name="description"
+                  formControlName="description"
+                  class="form-control"
+                  rows="6"
+                  placeholder="Saisissez la description du règlement..."
+                  [class.is-invalid]="
+                    regulationForm.get('description')?.invalid &&
+                    regulationForm.get('description')?.touched
+                  "
+                  required></textarea>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="
+                  regulationForm.get('description')?.invalid &&
+                  regulationForm.get('description')?.touched
+                ">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+                La description est obligatoire.
+
+              </div>
+
+            </div>
+
+
+            <!-- ERREUR -->
+            <div
+              *ngIf="errorMessage"
+              class="alert alert-danger d-flex align-items-start mt-3 mb-0">
+
+              <i class="fa fa-exclamation-triangle me-2 mt-1"></i>
+
+              <span>
+                {{ errorMessage }}
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- NOTE -->
+          <div class="alert alert-light border d-flex align-items-start mt-4 mb-0">
+
+            <i class="fa fa-info-circle text-primary me-2 mt-1"></i>
+
+            <small class="text-muted">
+
+              Les champs marqués d'un
+              <span class="text-danger">*</span>
+              sont obligatoires.
+
+            </small>
+
+          </div>
+
+
+          <!-- ACTIONS -->
+          <div class="d-flex justify-content-end gap-2 mt-4">
+
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              data-bs-dismiss="modal">
+
+              <i class="fa fa-times me-1"></i>
+              Annuler
+
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-sm"
+              [disabled]="regulationForm.invalid">
+
+              <i class="fa fa-check me-1"></i>
+              Enregistrer les modifications
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODALE : SUCCÈS
+========================================================== -->
+<div
+  class="modal fade"
+  id="infoModal"
+  tabindex="-1"
+  aria-labelledby="infoModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <div class="d-flex align-items-center">
+
+          <div class="success-icon me-3">
+            <i class="fa fa-check"></i>
+          </div>
+
+          <h5
+            id="infoModalLabel"
+            class="modal-title fw-semibold mb-0">
+
+            Information
+
+          </h5>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+
+      </div>
+
+
+      <div class="modal-body">
+
+        <!-- AJOUT -->
+        <div *ngIf="statusInfo">
+
+          <div class="success-state text-center">
+
+            <div class="success-state-icon mb-3">
+              <i class="fa fa-check-circle"></i>
+            </div>
+
+            <h6 class="fw-semibold mb-2">
+              Règlement enregistré avec succès !
+            </h6>
+
+            <p class="text-muted small mb-0">
+              Le règlement a bien été enregistré.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- MODIFICATION -->
+        <div *ngIf="!statusInfo">
+
+          <div class="success-state text-center">
+
+            <div class="success-state-icon mb-3">
+              <i class="fa fa-check-circle"></i>
+            </div>
+
+            <h6 class="fw-semibold mb-2">
+              Règlement modifié avec succès !
+            </h6>
+
+            <p class="text-muted small mb-0">
+              Les informations du règlement ont bien été mises à jour.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="modal-footer justify-content-center">
+
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          data-bs-dismiss="modal">
+
+          <i class="fa fa-check me-1"></i>
+          Fermer
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODALE : SUPPRESSION
+========================================================== -->
+<div
+  class="modal fade"
+  id="deleteModal"
+  tabindex="-1"
+  aria-labelledby="deleteModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <div class="d-flex align-items-center">
+
+          <div class="warning-icon me-3">
+            <i class="fa fa-exclamation-triangle"></i>
+          </div>
+
+          <h5
+            id="deleteModalLabel"
+            class="modal-title fw-semibold mb-0">
+
+            Confirmation
+
+          </h5>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+
+      </div>
+
+
+      <div class="modal-body">
+
+        <div class="danger-confirmation text-center">
+
+          <div class="danger-confirmation-icon mb-3">
+            <i class="fa fa-trash"></i>
+          </div>
+
+          <h6 class="fw-semibold mb-2">
+            Supprimer ce règlement ?
+          </h6>
+
+          <p class="text-muted small mb-0">
+            Voulez-vous vraiment supprimer ce règlement ?
+          </p>
+          <hr>
+          <h5 class="fw-semibold mb-2 text-center">
+            {{ selectedRegulation?.name }}
+          </h5>
+
+          <div class="delete-warning-box mt-3">
+
+              <i class="fa fa-exclamation-triangle"></i>
+
+              <span>
+                Cette opération est irréversible.
+              </span>
+
+            </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="modal-footer justify-content-center">
+
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          data-bs-dismiss="modal">
+
+          <i class="fa fa-times me-1"></i>
+          Annuler
+
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-danger btn-sm"
+          *ngIf="selectedRegulation"
+          (click)="deleteRegulation(selectedRegulation.publicId!)">
+
+          <i class="fa fa-trash me-1"></i>
+          Supprimer
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

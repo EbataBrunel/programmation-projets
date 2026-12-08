@@ -1,0 +1,567 @@
+<div id="layoutSidenav_nav">
+
+  <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+
+    <div class="sb-sidenav-menu {{ setting.menuTheme }}" *ngIf="setting$ | async as setting">
+
+      <div class="nav">
+
+        <!-- ==================== CORE ==================== -->
+
+        <div class="sb-sidenav-menu-heading">
+          MENU
+        </div>
+
+        <!-- Tableau de bord -->
+
+        <a
+          class="nav-link"
+          routerLink="/dashboard"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeAllMenus()">
+
+          <div class="sb-nav-link-icon">
+            <i class="fas fa-tachometer-alt"></i>
+          </div>
+
+          <span>Tableau de bord</span>
+
+        </a>
+
+
+        <!-- ==================== UTILISATEURS ==================== -->
+
+        <a
+          class="nav-link"
+          [class.active]="isUsersMenuActive()"
+          [class.collapsed]="!usersOpen"
+          href="javascript:void(0)"
+          (click)="toggleUsers()"
+          [attr.aria-expanded]="usersOpen"
+          aria-controls="collapseUsers">
+
+          <div class="sb-nav-link-icon">
+            <i class="fas fa-users"></i>
+          </div>
+
+          <span>Utilisateurs</span>
+
+          <div class="sb-sidenav-collapse-arrow">
+            <i class="fas fa-angle-down"></i>
+          </div>
+
+        </a>
+
+
+        <!-- Sous-menu utilisateurs -->
+
+        <div
+          class="collapse"
+          [class.show]="usersOpen"
+          id="collapseUsers">
+
+          <nav class="sb-sidenav-menu-nested nav">
+
+            <a
+              class="nav-link"
+              routerLink="/users"
+              routerLinkActive="active"
+              (click)="keepUsersOpen()">
+
+              <i class="fas fa-user-shield me-2"></i>
+              <span>Administrateurs</span>
+
+            </a>
+
+            <a
+              class="nav-link"
+              routerLink="/customers"
+              routerLinkActive="active"
+              (click)="keepUsersOpen()">
+
+              <i class="fas fa-user me-2"></i>
+              <span>Clients</span>
+
+            </a>
+
+          </nav>
+
+        </div>
+
+        <!-- Cartes -->
+
+        <a
+          class="nav-link"
+          routerLink="/cards"
+          routerLinkActive="active"
+          (click)="closeAllMenus()">
+
+          <div class="sb-nav-link-icon">
+            <i class="fas fa-credit-card"></i>
+          </div>
+
+          <span>Cartes</span>
+
+        </a>
+
+
+        <!-- Dépôts -->
+
+        <a
+          class="nav-link"
+          routerLink="/deposits"
+          routerLinkActive="active"
+          (click)="closeAllMenus()">
+
+          <div class="sb-nav-link-icon">
+            <i class="fas fa-money-check-alt"></i>
+          </div>
+
+          <span>Dépôts</span>
+
+        </a>
+
+
+        <!-- Caisses -->
+
+        <a
+          *ngIf="(isSupAdmin$ | async) || (isAdmin$ | async)"
+          class="nav-link"
+          routerLink="/cash-boxes"
+          routerLinkActive="active"
+          (click)="closeAllMenus()">
+
+          <div class="sb-nav-link-icon">
+            <i class="fas fa-cash-register"></i>
+          </div>
+
+          <span>Caisses</span>
+
+        </a>
+
+
+        <!-- Calendrier -->
+
+        <a
+          class="nav-link"
+          routerLink="/agency-schedules"
+          routerLinkActive="active"
+          (click)="closeAllMenus()">
+
+          <div class="sb-nav-link-icon">
+            <i class="fas fa-calendar"></i>
+          </div>
+
+          <span>Calendriers</span>
+
+        </a>
+
+
+        <!-- ==================== SALAIRE ==================== -->
+
+        <a
+          class="nav-link"
+          [class.active]="isSalariesMenuActive()"
+          [class.collapsed]="!messagesOpen"
+          href="javascript:void(0)"
+          (click)="toggleSalaries()"
+          [attr.aria-expanded]="salariesOpen"
+          aria-controls="collapseSalaries">
+
+          <div class="sb-nav-link-icon">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+
+          <span>Rémunérations</span>
+
+          <div class="sb-sidenav-collapse-arrow">
+            <i class="fas fa-angle-down"></i>
+          </div>
+
+        </a>
+        <!-- Sous-menu salaire -->
+
+        <div
+          *ngIf="isSupAdmin$ | async"
+          class="collapse"
+          [class.show]="salariesOpen"
+          id="collapseSalaries">
+
+          <nav class="sb-sidenav-menu-nested nav">
+
+            <a
+              class="nav-link"
+              routerLink="/contracts"
+              routerLinkActive="active"
+              (click)="keepSalariesOpen()">
+
+              <i class="fas fa-pencil me-2"></i>
+              <span>Contrats</span>
+
+            </a>
+
+            <a
+              class="nav-link"
+              routerLink="/my-contracts"
+              routerLinkActive="active"
+              (click)="keepSalariesOpen()">
+
+              <i class="fas fa-pencil me-2"></i>
+              <span>Mes Contrats</span>
+
+            </a>
+
+            <a
+              class="nav-link"
+              routerLink="/payments"
+              routerLinkActive="active"
+              (click)="keepSalariesOpen()">
+
+              <i class="fas fa-money-bill-wave me-2"></i>
+              <span>Paiements</span>
+
+            </a>
+
+            <a
+              class="nav-link"
+              routerLink="/my-payments"
+              routerLinkActive="active"
+              (click)="keepSalariesOpen()">
+
+              <i class="fas fa-money-bill-wave me-2"></i>
+              <span>Mes paiements</span>
+
+            </a>
+
+            <a
+              class="nav-link"
+              routerLink="/unpaid-months"
+              routerLinkActive="active"
+              (click)="keepSalariesOpen()">
+
+              <i class="fas fa-address-book me-2"></i>
+              <span>Mois non-rémunérés</span>
+
+            </a>
+
+          </nav>
+
+        </div>
+
+        <div
+          *ngIf="!(isSupAdmin$ | async)"
+          class="collapse"
+          [class.show]="salariesOpen"
+          id="collapseSalaries">
+
+          <nav class="sb-sidenav-menu-nested nav">
+
+            <a
+              class="nav-link"
+              routerLink="/my-contracts"
+              routerLinkActive="active"
+              (click)="keepSalariesOpen()">
+
+              <i class="fas fa-pencil me-2"></i>
+              <span>Mes Contrats</span>
+
+            </a>
+
+            <a
+              class="nav-link"
+              routerLink="/my-payments"
+              routerLinkActive="active"
+              (click)="keepSalariesOpen()">
+
+              <i class="fas fa-money-bill-wave me-2"></i>
+              <span>Mes paiements</span>
+
+            </a>
+
+          </nav>
+
+        </div>
+
+
+        <!-- ==================== PRETS ==================== -->
+
+        <a
+          *ngIf="!(isAdmin$ | async) && !(isSupAdmin$ | async)"
+          class="nav-link"
+          routerLink="/loan-payments"
+          routerLinkActive="active"
+          (click)="closeAllMenus()">
+
+          <div class="sb-nav-link-icon">
+            <i class="fa fa-arrow-down"></i>
+          </div>
+
+          <span>Remboursements</span>
+
+        </a>
+
+        <a
+          *ngIf="(isAdmin$ | async) || (isSupAdmin$ | async)"
+          class="nav-link"
+          [class.active]="isLoansMenuActive()"
+          [class.collapsed]="!loansOpen"
+          href="javascript:void(0)"
+          (click)="toggleLoans()"
+          [attr.aria-expanded]="loansOpen"
+          aria-controls="collapseLoans">
+
+          <div class="sb-nav-link-icon">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+
+          <span>Prêts</span>
+
+          <div class="sb-sidenav-collapse-arrow">
+            <i class="fas fa-angle-down"></i>
+          </div>
+
+        </a>
+        <!-- Sous-menu salaire -->
+
+        <div
+          *ngIf="(isAdmin$ | async) || (isSupAdmin$ | async)"
+          class="collapse"
+          [class.show]="loansOpen"
+          id="collapseLoans">
+
+          <nav class="sb-sidenav-menu-nested nav">
+
+            <a
+              class="nav-link"
+              routerLink="/loan-requests"
+              routerLinkActive="active"
+              (click)="keepLoansOpen()">
+
+              <i class="fas fa-money-bill-wave me-2"></i>
+              <span>Commandes</span>
+
+            </a>
+
+            <a
+              class="nav-link"
+              routerLink="/loan-payments"
+              routerLinkActive="active"
+              (click)="keepLoansOpen()">
+
+              <i class="fas fa-address-book me-2"></i>
+              <span>Remboursements</span>
+
+            </a>
+
+          </nav>
+
+        </div>
+
+
+
+        <!-- RAPPORTS POUR ADMIN SIMPLE -->
+
+        <a
+          *ngIf="(isAdmin$ | async) && !(isSupAdmin$ | async)"
+          class="nav-link"
+          routerLink="/my-reports"
+          routerLinkActive="active"
+          (click)="closeAllMenus()">
+
+          <div class="sb-nav-link-icon">
+            <i class="fas fa-file"></i>
+          </div>
+
+          <span>Mes Rapports</span>
+
+        </a>
+
+
+        <!-- RAPPORTS POUR SUPER ADMIN -->
+
+        <a
+          *ngIf="isSupAdmin$ | async"
+          class="nav-link"
+          [class.active]="isReportsMenuActive()"
+          [class.collapsed]="!reportsOpen"
+          href="javascript:void(0)"
+          (click)="toggleReports()"
+          [attr.aria-expanded]="reportsOpen"
+          aria-controls="collapseReports">
+
+          <div class="sb-nav-link-icon">
+            <i class="fas fa-file"></i>
+          </div>
+
+          <span>Rapports</span>
+
+          <div class="sb-sidenav-collapse-arrow">
+            <i class="fas fa-angle-down"></i>
+          </div>
+
+        </a>
+
+
+        <!-- SOUS-MENU RAPPORTS : UNIQUEMENT SUPER ADMIN -->
+
+        <div
+          *ngIf="isSupAdmin$ | async"
+          class="collapse"
+          [class.show]="reportsOpen"
+          id="collapseReports">
+
+          <nav class="sb-sidenav-menu-nested nav">
+
+            <a
+              class="nav-link"
+              routerLink="/my-reports"
+              routerLinkActive="active"
+              (click)="keepReportsOpen()">
+
+              <i class="fas fa-file me-2"></i>
+              <span>Mes rapports</span>
+
+            </a>
+
+            <a
+              class="nav-link"
+              routerLink="/reports"
+              routerLinkActive="active"
+              (click)="keepReportsOpen()">
+
+              <i class="fas fa-file me-2"></i>
+              <span>Tous les rapports</span>
+
+            </a>
+
+          </nav>
+
+        </div>
+
+
+        <!-- ==================== DISCUSSION ==================== -->
+
+        <a
+          class="nav-link"
+          [class.active]="isMessagesMenuActive()"
+          [class.collapsed]="!messagesOpen"
+          href="javascript:void(0)"
+          (click)="toggleMessages()"
+          [attr.aria-expanded]="messagesOpen"
+          aria-controls="collapseMessages">
+
+          <div class="sb-nav-link-icon">
+            <i class="fas fa-comments"></i>
+          </div>
+
+          <span>Discussion</span>
+
+          <div class="sb-sidenav-collapse-arrow">
+            <i class="fas fa-angle-down"></i>
+          </div>
+
+        </a>
+
+
+        <!-- Sous-menu discussion -->
+
+        <div
+          class="collapse"
+          [class.show]="messagesOpen"
+          id="collapseMessages">
+
+          <nav class="sb-sidenav-menu-nested nav">
+
+            <a
+              class="nav-link"
+              routerLink="/messages"
+              routerLinkActive="active"
+              (click)="keepMessagesOpen()">
+
+              <i class="fas fa-envelope me-2"></i>
+              <span>Messages Admin</span>
+
+            </a>
+
+            <a
+              class="nav-link"
+              routerLink="/chats"
+              routerLinkActive="active"
+              (click)="keepMessagesOpen()">
+
+              <i class="fas fa-comments me-2"></i>
+              <span>Messages Clients</span>
+
+            </a>
+
+            <a
+              class="nav-link"
+              routerLink="/contacts"
+              routerLinkActive="active"
+              (click)="keepMessagesOpen()">
+
+              <i class="fas fa-address-book me-2"></i>
+              <span>Contacts</span>
+
+            </a>
+
+          </nav>
+
+        </div>
+
+        <!-- Règlements -->
+
+        <a
+          class="nav-link"
+          routerLink="/regulations"
+          routerLinkActive="active"
+          (click)="closeAllMenus()">
+
+          <div class="sb-nav-link-icon">
+            <i class="fas fa-file-invoice-dollar"></i>
+          </div>
+
+          <span>Règlements</span>
+
+        </a>
+
+
+        <!-- Statistiques -->
+
+        <a
+          class="nav-link"
+          routerLink="/statistiques"
+          routerLinkActive="active"
+          (click)="closeAllMenus()">
+
+          <div class="sb-nav-link-icon">
+            <i class="fas fa-chart-pie"></i>
+          </div>
+
+          <span>Statistiques</span>
+
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <!-- ==================== FOOTER ==================== -->
+
+    <div class="sb-sidenav-footer {{ setting.footTheme }}" *ngIf="setting$ | async as setting">
+
+      <div class="small">
+        Connecté en tant que :
+      </div>
+
+      <strong *ngIf="customerUser$ | async as user">
+        {{ user.username | titlecase }}
+      </strong>
+
+    </div>
+
+  </nav>
+
+</div>

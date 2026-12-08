@@ -1,0 +1,73 @@
+/* ==========================
+   LIENS PRINCIPAUX
+========================== */
+
+.sb-sidenav .nav-link {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sb-sidenav .nav-link span {
+  flex: 1;
+}
+
+
+/* ==========================
+   FLÈCHE
+========================== */
+
+.sb-sidenav-collapse-arrow {
+  margin-left: auto;
+  transition: transform 0.25s ease;
+}
+
+
+/* Menu ouvert */
+
+.sb-sidenav .nav-link[aria-expanded="true"]
+.sb-sidenav-collapse-arrow {
+  transform: rotate(180deg);
+}
+
+
+/* ==========================
+   SOUS-MENU
+========================== */
+
+.sb-sidenav-menu-nested {
+  padding-left: 0.75rem;
+}
+
+.sb-sidenav-menu-nested .nav-link {
+  min-height: 42px;
+  padding-left: 1.75rem;
+  font-size: 0.9rem;
+}
+
+
+/* ==========================
+   ACTIVE
+========================== */
+
+.sb-sidenav .nav-link.active {
+  font-weight: 600;
+}
+
+
+/* ==========================
+   COLLAPSE
+========================== */
+
+.collapse {
+  transition: height 0.25s ease;
+}
+
+.collapse:not(.show) {
+  display: none;
+}
+
+.collapse.show {
+  display: block;
+}

@@ -1,0 +1,3120 @@
+<div class="container-fluid px-4">
+
+  <!-- =========================================================
+       EN-TÊTE DE PAGE
+  ========================================================== -->
+  <h2
+    class="mt-4 {{ setting.textColor }}"
+    *ngIf="setting$ | async as setting">
+
+    <span class="page-title-icon">
+      <i class="fas fa-cash-register me-2"></i>
+    </span>
+
+    Caisses
+  </h2>
+
+  <ol class="breadcrumb mb-4">
+
+    <li class="breadcrumb-item">
+      <a routerLink="/dashboard" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <i class="fa fa-home me-1"></i>
+        Tableau de bord
+      </a>
+    </li>
+
+    <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+      <i class="fas fa-cash-register"></i>
+      Caisses
+    </li>
+
+  </ol>
+
+
+  <!-- =========================================================
+       ACTIONS RAPIDES
+  ========================================================== -->
+  <div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+        <div>
+
+          <div class="d-flex align-items-center mb-1">
+
+            <div class="section-icon me-3">
+              <i class="fa fa-dashboard"></i>
+            </div>
+
+            <h5 class="mb-0 fw-semibold">
+              Gestion des caisses
+            </h5>
+
+          </div>
+
+          <p class="text-muted mb-0 small">
+            Consultez, ajoutez et gérez les opérations de caisse.
+          </p>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="btn btn-dark btn-sm"
+          (click)="openStatModal()">
+
+          <i class="fa fa-pie-chart me-2"></i>
+          Statistiques
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       LISTE DES CAISSES
+  ========================================================== -->
+  <div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+      <div>
+
+        <h5 class="mb-1 fw-semibold">
+
+          <i class="fas fa-table me-2"></i>
+
+          Liste des caisses
+
+        </h5>
+
+        <small class="text-muted">
+          Historique des opérations enregistrées
+        </small>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="btn btn-primary btn-sm"
+        (click)="openAddModal()">
+
+        <i class="fa fa-plus-circle me-2"></i>
+
+        Ajouter une caisse
+
+      </button>
+
+    </div>
+
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table
+          id="cashBoxesTypeTable"
+          class="table table-hover align-middle mb-0">
+
+          <thead class="table-light">
+
+            <tr>
+
+              <th>
+                <i class="fa fa-cubes me-1 text-muted"></i>
+                TYPE DE CAISSE
+              </th>
+
+              <th>
+                <i class="fa fa-database me-1 text-muted"></i>
+                NOMBRE CAISSES
+              </th>
+
+              <th class="text-center">
+                <i class="fa fa-cogs me-1 text-muted"></i>
+                ACTION
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <tbody></tbody>
+
+        </table>
+
+      </div>
+
+      <br>
+
+
+      <button
+        *ngIf="isSupAdmin$ | async"
+        type="button"
+        class="btn btn-success btn-sm"
+        (click)="openCashBoxHistoryModal()">
+
+        <i class="fa fa-history me-2"></i>
+
+        Historique
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       MODALE : AJOUT D'UNE CAISSE
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="addCashBoxModal"
+    tabindex="-1"
+    aria-labelledby="addCashBoxModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+      <div class="modal-content">
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="d-flex align-items-center">
+
+            <div class="modal-icon me-3">
+              <i class="fa fa-plus-circle"></i>
+            </div>
+
+            <div>
+
+              <h5
+                id="addCashBoxModalLabel"
+                class="modal-title {{ setting.textColor }} fw-semibold mb-0">
+
+                Ajouter une caisse
+
+              </h5>
+
+              <small class="{{ setting.textColor }} opacity-75">
+                Enregistrer une nouvelle opération
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+          <form
+            #addForm="ngForm"
+            autocomplete="off"
+            (ngSubmit)="addCashBox(addForm)">
+
+            <!-- SECTION -->
+            <div class="form-section mb-4">
+
+              <div class="form-section-title mb-3">
+
+                <i class="fa fa-info-circle me-2 text-primary"></i>
+
+                Informations de la caisse
+
+              </div>
+
+
+              <!-- TYPE -->
+              <div class="mb-3">
+
+                <label
+                  for="addCashBoxType"
+                  class="form-label fw-semibold">
+
+                  Type
+                  <span class="text-danger">*</span>
+
+                </label>
+
+
+                <div class="input-group">
+
+                  <span class="input-group-text form-icon-wrapper">
+                    <i class="fa fa-cubes"></i>
+                  </span>
+
+
+                  <select
+                    [(ngModel)]="cashBox.cashBoxType"
+                    name="cashBoxType"
+                    id="addCashBoxType"
+                    (ngModelChange)="onCashBoxTypeChange()"
+                    #addCashBoxTypeModel="ngModel"
+                    class="form-select"
+                    [class.is-invalid]="addCashBoxTypeModel.invalid && addCashBoxTypeModel.touched"
+                    required>
+
+                    <option
+                      [ngValue]="null"
+                      disabled>
+
+                      -- Sélectionnez un type --
+
+                    </option>
+
+
+                    <option
+                      *ngFor="let cashboxType of cashboxtypes"
+                      [ngValue]="cashboxType">
+
+                      {{ cashboxType | uppercase }}
+
+                    </option>
+
+                  </select>
+
+                </div>
+
+
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="addCashBoxTypeModel.invalid && addCashBoxTypeModel.touched">
+
+                  <i class="fa fa-exclamation-circle me-1"></i>
+
+                  Le type est obligatoire.
+
+                </div>
+
+              </div>
+
+
+              <!-- MONTANT -->
+              <div class="mb-3">
+
+                <label
+                  for="addCashBoxAmount"
+                  class="form-label fw-semibold">
+
+                  Montant
+
+                  <span *ngIf="setting$ | async as setting">
+                    ({{ setting.currency }})
+                  </span>
+
+                  <span class="text-danger">*</span>
+
+                </label>
+
+
+                <div class="input-group">
+
+                  <span class="input-group-text form-icon-wrapper">
+                    <i class="fa fa-money-bill-wave"></i>
+                  </span>
+
+
+                  <input
+                    type="number"
+                    id="addCashBoxAmount"
+                    name="amount"
+                    [(ngModel)]="cashBox.amount"
+                    min="0"
+                    step="0.01"
+                    placeholder="Ex. 10000"
+                    #addCashBoxAmountModel="ngModel"
+                    class="form-control"
+                    [class.is-invalid]="addCashBoxAmountModel.invalid && addCashBoxAmountModel.touched"
+                    required>
+
+                </div>
+
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="addCashBoxAmountModel.invalid && addCashBoxAmountModel.touched">
+
+                  <i class="fa fa-exclamation-circle me-1"></i>
+
+                  <span *ngIf="addCashBoxAmountModel.hasError('required')">
+                    Le montant est obligatoire.
+                  </span>
+
+                  <span *ngIf="addCashBoxAmountModel.hasError('min')">
+                    Le montant doit être supérieur ou égal à 0.
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <!-- NATURE -->
+              <div
+                class="mb-3"
+                *ngIf="cashBox.cashBoxType">
+
+                <label
+                  for="addCashBoxNature"
+                  class="form-label fw-semibold">
+
+                  Nature
+                  <span class="text-danger">*</span>
+
+                </label>
+
+
+                <div class="input-group">
+
+                  <span class="input-group-text form-icon-wrapper">
+                    <i class="fa fa-tags"></i>
+                  </span>
+
+
+                  <select
+                    [(ngModel)]="cashBox.cashBoxNature"
+                    (ngModelChange)="onCashBoxNatureChange()"
+                    name="cashBoxNature"
+                    id="addCashBoxNature"
+                    #addCashBoxNatureModel="ngModel"
+                    class="form-select"
+                    [class.is-invalid]="addCashBoxNatureModel.invalid && addCashBoxNatureModel.touched"
+                    required>
+
+                    <option
+                      [ngValue]="null"
+                      disabled>
+
+                      -- Sélectionnez une nature --
+
+                    </option>
+
+
+                    <option
+                      *ngFor="let cashboxNature of filteredCashboxNatures"
+                      [ngValue]="cashboxNature">
+
+                      {{ cashboxNature | uppercase }}
+
+                    </option>
+
+                  </select>
+
+                </div>
+
+
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="addCashBoxNatureModel.invalid && addCashBoxNatureModel.touched">
+
+                  <i class="fa fa-exclamation-circle me-1"></i>
+
+                  La nature est obligatoire.
+
+                </div>
+
+              </div>
+
+
+              <!-- COMMENTAIRE -->
+              <div
+                class="mb-3"
+                *ngIf="
+                  cashBox.cashBoxNature === CashBoxNature.AUTRE ||
+                  cashBox.cashBoxNature === CashBoxNature.RETRAIT ||
+                  cashBox.cashBoxNature === CashBoxNature.DEPOT
+                ">
+
+                <label
+                  for="addCashBoxComment"
+                  class="form-label fw-semibold">
+
+                  Commentaire
+                  <span class="text-danger">*</span>
+
+                </label>
+
+
+                <div class="input-group">
+
+                  <span class="input-group-text form-icon-wrapper align-items-start pt-2">
+                    <i class="fa fa-comment"></i>
+                  </span>
+
+
+                  <textarea
+                    [(ngModel)]="cashBox.comment"
+                    #addCashCommentModel="ngModel"
+                    name="comment"
+                    id="addCashBoxComment"
+                    rows="4"
+                    class="form-control"
+                    [class.is-invalid]="addCashCommentModel.invalid && addCashCommentModel.touched"
+                    placeholder="Saisissez un commentaire..."
+                    required>
+                  </textarea>
+
+                </div>
+
+
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="addCashCommentModel.invalid && addCashCommentModel.touched">
+
+                  <i class="fa fa-exclamation-circle me-1"></i>
+
+                  Le commentaire est obligatoire.
+
+                </div>
+
+                <div
+                  *ngIf="errorMessage"
+                  class="form-error-message">
+
+                  <i class="fa fa-exclamation-triangle me-2"></i>
+
+                  {{ errorMessage }}
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- NOTE -->
+            <div class="alert alert-light border d-flex align-items-start mb-0">
+
+              <i class="fa fa-info-circle text-primary me-2 mt-1"></i>
+
+              <small class="text-muted">
+
+                Les champs marqués d'un
+                <span class="text-danger">*</span>
+                sont obligatoires.
+
+              </small>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-bs-dismiss="modal">
+
+                <i class="fa fa-times me-1"></i>
+
+                Annuler
+
+              </button>
+
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-sm"
+                [disabled]="addForm.invalid">
+
+                <i class="fa fa-check me-1"></i>
+
+                Enregistrer
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       MODALE : STATISTIQUES
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="statModal"
+    tabindex="-1"
+    aria-labelledby="statModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+      <div class="modal-content">
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="d-flex align-items-center">
+
+            <div class="modal-icon me-3">
+              <i class="fa fa-pie-chart"></i>
+            </div>
+
+            <div>
+
+              <h5
+                id="statModalLabel"
+                class="modal-title {{ setting.textColor }} fw-semibold mb-0">
+
+                Statistiques des caisses
+
+              </h5>
+
+              <small class="{{ setting.textColor }} opacity-75">
+                Synthèse des mouvements de caisse
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+          <div class="container-fluid px-0">
+
+            <div class="row g-3">
+
+
+              <!-- TYPE DE CAISSE -->
+              <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                  <div class="card-header bg-light">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fa fa-cubes me-2 text-primary"></i>
+
+                      TYPE DE CAISSE
+
+                    </h6>
+
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-down me-1 text-success"></i>
+
+                        Total des entrées
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value text-success fw-bold">
+                        {{ recipeCashBox?.totalCashBoxEntree| number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-up me-1 text-danger"></i>
+
+                        Total des sorties
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value text-danger fw-bold">
+                        {{ recipeCashBox?.totalCashBoxSortie| number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label fw-semibold">
+
+                        <i class="fa fa-calculator me-1"></i>
+
+                        <b>TOTAL</b>
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+
+                      <span class="info-value">
+
+                        <b
+                          *ngIf="recipeCashBox?.totalCashBox! >=0"
+                          class="text-success fs-5">
+
+                          {{ recipeCashBox?.totalCashBox | number:'1.2-2' }}
+
+                        </b>
+
+
+                        <b
+                          *ngIf="recipeCashBox?.totalCashBox! < 0"
+                          class="text-danger fs-5">
+
+                          {{ recipeCashBox?.totalCashBox | number:'1.2-2' }}
+
+                        </b>
+
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- NATURE -->
+              <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                  <div class="card-header bg-light">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fa fa-tags me-2 text-primary"></i>
+
+                      NATURE DE LA CAISSE
+
+                    </h6>
+
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-home me-1 text-muted"></i>
+
+                        Total loyer
+
+                      </span>
+
+                      <span class="info-value">
+                        {{ recipeCashBox?.totalCashBoxLoyer| number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-bolt me-1 text-muted"></i>
+
+                        Total électricité
+
+                      </span>
+
+                      <span class="info-value">
+                        {{ recipeCashBox?.totalCashBoxElectricity| number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-globe me-1 text-muted"></i>
+
+                        Total internet
+
+                      </span>
+
+                      <span class="info-value">
+                        {{ recipeCashBox?.totalCashBoxInternent| number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-phone me-1 text-muted"></i>
+
+                        Total téléphone
+
+                      </span>
+
+                      <span class="info-value">
+                        {{ recipeCashBox?.totalCashBoxPhone| number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-plus-circle me-1 text-success"></i>
+
+                        Autres entrées
+
+                      </span>
+
+                      <span class="info-value text-success">
+                        {{ recipeCashBox?.totalCashBoxAutreEntree| number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-minus-circle me-1 text-danger"></i>
+
+                        Autres sorties
+
+                      </span>
+
+                      <span class="info-value text-danger">
+                        {{ recipeCashBox?.totalCashBoxAutreSortie| number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- BANQUE -->
+              <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                  <div class="card-header bg-light">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fa fa-university me-2 text-primary"></i>
+
+                      BANQUE
+
+                    </h6>
+
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-down me-1 text-success"></i>
+
+                        Total des dépôts
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value text-success fw-bold">
+                        {{ recipeCashBox?.totalBankEntree| number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-up me-1 text-danger"></i>
+
+                        Total des retraits
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value text-danger fw-bold">
+                        {{ recipeCashBox?.totalBankSortie | number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label fw-semibold">
+
+                        <i class="fa fa-calculator me-1"></i>
+
+                        <b>TOTAL</b>
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+
+                      <span class="info-value">
+
+                        <b
+                          *ngIf="recipeCashBox?.totalBank! >= 0"
+                          class="text-success fs-5">
+
+                          {{ recipeCashBox?.totalBank | number:'1.2-2' }}
+                        </b>
+
+
+                        <b
+                          *ngIf="recipeCashBox?.totalBank! < 0"
+                          class="text-danger fs-5">
+
+                          {{ recipeCashBox?.totalBank | number:'1.2-2' }}
+
+                        </b>
+
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- SOLDE -->
+              <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                  <div class="card-header bg-light">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fa fa-inbox me-2 text-primary"></i>
+
+                      SOLDE
+
+                    </h6>
+
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-up me-1 text-success"></i>
+
+                        Solde des cartes
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value text-success fw-bold">
+                        {{ cardTotal | number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-up me-1 text-success"></i>
+
+                        Solde de caisse
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value text-danger fw-bold">
+                        {{ recipeCashBox?.totalCashBox| number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-up me-1 text-success"></i>
+
+                        Solde des prêts
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value text- fw-bold">
+                        {{ statistics?.totalLoanRequest | number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-down me-1 text-danger"></i>
+
+                        Solde des salaires
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value text- fw-bold">
+                        {{ netTotal | number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+                    <div class="info-item">
+
+                      <span class="info-label fw-semibold">
+
+                        <i class="fa fa-calculator me-1"></i>
+                        <b>
+                          TOTAL
+                        </b>
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+
+                      <span class="info-value">
+
+                        <h1 class="text-success fs-5 card-status status-closed">
+
+                          {{ totalSolde | number:'1.2-2' }}
+
+                        </h1>
+
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- SOLDE GLOBAL -->
+              <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                  <div class="card-header bg-light">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fa fa-ticket me-2 text-primary"></i>
+
+                      SOLDE GLOBAL
+
+                    </h6>
+
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-down me-1 text-success"></i>
+
+                        Total de la banque
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value">
+                        <b
+                          *ngIf="recipeCashBox?.totalBank! >=0"
+                          class="text-success fs-5">
+
+                          {{ recipeCashBox?.totalBank | number:'1.2-2' }}
+
+                        </b>
+
+
+                        <b
+                          *ngIf="recipeCashBox?.totalBank! < 0"
+                          class="text-danger fs-5">
+
+                          {{ recipeCashBox?.totalBank | number:'1.2-2' }}
+
+                        </b>
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-down me-1 text-success"></i>
+
+                        Total des soldes
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value">
+                        <b
+                          *ngIf="totalSolde >= 0"
+                          class="text-success fs-5">
+
+                          {{ totalSolde | number:'1.2-2' }}
+
+                        </b>
+
+
+                        <b
+                          *ngIf="totalSolde < 0"
+                          class="text-danger fs-5">
+
+                          {{ totalSolde | number:'1.2-2' }}
+
+                        </b>
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label fw-semibold">
+
+                        <i class="fa fa-calculator me-1"></i>
+
+                        <b>TOTAL</b>
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+
+                      <span class="info-value card-status status-closed">
+
+                        <b
+                          *ngIf="(totalSolde + recipeCashBox?.totalBank!) >= 0"
+                          class="text-success fs-5">
+
+                          {{ (totalSolde + recipeCashBox?.totalBank!) | number:'1.2-2' }}
+
+                        </b>
+
+
+                        <b
+                          *ngIf="(totalSolde + recipeCashBox?.totalBank!) < 0"
+                          class="text-danger fs-5">
+
+                          {{ (totalSolde + recipeCashBox?.totalBank!) | number:'1.2-2' }}
+
+                        </b>
+
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- SOLDE TOTAL RETENU -->
+              <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                  <div class="card-header bg-light">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fa fa-ticket me-2 text-primary"></i>
+
+                      SOLDE RETENU
+
+                    </h6>
+
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-down me-1 text-success"></i>
+
+                        Total carte retenu
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value">
+                        <span
+                          *ngIf="totalKeptCard >= 0"
+                          class="text-success fs-5">
+
+                          {{ totalKeptCard | number:'1.2-2' }}
+
+                      </span>
+
+
+                        <span
+                          *ngIf="totalKeptCard < 0"
+                          class="text-danger fs-5">
+
+                          {{ totalKeptCard | number:'1.2-2' }}
+
+                        </span>
+                      </span>
+
+                    </div>
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-down me-1 text-success"></i>
+
+                        Total prêt retenu
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value">
+                        <b
+                          *ngIf="statistics?.totalLoanRequest! >= 0"
+                          class="text-success fs-5">
+
+                          {{ statistics?.totalLoanRequest | number:'1.2-2' }}
+
+                        </b>
+
+
+                        <b
+                          *ngIf="statistics?.totalLoanRequest! < 0"
+                          class="text-danger fs-5">
+
+                          {{ statistics?.totalLoanRequest | number:'1.2-2' }}
+
+                        </b>
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-down me-1 text-success"></i>
+
+                        Total caisse Entrée-Sortie
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value">
+                        <b
+                          *ngIf="recipeCashBox?.totalCashBox! >= 0"
+                          class="text-success fs-5">
+
+                          {{ recipeCashBox?.totalCashBox! | number:'1.2-2' }}
+
+                        </b>
+
+
+                        <b
+                          *ngIf="recipeCashBox?.totalCashBox! < 0"
+                          class="text-danger fs-5">
+
+                          {{ recipeCashBox?.totalCashBox! | number:'1.2-2' }}
+
+                        </b>
+                      </span>
+
+                    </div>
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-up me-1 text-danger"></i>
+
+                        Total salaire
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value">
+                        <b
+                          *ngIf="netTotal >= 0"
+                          class="text-success fs-5">
+
+                          {{ netTotal | number:'1.2-2' }}
+
+                        </b>
+
+
+                        <b
+                          *ngIf="netTotal < 0"
+                          class="text-danger fs-5">
+
+                          {{ netTotal | number:'1.2-2' }}
+
+                        </b>
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label fw-semibold">
+
+                        <i class="fa fa-calculator me-1"></i>
+
+                        <b>TOTAL</b>
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+
+                      <span class="info-value card-status status-closed">
+
+                        <b
+                          *ngIf="totalSoldeRemain >= 0"
+                          class="text-success fs-5">
+
+                          {{ totalSoldeRemain | number:'1.2-2' }}
+
+                        </b>
+
+
+                        <b
+                          *ngIf="totalSoldeRemain < 0"
+                          class="text-danger fs-5">
+
+                          {{ totalSoldeRemain | number:'1.2-2' }}
+
+                        </b>
+
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- SOLDE RETENU DE L'ENTREPRISE -->
+              <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                  <div class="card-header bg-light">
+
+                    <h6 class="mb-0 fw-bold" *ngIf="setting$ | async as setting">
+
+                      <i class="fa fa-ticket me-2 text-primary"></i>
+
+                      SOLDE RETENU DE {{ setting.nameApp }}
+
+                    </h6>
+
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-down me-1 text-success"></i>
+
+                        Solde global
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value">
+                        <b
+                          *ngIf="(totalSolde + recipeCashBox?.totalBank!) >=0"
+                          class="text-success fs-5">
+
+                          {{ (totalSolde + recipeCashBox?.totalBank!) | number:'1.2-2' }}
+
+                        </b>
+
+
+                        <b
+                          *ngIf="(totalSolde + recipeCashBox?.totalBank!) < 0"
+                          class="text-danger fs-5">
+
+                          {{ (totalSolde + recipeCashBox?.totalBank!) | number:'1.2-2' }}
+
+                        </b>
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-arrow-down me-1 text-success"></i>
+
+                        Total retenu
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value">
+                        <b
+                          *ngIf="totalSoldeRemain >= 0"
+                          class="text-success fs-5">
+
+                          {{ totalSoldeRemain | number:'1.2-2' }}
+
+                        </b>
+
+
+                        <b
+                          *ngIf="totalSoldeRemain < 0"
+                          class="text-danger fs-5">
+
+                          {{ totalSoldeRemain | number:'1.2-2' }}
+
+                        </b>
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label fw-semibold">
+
+                        <i class="fa fa-calculator me-1"></i>
+
+                        <b>TOTAL</b>
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+
+                      <span class="info-value card-status status-closed">
+
+                        <b
+                          *ngIf="(totalSolde + recipeCashBox?.totalBank!) - totalSoldeRemain >= 0"
+                          class="text-success fs-5">
+
+                          {{ (totalSolde + recipeCashBox?.totalBank!) - totalSoldeRemain | number:'1.2-2' }}
+
+                        </b>
+
+
+                        <b
+                          *ngIf="(totalSolde + recipeCashBox?.totalBank!) - totalSoldeRemain < 0"
+                          class="text-danger fs-5">
+
+                          {{ (totalSolde + recipeCashBox?.totalBank!) - totalSoldeRemain | number:'1.2-2' }}
+
+                        </b>
+
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+    <!-- ========================================================= -->
+  <!-- CASBOX NATURE LIST MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="cashBoxesTypeModal"
+    tabindex="-1"
+    aria-labelledby="cardsModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+      <div class="modal-content">
+
+        <!-- HEADER -->
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-credit-card"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title mb-0 {{ setting.textColor }}"
+                id="cardsModalLabel">
+
+                Liste des caisses
+
+              </h4>
+
+              <small class="{{ setting.textColor }} opacity-75">
+                Historique des caisses d'un type
+              </small>
+
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+        <div class="modal-body">
+
+          <!-- CUSTOMER SUMMARY -->
+          <div class="information-card mb-4">
+
+            <div class="information-card-icon">
+              <i class="fa fa-user"></i>
+            </div>
+
+            <div class="information-card-content">
+
+              <span class="information-label">
+                TYPE CAISSE
+              </span>
+
+              <strong class="information-value">
+                {{ cashBoxType }}
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <!-- TABLE -->
+          <div class="table-responsive">
+
+            <table
+              id="cashBoxesNatureTable"
+              class="table table-hover align-middle">
+
+              <thead class="table-light">
+
+                <tr>
+
+                  <th class="text-center">
+                    <i class="fa fa-credit-card me-1"></i>
+                    TYPE DE CAISSE
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fa fa-database me-1"></i>
+                    NOMBRE NATURES
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fa fa-cogs me-1"></i>
+                    ACTION
+                  </th>
+
+                </tr>
+
+              </thead>
+
+              <tbody></tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- DEPOSITS LIST MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="cashBoxesModal"
+    tabindex="-1"
+    aria-labelledby="depositsModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+      <div class="modal-content">
+
+        <!-- HEADER -->
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-list-alt"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title mb-0 {{ setting.textColor }}"
+                id="depositsModalLabel">
+
+                Liste des caisses
+
+              </h4>
+
+              <small class="{{ setting.textColor }} opacity-75">
+                Historique des caisses d'une nature
+              </small>
+
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+        <div class="modal-body">
+
+
+          <!-- =================================================== -->
+          <!-- CARD SUMMARY -->
+          <!-- =================================================== -->
+
+          <div class="card-summary mb-4">
+
+            <!-- CASHBOX TYPE -->
+            <div class="text-center">
+                <h4><i class="fa fa-cogs"></i> {{ cashBoxNature }}</h4>
+              </div>
+            <hr>
+            <div class="card-summary-top">
+
+              <div class="card-summary-icon">
+                <i class="fa fa-table"></i>
+              </div>
+
+              <div class="card-summary-info">
+
+                <span class="summary-label">
+                  TYPE
+                </span>
+
+                <strong class="summary-card-number">
+                  {{ cashBoxType }}
+                </strong>
+
+              </div>
+
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- AMOUNT -->
+
+            <div class="amount-summary">
+
+              <div class="amount-summary-icon">
+                <i class="fas fa-cogs"></i>
+              </div>
+
+              <div>
+
+                <span class="summary-label">
+                 NATURE
+                </span>
+
+                <strong class="amount-value">
+                  {{ cashBoxNature }}
+                </strong>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- =================================================== -->
+          <!-- DEPOSITS TABLE -->
+          <!-- =================================================== -->
+
+          <div class="table-responsive">
+
+            <table
+              id="datatablesSimple"
+              class="table table-hover align-middle">
+
+              <thead class="table-light">
+              <tr>
+
+                <th class="text-center">
+                  <i class="fas fa-money-bill-wave me-1"></i>
+                  MONTANT
+                </th>
+
+                <th class="text-center">
+                  <i class="fa fa-calendar me-1"></i>
+                  DATE
+                </th>
+
+                <th>
+                  <i class="fa fa-user me-1"></i>
+                  ADMINISTRATEUR
+                </th>
+
+                <th class="text-center">
+                  <i class="fa fa-cogs me-1"></i>
+                  ACTIONS
+                </th>
+
+              </tr>
+            </thead>
+
+              <tbody></tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       MODALE : MODIFICATION
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="updateCashBoxModal"
+    tabindex="-1"
+    aria-labelledby="updateCashBoxModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+      <div class="modal-content">
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="d-flex align-items-center">
+
+            <div class="modal-icon me-3">
+              <i class="fa fa-pencil"></i>
+            </div>
+
+            <div>
+
+              <h5
+                id="updateCashBoxModalLabel"
+                class="modal-title {{ setting.textColor }} fw-semibold mb-0">
+
+                Modifier la caisse
+
+              </h5>
+
+              <small class="{{ setting.textColor }} opacity-75">
+                Modifier les informations de l'opération
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+          <form
+            #updateForm="ngForm"
+            autocomplete="off"
+            (ngSubmit)="updCashBox(updateForm)">
+
+            <div class="form-section mb-4">
+
+              <div class="form-section-title mb-3">
+
+                <i class="fa fa-edit me-2 text-primary"></i>
+
+                Informations de la caisse
+
+              </div>
+
+
+              <!-- TYPE -->
+              <div class="mb-3">
+
+                <label
+                  for="updateCashBoxType"
+                  class="form-label fw-semibold">
+
+                  Type
+                  <span class="text-danger">*</span>
+
+                </label>
+
+
+                <div class="input-group">
+
+                  <span class="input-group-text form-icon-wrapper">
+                    <i class="fa fa-cubes"></i>
+                  </span>
+
+
+                  <select
+                    [(ngModel)]="cashBox.cashBoxType"
+                    name="cashBoxType"
+                    id="updateCashBoxType"
+                    (ngModelChange)="onCashBoxTypeChange()"
+                    #updateCashBoxTypeModel="ngModel"
+                    class="form-select"
+                    [class.is-invalid]="updateCashBoxTypeModel.invalid && updateCashBoxTypeModel.touched"
+                    required>
+
+                    <option
+                      [ngValue]="null"
+                      disabled>
+
+                      -- Sélectionnez un type --
+
+                    </option>
+
+
+                    <option
+                      *ngFor="let cashboxType of cashboxtypes"
+                      [ngValue]="cashboxType">
+
+                      {{ cashboxType | uppercase }}
+
+                    </option>
+
+                  </select>
+
+                </div>
+
+
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="updateCashBoxTypeModel.invalid && updateCashBoxTypeModel.touched">
+
+                  <i class="fa fa-exclamation-circle me-1"></i>
+
+                  Le type est obligatoire.
+
+                </div>
+
+              </div>
+
+
+              <!-- MONTANT -->
+              <div class="mb-3">
+
+                <label
+                  for="updateCashBoxAmount"
+                  class="form-label fw-semibold">
+
+                  Montant
+
+                  <span *ngIf="setting$ | async as setting">
+                    ({{ setting.currency }})
+                  </span>
+
+                  <span class="text-danger">*</span>
+
+                </label>
+
+
+                <div class="input-group">
+
+                  <span class="input-group-text form-icon-wrapper">
+                    <i class="fa fa-money-bill-wave"></i>
+                  </span>
+
+
+                  <input
+                    type="number"
+                    id="updateCashBoxAmount"
+                    name="amount"
+                    [(ngModel)]="cashBox.amount"
+                    min="0"
+                    step="0.01"
+                    placeholder="Ex. 10000"
+                    #updateAmountModel="ngModel"
+                    class="form-control"
+                    [class.is-invalid]="updateAmountModel.invalid && updateAmountModel.touched"
+                    required>
+
+                </div>
+
+
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="updateAmountModel.invalid && updateAmountModel.touched">
+
+                  <i class="fa fa-exclamation-circle me-1"></i>
+
+                  <span *ngIf="updateAmountModel.hasError('required')">
+                    Le montant est obligatoire.
+                  </span>
+
+                  <span *ngIf="updateAmountModel.hasError('min')">
+                    Le montant doit être supérieur ou égal à 0.
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <!-- NATURE -->
+              <div
+                class="mb-3"
+                *ngIf="cashBox.cashBoxType">
+
+                <label
+                  for="updateCashBoxNature"
+                  class="form-label fw-semibold">
+
+                  Nature
+                  <span class="text-danger">*</span>
+
+                </label>
+
+
+                <div class="input-group">
+
+                  <span class="input-group-text form-icon-wrapper">
+                    <i class="fa fa-tags"></i>
+                  </span>
+
+
+                  <select
+                    [(ngModel)]="cashBox.cashBoxNature"
+                    (ngModelChange)="onCashBoxNatureChange()"
+                    name="cashBoxNature"
+                    id="updateCashBoxNature"
+                    #updateCashBoxNatureModel="ngModel"
+                    class="form-select"
+                    [class.is-invalid]="updateCashBoxNatureModel.invalid && updateCashBoxNatureModel.touched"
+                    required>
+
+                    <option
+                      [ngValue]="null"
+                      disabled>
+
+                      -- Sélectionnez une nature --
+
+                    </option>
+
+
+                    <option
+                      *ngFor="let cashboxNature of filteredCashboxNatures"
+                      [ngValue]="cashboxNature">
+
+                      {{ cashboxNature | uppercase }}
+
+                    </option>
+
+                  </select>
+
+                </div>
+
+
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="updateCashBoxNatureModel.invalid && updateCashBoxNatureModel.touched">
+
+                  <i class="fa fa-exclamation-circle me-1"></i>
+
+                  La nature est obligatoire.
+
+                </div>
+
+              </div>
+
+
+              <!-- COMMENTAIRE -->
+              <div
+                class="mb-3"
+                *ngIf="
+                  cashBox.cashBoxNature === CashBoxNature.AUTRE ||
+                  cashBox.cashBoxNature === CashBoxNature.RETRAIT ||
+                  cashBox.cashBoxNature === CashBoxNature.DEPOT
+                ">
+
+                <label
+                  for="updateCashBoxComment"
+                  class="form-label fw-semibold">
+
+                  Commentaire
+                  <span class="text-danger">*</span>
+
+                </label>
+
+
+                <div class="input-group">
+
+                  <span class="input-group-text form-icon-wrapper align-items-start pt-2">
+                    <i class="fa fa-comment"></i>
+                  </span>
+
+
+                  <textarea
+                    [(ngModel)]="cashBox.comment"
+                    #updateCommentModel="ngModel"
+                    name="comment"
+                    id="updateCashBoxComment"
+                    rows="4"
+                    class="form-control"
+                    [class.is-invalid]="updateCommentModel.invalid && updateCommentModel.touched"
+                    placeholder="Saisissez un commentaire..."
+                    required>
+                  </textarea>
+
+                </div>
+
+
+                <div
+                  class="invalid-feedback d-block"
+                  *ngIf="updateCommentModel.invalid && updateCommentModel.touched">
+
+                  <i class="fa fa-exclamation-circle me-1"></i>
+
+                  Le commentaire est obligatoire.
+
+                </div>
+
+              </div>
+
+              <div
+                *ngIf="errorMessage"
+                class="form-error-message">
+
+                <i class="fa fa-exclamation-triangle me-2"></i>
+
+                {{ errorMessage }}
+
+              </div>
+
+            </div>
+
+
+            <div class="alert alert-light border d-flex align-items-start mb-0">
+
+              <i class="fa fa-info-circle text-primary me-2 mt-1"></i>
+
+              <small class="text-muted">
+
+                Les champs marqués d'un
+                <span class="text-danger">*</span>
+                sont obligatoires.
+
+              </small>
+
+            </div>
+
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-bs-dismiss="modal">
+
+                <i class="fa fa-times me-1"></i>
+
+                Annuler
+
+              </button>
+
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-sm"
+                [disabled]="updateForm.invalid">
+
+                <i class="fa fa-check me-1"></i>
+
+                Enregistrer les modifications
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       MODALE : DÉTAIL
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="detailModal"
+    tabindex="-1"
+    aria-labelledby="detailModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+      <div class="modal-content">
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="d-flex align-items-center">
+
+            <div class="modal-icon me-3">
+              <i class="fa fa-eye"></i>
+            </div>
+
+            <div>
+
+              <h5
+                id="detailModalLabel"
+                class="modal-title {{ setting.textColor }} fw-semibold mb-0">
+
+                Détail de la caisse
+
+              </h5>
+
+              <small class="{{ setting.textColor }} opacity-75">
+                Informations détaillées de l'opération
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+          <div class="container-fluid px-0">
+
+            <div class="row g-3">
+
+
+              <!-- INFORMATIONS CAISSE -->
+              <div class="col-md-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                  <div class="card-header bg-light">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fa fa-money me-2 text-primary"></i>
+
+                      Informations de la caisse
+
+                    </h6>
+
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+                        <i class="fa fa-cubes me-1"></i>
+                        Type
+                      </span>
+
+                      <span class="info-value">
+                        {{ selectedCashBox?.cashBoxType }}
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fas fa-money-bill-wave me-1"></i>
+
+                        Montant
+
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+
+                      </span>
+
+                      <span class="info-value fw-bold">
+                        {{ selectedCashBox?.amount | number:'1.2-2' }}
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-tags me-1"></i>
+
+                        Nature
+
+                      </span>
+
+                      <span class="info-value">
+                        {{ selectedCashBox?.cashBoxNature }}
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-calendar me-1"></i>
+
+                        Date
+
+                      </span>
+
+                      <span class="info-value">
+
+                        {{ selectedCashBox?.createdAt | date:"dd/MM/yyyy" }}
+
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- ADMINISTRATION -->
+              <div class="col-md-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                  <div class="card-header bg-light">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fa fa-user me-2 text-primary"></i>
+
+                      Administration
+
+                    </h6>
+
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div class="info-item">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-user me-1"></i>
+
+                        Administrateur
+
+                      </span>
+
+                      <span class="info-value">
+                        {{ selectedCashBox?.userName }}
+                      </span>
+
+                    </div>
+
+
+                    <div class="info-item align-items-start">
+
+                      <span class="info-label">
+
+                        <i class="fa fa-comment me-1"></i>
+
+                        Commentaire
+
+                      </span>
+
+                      <span class="info-value text-break">
+
+                        {{ selectedCashBox?.comment }}
+
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       MODALE : INFORMATION / SUCCÈS
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="infoModal"
+    tabindex="-1"
+    aria-labelledby="infoModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content">
+
+        <div class="modal-header">
+
+          <div class="d-flex align-items-center">
+
+            <div class="success-icon me-3">
+              <i class="fa fa-check"></i>
+            </div>
+
+            <h5
+              id="infoModalLabel"
+              class="modal-title fw-semibold mb-0">
+
+              Information
+
+            </h5>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+          <!-- AJOUT -->
+          <div *ngIf="statusInfo">
+
+            <div class="success-state text-center">
+
+              <div class="success-state-icon mb-3">
+                <i class="fa fa-check-circle"></i>
+              </div>
+
+              <h6 class="fw-semibold mb-2">
+                Caisse enregistrée avec succès !
+              </h6>
+
+              <p class="text-muted small mb-0">
+                La nouvelle caisse a bien été enregistrée.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- MODIFICATION -->
+          <div *ngIf="!statusInfo">
+
+            <div class="success-state text-center">
+
+              <div class="success-state-icon mb-3">
+                <i class="fa fa-check-circle"></i>
+              </div>
+
+              <h6 class="fw-semibold mb-2">
+                Caisse modifiée avec succès !
+              </h6>
+
+              <p class="text-muted small mb-0">
+                Les informations de la caisse ont bien été mises à jour.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-check me-1"></i>
+
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       MODALE : SUPPRESSION
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="deleteModal"
+    tabindex="-1"
+    aria-labelledby="deleteModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content">
+
+        <div class="modal-header">
+
+          <div class="d-flex align-items-center">
+
+            <div class="warning-icon me-3">
+              <i class="fa fa-exclamation-triangle"></i>
+            </div>
+
+            <h5
+              id="deleteModalLabel"
+              class="modal-title fw-semibold mb-0">
+
+              Confirmation
+
+            </h5>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+          <div class="danger-confirmation text-center">
+
+            <div class="danger-confirmation-icon mb-3">
+              <i class="fa fa-trash"></i>
+            </div>
+
+            <h6 class="fw-semibold mb-2">
+              Supprimer cette caisse ?
+            </h6>
+
+            <p class="text-muted small mb-0">
+
+              Voulez-vous vraiment supprimer cette caisse ?
+
+            </p>
+
+            <div class="delete-warning-box mt-3">
+
+              <i class="fa fa-exclamation-triangle"></i>
+
+              <span>
+                Cette opération est irréversible.
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+
+            Annuler
+
+          </button>
+
+
+          <button
+            type="button"
+            class="btn btn-danger btn-sm"
+            *ngIf="selectedCashBox"
+            (click)="deleteCashBox(selectedCashBox.publicId!)">
+
+            <i class="fa fa-trash me-1"></i>
+
+            Supprimer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODALE : HISTORIQUE DE LA CAISSE
+========================================================== -->
+<div
+  class="modal fade"
+  id="cashBoxHistoryModal"
+  tabindex="-1"
+  aria-labelledby="cashBoxHistoryModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+    <div class="modal-content">
+
+      <!-- EN-TÊTE -->
+      <div
+        *ngIf="setting$ | async as setting"
+        class="modal-header {{ setting.bodyTheme }}">
+
+        <div class="d-flex align-items-center">
+          <div class="modal-icon me-3">
+            <i class="fa fa-history"></i>
+          </div>
+
+          <div>
+            <h5
+              id="cashBoxHistoryModalLabel"
+              class="modal-title {{ setting.textColor }} fw-semibold mb-0">
+              Historique de la caisse
+            </h5>
+
+            <small class="{{ setting.textColor }} opacity-75">
+              Traçabilité des créations, modifications et suppressions
+            </small>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+      </div>
+
+      <!-- CONTENU -->
+      <div class="modal-body">
+
+        <!-- Résumé de la caisse -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body">
+            <div class="row g-3">
+
+              <div class="col-md-12">
+            <!-- SUMMARY -->
+                <div class="history-summary-card mb-4">
+
+                  <!-- ICON -->
+                  <div class="history-summary-icon">
+                    <i class="fas fa-database"></i>
+                  </div>
+
+                  <!-- OPERATIONS COUNT -->
+                  <div class="flex-grow-1">
+                    <span class="history-summary-label">
+                      Nombre d'opérations enregistrées
+                    </span>
+
+                    <h4 class="history-summary-value mb-0">
+                      {{ cashBoxHistory.length }}
+                    </h4>
+                  </div>
+
+                  <!-- STATUS -->
+                  <div class="history-summary-status">
+                    <i class="fas fa-check-circle me-1"></i>
+                    Historique disponible
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+            <div class="row g-3" *ngIf="selectedCashBox">
+
+              <div class="col-md-4">
+
+                <div class="card-summary-top">
+
+                  <div class="card-summary-icon">
+                    <i class="fa fa-cubes"></i>
+                  </div>
+
+                  <div class="card-summary-info">
+
+                    <span class="summary-label">
+                      TYPE
+                    </span>
+
+                    <strong class="summary-card-number">
+                      {{ selectedCashBox.cashBoxType }}
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="col-md-4">
+
+                <div class="card-summary-top">
+
+                  <div class="card-summary-icon">
+                    <i class="fa fa-table"></i>
+                  </div>
+
+                  <div class="card-summary-info">
+
+                    <span class="summary-label">
+                      NATURE
+                    </span>
+
+                    <strong class="summary-card-number">
+                      {{ selectedCashBox.cashBoxNature }}
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="col-md-4">
+
+                <div class="card-summary-top">
+
+                  <div class="card-summary-icon">
+                    <i class="fa fa-money-bill-wave"></i>
+                  </div>
+
+                  <div class="card-summary-info">
+
+                    <span class="summary-label">
+                      MONTANT ACTUEL
+                    </span>
+
+                    <strong class="summary-card-number">
+                      {{ selectedCashBox.amount | number:'1.2-2' }}
+                      <span *ngIf="setting$ | async as setting">
+                        {{ setting.currency }}
+                      </span>
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Chargement -->
+        <div class="text-center py-4" *ngIf="historyLoading">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Chargement...</span>
+          </div>
+          <p class="text-muted mt-2 mb-0">
+            Chargement de l'historique...
+          </p>
+        </div>
+
+        <!-- Erreur -->
+        <div class="alert alert-danger" *ngIf="historyError">
+          <i class="fa fa-exclamation-circle me-2"></i>
+          {{ historyError }}
+        </div>
+
+        <!-- Historique vide -->
+        <div
+          class="text-center text-muted py-5"
+          *ngIf="!historyLoading && !historyError && cashBoxHistory.length === 0">
+
+          <i class="fa fa-history fa-3x mb-3"></i>
+          <p class="mb-0">Aucune opération enregistrée pour cette caisse.</p>
+        </div>
+
+        <!-- Tableau de l'historique -->
+        <div
+          class="table-responsive"
+          *ngIf="!historyLoading && cashBoxHistory.length > 0">
+
+          <table class="table table-hover table-bordered align-middle">
+            <thead class="table-light">
+              <tr>
+                <th><i class="fa fa-calendar"></i> DATE</th>
+                <th><i class="fa fa-cogs"></i> OPERATION</th>
+                <th><i class="fa fa-money-bill-wave"></i> MONTANT AVANT</th>
+                <th><i class="fa fa-money-bill-wave"></i> MONTANT APRES</th>
+                <th><i class="fa fa-cubes"></i> TYPE AVANT / APRES</th>
+                <th><i class="fa fa-rocket"></i> NATURE AVNT / APRES</th>
+                <th><i class="fa fa-comment"></i> COMMENTAIRE AVANT / AVANT</th>
+                <th><i class="fa fa-user"></i> ADMIN AVANT</th>
+                <th><i class="fa fa-user"></i> ADMIN APRES</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let history of cashBoxHistory">
+
+                <td class="text-nowrap">
+                  <div class="history-date">
+                        <i class="far fa-calendar-alt"></i>
+
+                        <div>
+                          <span class="history-date-main">
+                            {{ history.changedAt | date:'dd/MM/yyyy' }}
+                          </span>
+
+                          <small class="history-date-time">
+                            {{ history.changedAt | date:'HH:mm' }}
+                          </small>
+                        </div>
+                    </div>
+                </td>
+
+                <td>
+                  <span
+                    class="badge"
+                    [ngClass]="{
+                      'text-bg-success': history.operation === 'CREATE',
+                      'text-bg-warning': history.operation === 'UPDATE',
+                      'text-bg-danger': history.operation === 'DELETE'
+                    }">
+                    <i
+                          class="fas"
+                          [ngClass]="{
+                            'fa-plus-circle': history.operation === 'CREATE',
+                            'fa-edit': history.operation === 'UPDATE',
+                            'fa-trash-alt': history.operation === 'DELETE'
+                          }">
+                    </i>
+                    {{ history.operation }}
+                  </span>
+                </td>
+
+                <td class="text-end">
+                  <ng-container *ngIf="history.amountBefore != null; else noBeforeAmount">
+                    {{ history.amountBefore | number:'1.2-2' }}
+                  </ng-container>
+                  <ng-template #noBeforeAmount>—</ng-template>
+                </td>
+
+                <td class="text-end">
+                  <ng-container *ngIf="history.amountAfter != null; else noAfterAmount">
+                    {{ history.amountAfter | number:'1.2-2' }}
+                  </ng-container>
+                  <ng-template #noAfterAmount>—</ng-template>
+                </td>
+
+                <td>
+                  <div>
+                    <small class="text-muted">Avant :</small>
+                    {{ history.cashBoxTypeBefore || '—' }}
+                  </div>
+                  <div>
+                    <small class="text-muted">Après :</small>
+                    {{ history.cashBoxTypeAfter || '—' }}
+                  </div>
+                </td>
+
+                <td>
+                  <div>
+                    <small class="text-muted">Avant :</small>
+                    {{ history.cashBoxNatureBefore || '—' }}
+                  </div>
+                  <div>
+                    <small class="text-muted">Après :</small>
+                    {{ history.cashBoxNatureAfter || '—' }}
+                  </div>
+                </td>
+
+                <td style="min-width: 220px">
+                  <div class="text-break">
+                    <small class="text-muted">Avant :</small>
+                    {{ history.commentBefore || '—' }}
+                  </div>
+                  <div class="text-break">
+                    <small class="text-muted">Après :</small>
+                    {{ history.commentAfter || '—' }}
+                  </div>
+                </td>
+
+                <td>
+                  <div class="history-admin">
+                    <div class="history-admin-icon">
+                      <i class="fas fa-user-shield"></i>
+                    </div>
+                    <span>
+                    {{ history.userNameBefore || history.userIdBefore || '—' }}
+                    </span>
+                  </div>
+                </td>
+
+                <td>
+                  <div class="history-admin">
+                    <div class="history-admin-icon">
+                      <i class="fas fa-user-shield"></i>
+                    </div>
+                    <span>
+                    {{ history.userNameAfter || history.userIdAfter || '—' }}
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PIED DE MODALE -->
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          data-bs-dismiss="modal">
+          <i class="fa fa-times me-1"></i>
+          Fermer
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

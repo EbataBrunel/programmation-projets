@@ -1,0 +1,1122 @@
+
+<div class="container-fluid px-4">
+
+  <!-- =========================================================
+       EN-TÊTE DE PAGE
+  ========================================================== -->
+  <h2
+    class="mt-4 {{ setting.textColor }}"
+    *ngIf="setting$ | async as setting">
+
+    <span class="page-title-icon">
+      <i class="fa fa-calendar me-2"></i>
+    </span>
+
+    Calendriers d'agence
+  </h2>
+
+  <ol class="breadcrumb mb-4">
+
+    <li class="breadcrumb-item">
+      <a routerLink="/dashboard" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <i class="fa fa-home me-1"></i>
+        Tableau de bord
+      </a>
+    </li>
+
+    <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+      <i class="fa fa-calendar me-2"></i>
+      Calendriers
+    </li>
+
+  </ol>
+
+
+  <!-- =========================================================
+       ACTIONS RAPIDES
+  ========================================================== -->
+  <div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+        <div>
+
+          <div class="d-flex align-items-center mb-1">
+
+            <div class="section-icon me-3">
+              <i class="fa fa-dashboard"></i>
+            </div>
+
+            <h5 class="mb-0 fw-semibold">
+              Gestion des calendriers
+            </h5>
+
+          </div>
+
+          <p class="text-muted mb-0 small">
+            Consultez, ajoutez et gérez les opérations d'un calendrier.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       LISTE DES HORAIRE
+  ========================================================== -->
+  <div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+      <div>
+
+        <h5 class="mb-1 fw-semibold">
+
+          <i class="fas fa-table me-2"></i>
+
+          Liste des calendriers
+
+        </h5>
+
+        <small class="text-muted">
+          Historique des opérations enregistrées
+        </small>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="btn btn-primary btn-sm"
+        (click)="openAddModal()">
+
+        <i class="fa fa-plus-circle me-2"></i>
+
+        Ajouter un calendrier
+
+      </button>
+
+    </div>
+
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table
+          id="datatablesSimple"
+          class="table table-hover align-middle mb-0">
+
+          <thead class="table-light">
+
+            <tr>
+
+              <th>
+                <i class="fa fa-calendar me-1 text-muted"></i>
+                Date
+              </th>
+
+              <th>
+                <i class="fa fa-clock me-1 text-muted"></i>
+                Heure du début
+              </th>
+
+              <th>
+                <i class="fa fa-clock me-1 text-muted"></i>
+                Heure de fin
+              </th>
+
+              <th class="text-center">
+                <i class="fa fa-cogs me-1 text-muted"></i>
+                Actions
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <tbody></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+<!-- =========================================================
+     MODALE : AJOUT D'UN HORAIRE
+========================================================== -->
+<div
+  class="modal fade"
+  id="addAgencyScheduleModal"
+  tabindex="-1"
+  aria-labelledby="addAgencyScheduleModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+
+    <div class="modal-content">
+
+      <!-- HEADER -->
+      <div
+        *ngIf="setting$ | async as setting"
+        class="modal-header {{ setting.bodyTheme }}">
+
+        <div class="d-flex align-items-center">
+
+          <div class="modal-icon me-3">
+            <i class="fa fa-plus-circle"></i>
+          </div>
+
+          <div>
+
+            <h5
+              id="addAgencyScheduleModalLabel"
+              class="modal-title {{ setting.textColor }} fw-semibold mb-0">
+
+              Ajouter un calendrier
+            </h5>
+
+            <small class="{{ setting.textColor }} opacity-75">
+              Enregistrer une nouvelle opération
+            </small>
+
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+
+      </div>
+
+
+      <!-- BODY -->
+      <div class="modal-body">
+
+        <form
+          #addForm="ngForm"
+          autocomplete="off"
+          (ngSubmit)="addAgencySchedule(addForm)">
+
+          <!-- SECTION -->
+          <div class="form-section mb-4">
+
+            <div class="form-section-title mb-3">
+
+              <i class="fa fa-info-circle me-2 text-primary"></i>
+
+              Informations de l'calendrier de l'agence
+
+            </div>
+
+
+            <!-- DATE -->
+            <div class="mb-3">
+
+              <label
+                for="addDate"
+                class="form-label fw-semibold">
+
+                Date
+
+                <span class="text-danger">*</span>
+
+              </label>
+
+              <div class="input-group">
+
+                <span class="input-group-text form-icon-wrapper">
+                  <i class="fa fa-calendar"></i>
+                </span>
+
+                <input
+                  type="date"
+                  id="addDate"
+                  name="date"
+                  [(ngModel)]="agencySchedule.date"
+                  #dateModel="ngModel"
+                  class="form-control"
+                  [class.is-invalid]="dateModel.invalid && dateModel.touched"
+                  required>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="dateModel.invalid && dateModel.touched">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+
+                La date est obligatoire.
+
+              </div>
+
+            </div>
+
+
+            <!-- HEURE DE DÉBUT -->
+            <div class="mb-3">
+
+              <label
+                for="addStartTime"
+                class="form-label fw-semibold">
+
+                Heure du début
+
+                <span class="text-danger">*</span>
+
+              </label>
+
+              <div class="input-group">
+
+                <span class="input-group-text form-icon-wrapper">
+                  <i class="fa fa-clock"></i>
+                </span>
+
+                <input
+                  type="time"
+                  id="addStartTime"
+                  name="startTime"
+                  [(ngModel)]="agencySchedule.startTime"
+                  #startTimeModel="ngModel"
+                  class="form-control"
+                  [class.is-invalid]="startTimeModel.invalid && startTimeModel.touched"
+                  required>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="startTimeModel.invalid && startTimeModel.touched">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+
+                L'heure de début est obligatoire.
+
+              </div>
+
+            </div>
+
+
+            <!-- HEURE DE FIN -->
+            <div class="mb-3">
+
+              <label
+                for="addEndTime"
+                class="form-label fw-semibold">
+
+                Heure de fin
+
+                <span class="text-danger">*</span>
+
+              </label>
+
+              <div class="input-group">
+
+                <span class="input-group-text form-icon-wrapper">
+                  <i class="fa fa-clock"></i>
+                </span>
+
+                <input
+                  type="time"
+                  id="addEndTime"
+                  name="endTime"
+                  [(ngModel)]="agencySchedule.endTime"
+                  #endTimeModel="ngModel"
+                  class="form-control"
+                  [class.is-invalid]="endTimeModel.invalid && endTimeModel.touched"
+                  required>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="endTimeModel.invalid && endTimeModel.touched">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+
+                L'heure de fin est obligatoire.
+
+              </div>
+
+              <div
+                *ngIf="errorMessage"
+                class="form-error-message">
+
+                <i class="fa fa-exclamation-triangle me-2"></i>
+
+                {{ errorMessage }}
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- NOTE -->
+          <div class="alert alert-light border d-flex align-items-start mb-0">
+
+            <i class="fa fa-info-circle text-primary me-2 mt-1"></i>
+
+            <small class="text-muted">
+
+              Les champs marqués d'un
+              <span class="text-danger">*</span>
+              sont obligatoires.
+
+            </small>
+
+          </div>
+
+
+          <!-- ACTIONS -->
+          <div class="d-flex justify-content-end gap-2 mt-4">
+
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              data-bs-dismiss="modal">
+
+              <i class="fa fa-times me-1"></i>
+
+              Annuler
+
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-sm"
+              [disabled]="addForm.invalid">
+
+              <i class="fa fa-check me-1"></i>
+
+              Enregistrer
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODALE : EDITION D'UN HORAIRE
+========================================================== -->
+<div
+  class="modal fade"
+  id="updateAgencyScheduleModal"
+  tabindex="-1"
+  aria-labelledby="addAgencyScheduleModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+
+    <div class="modal-content">
+
+      <!-- HEADER -->
+      <div
+        *ngIf="setting$ | async as setting"
+        class="modal-header {{ setting.bodyTheme }}">
+
+        <div class="d-flex align-items-center">
+
+          <div class="modal-icon me-3">
+            <i class="fa fa-plus-circle"></i>
+          </div>
+
+          <div>
+
+            <h5
+              id="addAgencyScheduleModalLabel"
+              class="modal-title {{ setting.textColor }} fw-semibold mb-0">
+
+              Modifier un calendrier
+
+            </h5>
+
+            <small class="{{ setting.textColor }} opacity-75">
+              Enregistrer une nouvelle opération
+            </small>
+
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+
+      </div>
+
+
+      <!-- BODY -->
+      <div class="modal-body">
+
+        <form
+          #addForm="ngForm"
+          autocomplete="off"
+          (ngSubmit)=" updAgencySchedule(addForm)">
+
+          <!-- SECTION -->
+          <div class="form-section mb-4">
+
+            <div class="form-section-title mb-3">
+
+              <i class="fa fa-info-circle me-2 text-primary"></i>
+
+              Informations d'un alendrier de l'agence
+
+            </div>
+
+
+            <!-- DATE -->
+            <div class="mb-3">
+
+              <label
+                for="addDate"
+                class="form-label fw-semibold">
+
+                Date
+
+                <span class="text-danger">*</span>
+
+              </label>
+
+              <div class="input-group">
+
+                <span class="input-group-text form-icon-wrapper">
+                  <i class="fa fa-calendar"></i>
+                </span>
+
+                <input
+                  type="date"
+                  id="addDate"
+                  name="date"
+                  [(ngModel)]="agencySchedule.date"
+                  #dateModel="ngModel"
+                  class="form-control"
+                  [class.is-invalid]="dateModel.invalid && dateModel.touched"
+                  required>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="dateModel.invalid && dateModel.touched">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+
+                La date est obligatoire.
+
+              </div>
+
+            </div>
+
+
+            <!-- HEURE DE DÉBUT -->
+            <div class="mb-3">
+
+              <label
+                for="addStartTime"
+                class="form-label fw-semibold">
+
+                Heure du début
+
+                <span class="text-danger">*</span>
+
+              </label>
+
+              <div class="input-group">
+
+                <span class="input-group-text form-icon-wrapper">
+                  <i class="fa fa-clock"></i>
+                </span>
+
+                <input
+                  type="time"
+                  id="addStartTime"
+                  name="startTime"
+                  [(ngModel)]="agencySchedule.startTime"
+                  #startTimeModel="ngModel"
+                  class="form-control"
+                  [class.is-invalid]="startTimeModel.invalid && startTimeModel.touched"
+                  required>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="startTimeModel.invalid && startTimeModel.touched">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+
+                L'heure de début est obligatoire.
+
+              </div>
+
+            </div>
+
+
+            <!-- HEURE DE FIN -->
+            <div class="mb-3">
+
+              <label
+                for="addEndTime"
+                class="form-label fw-semibold">
+
+                Heure de fin
+
+                <span class="text-danger">*</span>
+
+              </label>
+
+              <div class="input-group">
+
+                <span class="input-group-text form-icon-wrapper">
+                  <i class="fa fa-clock"></i>
+                </span>
+
+                <input
+                  type="time"
+                  id="addEndTime"
+                  name="endTime"
+                  [(ngModel)]="agencySchedule.endTime"
+                  #endTimeModel="ngModel"
+                  class="form-control"
+                  [class.is-invalid]="endTimeModel.invalid && endTimeModel.touched"
+                  required>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="endTimeModel.invalid && endTimeModel.touched">
+
+                <i class="fa fa-exclamation-circle me-1"></i>
+
+                L'heure de fin est obligatoire.
+
+              </div>
+
+              <div
+                *ngIf="errorMessage"
+                class="form-error-message">
+
+                <i class="fa fa-exclamation-triangle me-2"></i>
+
+                {{ errorMessage }}
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- NOTE -->
+          <div class="alert alert-light border d-flex align-items-start mb-0">
+
+            <i class="fa fa-info-circle text-primary me-2 mt-1"></i>
+
+            <small class="text-muted">
+
+              Les champs marqués d'un
+              <span class="text-danger">*</span>
+              sont obligatoires.
+
+            </small>
+
+          </div>
+
+
+          <!-- ACTIONS -->
+          <div class="d-flex justify-content-end gap-2 mt-4">
+
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              data-bs-dismiss="modal">
+
+              <i class="fa fa-times me-1"></i>
+
+              Annuler
+
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-sm"
+              [disabled]="addForm.invalid">
+
+              <i class="fa fa-check me-1"></i>
+
+              Modifier
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- =========================================================
+       MODALE : INFORMATION / SUCCÈS
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="infoModal"
+    tabindex="-1"
+    aria-labelledby="infoModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content">
+
+        <div class="modal-header">
+
+          <div class="d-flex align-items-center">
+
+            <div class="success-icon me-3">
+              <i class="fa fa-check"></i>
+            </div>
+
+            <h5
+              id="infoModalLabel"
+              class="modal-title fw-semibold mb-0">
+
+              Information
+
+            </h5>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+          <!-- AJOUT -->
+          <div *ngIf="statusInfo">
+
+            <div class="success-state text-center">
+
+              <div class="success-state-icon mb-3">
+                <i class="fa fa-check-circle"></i>
+              </div>
+
+              <h6 class="fw-semibold mb-2">
+                Calendrier enregistré avec succès !
+              </h6>
+
+              <p class="text-muted small mb-0">
+                Le nouveau calendrier a bien été enregistré.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- MODIFICATION -->
+          <div *ngIf="!statusInfo">
+
+            <div class="success-state text-center">
+
+              <div class="success-state-icon mb-3">
+                <i class="fa fa-check-circle"></i>
+              </div>
+
+              <h6 class="fw-semibold mb-2">
+                Calendrier modifié avec succès !
+              </h6>
+
+              <p class="text-muted small mb-0">
+                Les informations d'un calendrier ont bien été mises à jour.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-check me-1"></i>
+
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       MODALE : SUPPRESSION
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="deleteModal"
+    tabindex="-1"
+    aria-labelledby="deleteModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content">
+
+        <div class="modal-header">
+
+          <div class="d-flex align-items-center">
+
+            <div class="warning-icon me-3">
+              <i class="fa fa-exclamation-triangle"></i>
+            </div>
+
+            <h5
+              id="deleteModalLabel"
+              class="modal-title fw-semibold mb-0">
+
+              Confirmation
+
+            </h5>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+          <div class="danger-confirmation text-center">
+
+            <div class="danger-confirmation-icon mb-3">
+              <i class="fa fa-trash"></i>
+            </div>
+
+            <h6 class="fw-semibold mb-2">
+              Supprimer ce calendrier ?
+            </h6>
+
+            <p class="text-muted small mb-0">
+
+              Voulez-vous vraiment supprimer ce calendrier ?
+
+            </p>
+
+            <div class="delete-warning-box mt-3">
+
+              <i class="fa fa-exclamation-triangle"></i>
+
+              <span>
+                Cette opération est irréversible.
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+
+            Annuler
+
+          </button>
+
+
+          <button
+            type="button"
+            class="btn btn-danger btn-sm"
+            *ngIf="selectedAgencySchedule"
+            (click)="deleteAgencySchedule(selectedAgencySchedule.publicId!)">
+
+            <i class="fa fa-trash me-1"></i>
+
+            Supprimer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ========================================================= -->
+  <!-- CARD LIST MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="cardsModal"
+    tabindex="-1"
+    aria-labelledby="cardsModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-credit-card"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="cardsModalLabel">
+
+                Liste des cartes
+
+              </h4>
+
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Liste des cartes à retirer à la date selectionnée
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <!-- CUSTOMER SUMMARY -->
+
+          <div class="customer-summary-card mb-4">
+
+            <div class="customer-summary-icon">
+              <i class="fa fa-user"></i>
+            </div>
+
+            <div class="customer-summary-content">
+
+              <span class="summary-label">
+                DATE
+              </span>
+
+              <h5 class="mb-1 fw-bold">
+                {{ selectedAgencySchedule?.date }}
+              </h5>
+
+              <small class="text-muted">
+                <i class="fa fa-credit-card me-1"></i>
+                Liste des cartes enregistrées
+              </small>
+
+            </div>
+
+
+            <div class="customer-total">
+
+              <span>
+                ESTIMATION DU MONTANT TOTAL A RETIRER
+                <span *ngIf="setting$ | async as setting">
+                  ({{ setting.currency }})
+                </span>
+              </span>
+
+              <strong>
+                {{ withdrawnTotal }}
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <!-- TABLE -->
+
+          <div class="table-card">
+
+            <div class="table-responsive">
+
+              <table
+                id="cardsTable"
+                class="table table-hover align-middle mb-0">
+
+                <thead>
+
+                  <tr>
+
+                    <th>
+                      <i class="fa fa-hashtag me-1"></i>
+                      Numéro
+                    </th>
+
+                    <th>
+                      <i class="fas fa-money-bill-wave me-1"></i>
+                      Montant
+                      <span *ngIf="setting$ | async as setting">
+                        ({{ setting.currency }})
+                      </span>
+                    </th>
+
+                    <th>
+                      <i class="fas fa-money-bill-wave me-1"></i>
+                      Total
+                      <span *ngIf="setting$ | async as setting">
+                        ({{ setting.currency }})
+                      </span>
+                    </th>
+
+                    <th>
+                      <i class="fas fa-money-bill-wave me-1"></i>
+                      Rétenu
+                      <span *ngIf="setting$ | async as setting">
+                        ({{ setting.currency }})
+                      </span>
+                    </th>
+
+                    <th>
+                      <i class="fas fa-lock me-1"></i>
+                      Fin
+                    </th>
+
+                    <th>
+                      <i class="fas fa-minus-circle me-1"></i>
+                      S-Rétrait
+                    </th>
+
+                    <th>
+                      <i class="fas fa-money-bill-wave me-1"></i>
+                      A rétirer
+                      <span *ngIf="setting$ | async as setting">
+                        ({{ setting.currency }})
+                      </span>
+                    </th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody></tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-light border btn-sm px-3"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+

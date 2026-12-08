@@ -1,0 +1,2135 @@
+<div class="container-fluid px-4">
+
+  <!-- ========================================================= -->
+  <!-- PAGE HEADER -->
+  <!-- ========================================================= -->
+
+  <div
+    class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3 mt-4 mb-4">
+
+    <div *ngIf="setting$ | async as setting">
+      <h2 class="page-title {{ setting.textColor }}">
+        <span class="page-title-icon">
+          <i class="fas fa-money-bill-wave"></i>
+        </span>
+        Prêts
+      </h2>
+
+      <p class="page-subtitle mb-0 {{ setting.textColor}}">
+        Gestion, suivi et statistiques des remboursements
+      </p>
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- BREADCRUMB -->
+  <!-- ========================================================= -->
+
+  <ol class="breadcrumb mb-4">
+
+    <li class="breadcrumb-item">
+      <a routerLink="/dashboard" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <i class="fa fa-home me-1"></i>
+        Tableau de bord
+      </a>
+    </li>
+
+    <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+      <i class="fas fa-money-bill-wave me-1"></i>
+      Remboursements de prêt
+    </li>
+
+  </ol>
+
+
+  <!-- =========================================================
+       ACTIONS RAPIDES
+  ========================================================== -->
+  <div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+        <div>
+
+          <div class="d-flex align-items-center mb-1">
+
+            <div class="section-icon me-3">
+              <i class="fa fa-dashboard"></i>
+            </div>
+
+            <h5 class="mb-0 fw-semibold">
+              Gestion des remboursements de prêts
+            </h5>
+
+          </div>
+
+          <p class="text-muted mb-0 small">
+            Consultez, ajoutez et gérez les opérations de remboursement.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       LISTE DES DEMANDES
+  ========================================================== -->
+  <div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+      <div>
+
+        <h5 class="mb-1 fw-semibold">
+
+          <i class="fas fa-table me-2"></i>
+
+          Liste des remboursements
+
+        </h5>
+
+        <small class="text-muted">
+          Historique des opérations enregistrées
+        </small>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="btn btn-primary btn-sm"
+        (click)="openAddModal()">
+
+        <i class="fa fa-plus-circle me-2"></i>
+
+        Enregistrer un remboursement
+      </button>
+
+    </div>
+
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+          <table
+            id="datatablesSimple"
+            class="table table-hover align-middle mb-0">
+
+            <thead>
+
+              <tr>
+
+                <th>
+                  <i class="fa fa-users me-1"></i>
+                  CLIENT
+                </th>
+
+                <th>
+                  <i class="fa fa-calendar me-1"></i>
+                  DATE DEBUT
+                </th>
+
+                <th>
+                  <i class="fa fa-calendar me-1"></i>
+                  DATE FIN
+                </th>
+
+                <th>
+                  <i class="fa fa-clock me-1"></i>
+                  STATUT FIN
+                </th>
+
+                <th>
+                  <i class="fa fa-database me-1"></i>
+                  NB REMBOURSEMENTS
+                </th>
+
+                <th class="text-center">
+                  <i class="fa fa-cogs me-1"></i>
+                  ACTION
+                </th>
+
+              </tr>
+
+            </thead>
+
+            <tbody></tbody>
+
+          </table>
+
+        </div>
+
+      <br>
+
+
+      <button
+          *ngIf="isSupAdmin$ | async"
+          type="button"
+          class="btn btn-success btn-sm px-3"
+          (click)="openloadLoanPaymentHistory()">
+
+          <i class="fa fa-history me-2"></i>
+          Historique
+      </button>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- PAYMENT LIST MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="loanPaymentsModal"
+    tabindex="-1"
+    aria-labelledby="cardsModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-credit-card"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="cardsModalLabel">
+
+                Liste des remboursements
+
+              </h4>
+
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Remboursement associés au client sélectionné
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <!-- CUSTOMER SUMMARY -->
+
+          <div class="customer-summary-card mb-4">
+
+            <div class="customer-summary-icon">
+              <i class="fa fa-user"></i>
+            </div>
+
+            <div class="customer-summary-content">
+
+              <span class="summary-label">
+                Client
+              </span>
+
+              <h5 class="mb-1 fw-bold">
+                {{ userName }}
+              </h5>
+
+              <small class="text-muted">
+                <i class="fa fa-credit-card me-1"></i>
+                Liste des remboursements enregistrées
+              </small>
+
+            </div>
+
+            <!-- STATUS -->
+            <div class="finished-status" *ngIf="finished">
+              <i class="fas fa-lock me-1"></i>
+              Terminé
+            </div>
+            <div class="pending-status" *ngIf="!finished">
+              <i class="fas fa-hourglass-half me-1"></i>
+              En cours
+            </div>
+
+          </div>
+
+
+          <!-- TABLE -->
+
+          <div class="table-card">
+
+            <div class="table-responsive">
+
+              <table
+                id="loanPaymentsTable"
+                class="table table-hover align-middle mb-0">
+
+                <thead>
+
+                  <tr>
+                    <th class="text-center">
+                      <i class="fas fa-money-bill-wave me-1"></i>
+                      MONTANT
+                      <span *ngIf="setting$ | async as setting">
+                        ({{ setting.currency }})
+                      </span>
+                    </th>
+                    <th class="text-center">
+                      <i class="fa fa-calendar me-1"></i>
+                      MOIS
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fa fa-calendar me-1"></i>
+                      DATE REMBOURSEMENT
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fa fa-user-plus me-1"></i>
+                      CLIENT
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fa fa-calendar me-1"></i>
+                      DATE
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fa fa-cogs me-1"></i>
+                      ACTIONS
+                    </th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody></tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-light border btn-sm px-3"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- PAYMENT DETAIL MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="detailModal"
+    tabindex="-1"
+    aria-labelledby="detailModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-info-circle"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="detailModalLabel">
+
+                Détail du paiement
+              </h4>
+              <small class="modal-header-subtitle">
+                Informations détaillées du paiement
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <div class="row g-4">
+
+            <!-- ================================================= -->
+            <!-- CARD INFORMATION -->
+            <!-- ================================================= -->
+
+            <div class="col-md-6">
+
+              <div class="detail-panel h-100">
+
+                <div class="detail-panel-header">
+
+                  <div class="detail-panel-icon">
+                    <i class="fa fa-credit-card"></i>
+                  </div>
+
+                  <div>
+
+                    <h6 class="mb-0 fw-bold">
+                      Informations de la carte
+                    </h6>
+
+                    <small>
+                      Données principales
+                    </small>
+
+                  </div>
+
+                </div>
+
+
+                <div class="detail-panel-body">
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fas fa-money-bill-wave"></i>
+                      Montant
+                    </span>
+
+                    <span class="detail-value">
+                      <b>
+                        {{ selectedLoanPayment?.amount }}
+                        <span *ngIf="setting$ | async as setting">
+                          {{ setting.currency }}
+                        </span>
+                      </b>
+                    </span>
+
+                  </div>
+
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-arrow-circle-down"></i>
+                      Mois
+                    </span>
+
+                    <span class="detail-value">
+                      <b>
+                        {{ selectedLoanPayment?.month }}
+                        <span *ngIf="setting$ | async as setting">
+                          {{ setting.currency }}
+                        </span>
+                      </b>
+                    </span>
+
+                  </div>
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-minus-square"></i>
+                      Date de paiement
+                    </span>
+
+                    <span class="detail-value">
+                      <b>
+                        {{ selectedLoanPayment?.paymentDate }}
+                        <span *ngIf="setting$ | async as setting">
+                          {{ setting.currency }}
+                        </span>
+                      </b>
+                    </span>
+
+                  </div>
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-calculator"></i>
+                     Date d'enregistrement
+                    </span>
+
+                    <span class="detail-value">
+                      <b>
+                        {{ selectedLoanPayment?.createdAt }}
+                        <span *ngIf="setting$ | async as setting">
+                          {{ setting.currency }}
+                        </span>
+                      </b>
+                    </span>
+
+                  </div>
+
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- CUSTOMER / ADMIN -->
+            <!-- ================================================= -->
+
+            <div class="col-md-6">
+
+              <div class="detail-panel h-100">
+
+                <div class="detail-panel-header">
+
+                  <div class="detail-panel-icon">
+                    <i class="fa fa-users"></i>
+                  </div>
+
+                  <div>
+
+                    <h6 class="mb-0 fw-bold">
+                      Utilisateur & administrateur
+                    </h6>
+
+                    <small>
+                      Informations des utilisateurs et admin
+                    </small>
+
+                  </div>
+
+                </div>
+
+
+                <div class="detail-panel-body">
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-user"></i>
+                      Utilisateur
+                    </span>
+
+                    <span class="detail-value">
+                      <b>
+                        {{ selectedLoanPayment?.loanCustomerLastName  }}
+                      </b>
+                    </span>
+
+                  </div>
+
+
+                  <div class="detail-divider">
+                    <span>Administrateur</span>
+                  </div>
+
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-user-circle"></i>
+                      Admin
+                    </span>
+
+                    <span class="detail-value">
+                      <b>
+                        {{ selectedLoanPayment?.adminLastName }}
+                      </b>
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-light border btn-sm px-3"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- ADD CARD MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="addLoanPaymentModal"
+    tabindex="-1"
+    aria-labelledby="addPaymentModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-plus"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="addCardModalLabel">
+
+                Ajouter un paiement de prêt
+              </h4>
+
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Associez un nouveau paiement à un client
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <form
+            #f="ngForm"
+            (ngSubmit)="addLoanPayment(f)"
+            novalidate>
+
+            <!-- LOAN -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="customerId"
+                class="form-label-modern">
+
+                <i class="fa fa-user"></i>
+                Client
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-user input-icon"></i>
+
+                <select
+                  id="loanRequestId"
+                  name="loanRequestId"
+                  (change)="onLoanRequestChange($event)"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="loanPayment.loanRequestId"
+                  #loanRequestModel="ngModel"
+                  required
+                  [class.is-invalid]="
+                    loanRequestModel.invalid &&
+                    loanRequestModel.touched
+                  ">
+
+                  <option
+                    [ngValue]="0"
+                    disabled>
+
+                    -- Sélectionnez un client --
+
+                  </option>
+
+                  <option
+                    *ngFor="let loan of loanRequests"
+                    [value]="loan.id">
+                    {{ loan.customerLastName | uppercase }}
+                    {{ loan.customerFirstName | titlecase }} -> {{ loan.totalAmount }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  loanRequestModel.invalid &&
+                  loanRequestModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="loanRequestModel.hasError('required')">
+                  Le prêt est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+            <!-- MONTH -->
+
+            <div class="form-group-modern mb-4" *ngIf="loanPayment.loanRequestId">
+
+              <label
+                for="month"
+                class="form-label-modern">
+
+                <i class="fa fa-calendar"></i>
+                Mois
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+                <i class="fa fa-calendar input-icon"></i>
+
+                <select
+                  id="month"
+                  name="month"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="loanPayment.month"
+                  #monthModel="ngModel"
+                  required
+                  [class.is-invalid]="
+                    monthModel.invalid &&
+                    monthModel.touched
+                  ">
+
+                  <option
+                    [ngValue]="null"
+                    disabled
+                    required>
+
+                    -- Sélectionnez un mois --
+
+                  </option>
+
+                  <option
+                    *ngFor="let month of yearMonths"
+                    [value]="month">
+
+                    {{ month }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  monthModel.invalid &&
+                  monthModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="monthModel.hasError('required')">
+                  Le mois est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+
+
+            <!-- AMOUNT -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="amount"
+                class="form-label-modern">
+
+                <i class="fas fa-money-bill-wave"></i>
+                Montant
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-calculator input-icon"></i>
+
+                <input
+                  id="amount"
+                  type="number"
+                  name="amount"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="loanPayment.amount"
+                  #amountModel="ngModel"
+                  required
+                  min="0"
+                  step="0.01"
+                  placeholder="Ex. 10000"
+                  [class.is-invalid]="
+                   amountModel.invalid &&
+                    amountModel.touched
+                  " />
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  amountModel.invalid &&
+                  amountModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="amountModel.hasError('required')">
+                  Le montant est obligatoire.
+                </span>
+
+                <span *ngIf="amountModel.hasError('min')">
+                  Le montant doit être supérieur ou égal à 0.
+                </span>
+
+              </div>
+
+            </div>
+
+
+
+            <!-- YEAR MOUNTH -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="paymentDate"
+                class="form-label-modern">
+
+                <i class="fa fa-calendar"></i>
+                Date de paiement
+
+                <span class="required-star">*</span>
+
+              </label>
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-calendar input-icon"></i>
+
+                <input
+                  id="paymentDate"
+                  type="date"
+                  name="paymentDate"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="loanPayment.paymentDate"
+                  #paymentDateModel="ngModel"
+                  [class.is-invalid]="
+                    paymentDateModel.invalid &&
+                    paymentDateModel.touched
+                  "
+                  required />
+
+              </div>
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  paymentDateModel.invalid &&
+                  paymentDateModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="paymentDateModel.hasError('required')">
+                  la date de paiement est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+            <!-- COMMENT -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="adminComment"
+                class="form-label-modern">
+
+                <i class="fa fa-pencil"></i>
+                Commentaire
+
+                <span class="required-star">*</span>
+
+              </label>
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-pencil input-icon"></i>
+
+                <textarea
+                  id="comment"
+                  type="text"
+                  name="comment"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="loanPayment.comment"
+                  #commentModel="ngModel"
+                  [class.is-invalid]="
+                    commentModel.invalid &&
+                    commentModel.touched
+                  "
+                  required></textarea>
+
+              </div>
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  commentModel.invalid &&
+                  commentModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="commentModel.hasError('required')">
+                  Le commentaire est obligatoire.
+                </span>
+
+              </div>
+
+              <div
+                *ngIf="errorMessage"
+                class="form-error-message">
+
+                <i class="fa fa-exclamation-triangle me-2"></i>
+
+                {{ errorMessage }}
+
+              </div>
+
+            </div>
+
+
+            <!-- INFO -->
+
+            <div class="form-info-box">
+
+              <i class="fa fa-info-circle"></i>
+
+              <span>
+                Vérifiez les informations avant d'enregistrer
+                le paiement.
+              </span>
+
+            </div>
+
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                type="button"
+                class="btn btn-light border btn-sm px-3"
+                data-bs-dismiss="modal">
+
+                <i class="fa fa-times me-1"></i>
+                Annuler
+
+              </button>
+
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-sm px-3"
+                [disabled]="f.invalid">
+
+                <i class="fa fa-check me-2"></i>
+                Enregistrer
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- EDIT CARD MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="updateLoanPaymentModal"
+    tabindex="-1"
+    aria-labelledby="updatePaymentModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-plus"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="updatePaymentModalLabel">
+
+                Modifier un paiement de prêt
+              </h4>
+
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Modifier les informations du paiement
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <form
+            #f="ngForm"
+            (ngSubmit)="updLoanPayment(f)"
+            novalidate>
+
+            <!-- CUSTOMER -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="customerId"
+                class="form-label-modern">
+
+                <i class="fa fa-user"></i>
+                Client
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-user input-icon"></i>
+
+                <select
+                  id="loanRequestId"
+                  name="loanRequestId"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="loanPayment.loanRequestId"
+                  #loanRequestModel="ngModel"
+                  required
+                  [class.is-invalid]="
+                    loanRequestModel.invalid &&
+                    loanRequestModel.touched
+                  ">
+
+                  <option
+                    [ngValue]="0"
+                    disabled>
+
+                    -- Sélectionnez un client --
+
+                  </option>
+
+                  <option
+                    *ngFor="let loan of loanRequests"
+                    [value]="loan.id">
+
+                    {{ loan.customerLastName | uppercase }}
+                    {{ loan.customerFirstName | titlecase }} -> {{ loan.totalAmount }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  loanRequestModel.invalid &&
+                  loanRequestModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="loanRequestModel.hasError('required')">
+                  Le prêt est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+            <!-- MONTH -->
+
+            <div class="form-group-modern mb-4" *ngIf="loanPayment.loanRequestId">
+
+              <label
+                for="month"
+                class="form-label-modern">
+
+                <i class="fa fa-calendar"></i>
+                Mois
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+                <i class="fa fa-calendar input-icon"></i>
+
+                <select
+                  id="month"
+                  name="month"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="loanPayment.month"
+                  #monthModel="ngModel"
+                  required
+                  [class.is-invalid]="
+                    monthModel.invalid &&
+                    monthModel.touched
+                  ">
+
+                  <option
+                    [ngValue]="null"
+                    disabled
+                    required>
+
+                    -- Sélectionnez un mois --
+
+                  </option>
+
+                  <option
+                    *ngFor="let month of yearMonths"
+                    [value]="month">
+
+                    {{ month }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  monthModel.invalid &&
+                  monthModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="monthModel.hasError('required')">
+                  Le mois est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+
+
+            <!-- AMOUNT -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="amount"
+                class="form-label-modern">
+
+                <i class="fas fa-money-bill-wave"></i>
+                Montant
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-money-bill-wave input-icon"></i>
+
+                <input
+                  id="amount"
+                  type="number"
+                  name="amount"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="loanPayment.amount"
+                  #amountModel="ngModel"
+                  required
+                  min="0"
+                  step="0.01"
+                  placeholder="Ex. 10000"
+                  [class.is-invalid]="
+                   amountModel.invalid &&
+                    amountModel.touched
+                  " />
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  amountModel.invalid &&
+                  amountModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="amountModel.hasError('required')">
+                  Le montant est obligatoire.
+                </span>
+
+                <span *ngIf="amountModel.hasError('min')">
+                  Le montant doit être supérieur ou égal à 0.
+                </span>
+
+              </div>
+
+            </div>
+
+
+
+            <!-- YEAR MOUNTH -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="paymentDate"
+                class="form-label-modern">
+
+                <i class="fa fa-calendar"></i>
+                Date de paiement
+
+                <span class="required-star">*</span>
+
+              </label>
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-calendar input-icon"></i>
+
+                <input
+                  id="paymentDate"
+                  type="date"
+                  name="paymentDate"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="loanPayment.paymentDate"
+                  #paymentDateModel="ngModel"
+                  [class.is-invalid]="
+                    paymentDateModel.invalid &&
+                    paymentDateModel.touched
+                  "
+                  required />
+
+              </div>
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  paymentDateModel.invalid &&
+                  paymentDateModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="paymentDateModel.hasError('required')">
+                  la date de paiement est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- COMMENT -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="adminComment"
+                class="form-label-modern">
+
+                <i class="fa fa-pencil"></i>
+                Commentaire
+
+                <span class="required-star">*</span>
+
+              </label>
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-pencil input-icon"></i>
+
+                <textarea
+                  id="comment"
+                  name="comment"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="loanPayment.comment"
+                  #commentModel="ngModel"
+                  [class.is-invalid]="
+                    commentModel.invalid &&
+                    commentModel.touched
+                  "
+                  required></textarea>
+
+              </div>
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  commentModel.invalid &&
+                  commentModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="commentModel.hasError('required')">
+                  Le commentaire est obligatoire.
+                </span>
+
+              </div>
+
+              <div
+                *ngIf="errorMessage"
+                class="form-error-message">
+
+                <i class="fa fa-exclamation-triangle me-2"></i>
+
+                {{ errorMessage }}
+
+              </div>
+
+            </div>
+
+
+            <!-- INFO -->
+
+            <div class="form-info-box">
+
+              <i class="fa fa-info-circle"></i>
+
+              <span>
+                Vérifiez les informations avant d'enregistrer
+                le paiement.
+              </span>
+
+            </div>
+
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                type="button"
+                class="btn btn-light border btn-sm px-3"
+                data-bs-dismiss="modal">
+
+                <i class="fa fa-times me-1"></i>
+                Annuler
+
+              </button>
+
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-sm px-3"
+                [disabled]="f.invalid">
+
+                <i class="fa fa-check me-2"></i>
+                Enregistrer
+
+              </button>
+
+            </div>
+
+          </form>
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- SUCCESS / INFORMATION MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="infoModal"
+    tabindex="-1"
+    aria-labelledby="infoModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content modern-modal">
+
+        <div class="modal-header border-0">
+
+          <h5
+            class="modal-title fw-bold"
+            id="infoModalLabel">
+
+            <i class="fa fa-info-circle text-primary me-2"></i>
+            Information
+
+          </h5>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body text-center px-4 pb-4">
+
+          <div class="success-icon mb-3">
+
+            <i class="fa fa-check"></i>
+
+          </div>
+
+          <div>
+
+            <h5 class="fw-bold text-success">
+              Opération réussie !
+            </h5>
+
+            <p class="text-muted mb-0">
+              {{ info }}
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer border-0 justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-primary btn-sm px-4"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-check me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+<!-- ============================================================= -->
+<!-- DELETE CARD MODAL -->
+<!-- ============================================================= -->
+
+<div
+  class="modal fade"
+  id="deleteModal"
+  tabindex="-1"
+  aria-labelledby="deleteModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+
+    <div class="modal-content modern-modal">
+
+      <!-- HEADER -->
+
+      <div class="modal-header border-0">
+
+        <div class="modal-title-wrapper">
+
+          <div class="modal-danger-icon">
+            <i class="fa fa-trash"></i>
+          </div>
+
+          <div>
+
+            <h5
+              class="modal-title fw-bold"
+              id="deleteModalLabel">
+
+              Supprimer
+
+            </h5>
+
+            <small class="text-muted">
+              Action définitive
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+
+      </div>
+
+
+      <!-- BODY -->
+
+      <div class="modal-body text-center px-4">
+
+        <div class="confirmation-icon confirmation-icon-danger">
+
+          <i class="fa fa-trash"></i>
+
+        </div>
+
+
+        <h5 class="fw-bold mb-2">
+          Confirmer la suppression
+        </h5>
+
+
+        <p class="text-muted mb-3">
+
+          Voulez-vous vraiment supprimer ce paiement ?
+
+        </p>
+
+
+        <div
+          class="selected-card compact"
+          *ngIf="selectedLoanPayment">
+
+          <div class="selected-card-icon">
+            <i class="fa fa-credit-card"></i>
+          </div>
+
+          <div class="selected-card-content text-start">
+
+            <span class="selected-card-label">
+              Mois
+            </span>
+
+            <strong>
+              {{ selectedLoanPayment.month | date:'MM/yyyy'}}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <div class="delete-warning-box mt-3">
+
+          <i class="fa fa-exclamation-triangle"></i>
+
+          <span>
+            Cette action est irréversible.
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- FOOTER -->
+
+      <div class="modal-footer border-0">
+
+        <button
+          type="button"
+          class="btn btn-light border btn-sm"
+          data-bs-dismiss="modal">
+
+          <i class="fa fa-times me-1"></i>
+          Annuler
+
+        </button>
+
+
+        <button
+          type="button"
+          class="btn btn-danger btn-sm"
+          *ngIf="selectedLoanPayment"
+          (click)="deleteLoanPayment(selectedLoanPayment)">
+
+          <i class="fa fa-trash me-1"></i>
+          Supprimer
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- LOAN PAYMENT HISTORY MODAL -->
+<!-- ========================================================= -->
+
+<div
+  class="modal fade"
+  id="loanPaymentHistoryModal"
+  tabindex="-1"
+  aria-labelledby="loanPaymentHistoryLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+    <div class="modal-content modern-modal history-modal">
+
+      <!-- HEADER -->
+      <div
+        *ngIf="setting$ | async as setting"
+        class="modal-header history-modal-header {{ setting.bodyTheme }}">
+
+        <div class="modal-title-wrapper">
+
+          <div class="modal-header-icon">
+            <i class="fas fa-history"></i>
+          </div>
+
+          <div>
+            <h4
+              class="modal-title {{ setting.textColor }}"
+              id="loanPaymentHistoryLabel">
+              Historique du remboursement
+            </h4>
+
+            <small class="modal-header-subtitle {{ setting.textColor }}">
+              <i class="fas fa-shield-alt me-1"></i>
+              Suivi des modifications et des opérations effectuées
+            </small>
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body history-modal-body p-4">
+
+        <!-- LOADING -->
+        <div
+          *ngIf="historyLoading"
+          class="history-state history-loading">
+
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Chargement...</span>
+          </div>
+
+          <h6 class="mt-3 fw-bold">
+            Chargement de l'historique
+          </h6>
+
+          <p class="text-muted mb-0 small">
+            Veuillez patienter quelques instants.
+          </p>
+
+        </div>
+
+        <!-- ERROR -->
+        <div
+          *ngIf="!historyLoading && historyError"
+          class="history-alert history-alert-danger">
+
+          <div class="history-alert-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+
+          <div>
+            <h6 class="fw-bold mb-1">
+              Impossible de charger l'historique
+            </h6>
+
+            <p class="mb-0">
+              {{ historyError }}
+            </p>
+          </div>
+
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div
+          *ngIf="!historyLoading && !historyError
+                 && loanPaymentHistory.length === 0"
+          class="history-state history-empty">
+
+          <div class="history-empty-icon">
+            <i class="fas fa-folder-open"></i>
+          </div>
+
+          <h5 class="fw-bold mt-3">
+            Aucun historique disponible
+          </h5>
+
+          <p class="text-muted mb-0">
+            Aucune modification n'a encore été enregistrée
+            pour ce remboursement.
+          </p>
+
+        </div>
+
+        <!-- HISTORY CONTENT -->
+        <ng-container
+          *ngIf="!historyLoading && !historyError
+                 && loanPaymentHistory.length > 0">
+          <!-- SUMMARY -->
+          <div class="history-summary-card mb-4">
+
+            <!-- ICON -->
+            <div class="history-summary-icon">
+              <i class="fas fa-database"></i>
+            </div>
+
+            <!-- OPERATIONS COUNT -->
+            <div class="flex-grow-1">
+              <span class="history-summary-label">
+                Nombre d'opérations enregistrées
+              </span>
+
+              <h4 class="history-summary-value mb-0">
+                {{ loanPaymentHistory.length }}
+              </h4>
+            </div>
+
+            <!-- CURRENT AMOUNT -->
+            <div class="history-current-amount" *ngIf="selectedLoanPayment">
+              <div class="history-current-amount-icon">
+                <i class="fas fa-money-bill-wave"></i>
+              </div>
+
+              <div>
+                <span class="history-summary-label">
+                  MONTANT ACTUEL
+                </span>
+
+                <h4 class="history-current-amount-value mb-0">
+                  {{ selectedLoanPayment?.amount }}
+                  <span *ngIf="setting$ | async as setting">
+                          {{ setting.currency }}
+                  </span>
+                </h4>
+              </div>
+            </div>
+
+            <!-- STATUS -->
+            <div class="history-summary-status">
+              <i class="fas fa-check-circle me-1"></i>
+              Historique disponible
+            </div>
+
+          </div>
+
+
+          <!-- TABLE -->
+          <div class="table-card history-table-card">
+
+            <div class="history-table-heading">
+              <div>
+                <h6 class="fw-bold mb-1">
+                  <i class="fas fa-list-alt me-2"></i>
+                  Journal des opérations
+                </h6>
+
+                <p class="text-muted small mb-0">
+                  Consultez les anciennes et les nouvelles valeurs.
+                </p>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+
+              <table
+                class="table table-hover align-middle history-table mb-0">
+
+                <thead>
+                  <tr>
+                    <th>
+                      <i class="fas fa-clock me-1"></i>
+                      DATE DE MODIFICATION
+                    </th>
+
+                    <th>
+                      <i class="fas fa-exchange-alt me-1"></i>
+                      OPERATION
+                    </th>
+
+                    <th class="text-end">
+                      <i class="fas fa-money-bill-wave me-1"></i>
+                      MONTANT AVANT
+                    </th>
+
+                    <th class="text-end">
+                      <i class="fas fa-money-bill-wave me-1"></i>
+                      MONTANT APRES
+                    </th>
+
+                    <th>
+                      <i class="fa fa-calendar me-1"></i>
+                     MOIS AVANT
+                    </th>
+
+                    <th>
+                      <i class="fa fa calendar me-1"></i>
+                      MOIS APRES
+                    </th>
+
+                    <th>
+                      <i class="fa fa calendar me-1"></i>
+                      PAIEMENT AVANT
+                    </th>
+
+                    <th>
+                      <i class="fa fa calendar me-1"></i>
+                      PAIEMENT APRES
+                    </th>
+
+                    <th>
+                      <i class="fas fa-user-shield me-1"></i>
+                      ADMIN RESPONSABLE
+                    </th>
+                  </tr>
+                </thead>
+
+                <tbody>
+
+                  <tr *ngFor="let h of loanPaymentHistory">
+
+                    <!-- DATE -->
+                    <td>
+                      <div class="history-date">
+                        <i class="far fa-calendar-alt"></i>
+
+                        <div>
+                          <span class="history-date-main">
+                            {{ h.changedAt | date:'dd/MM/yyyy' }}
+                          </span>
+
+                          <small class="history-date-time">
+                            {{ h.changedAt | date:'HH:mm' }}
+                          </small>
+                        </div>
+                      </div>
+                    </td>
+
+                    <!-- OPERATION -->
+                    <td>
+                      <span
+                        class="history-operation-badge"
+                        [ngClass]="{
+                          'operation-create': h.operation === 'CREATE',
+                          'operation-update': h.operation === 'UPDATE',
+                          'operation-delete': h.operation === 'DELETE'
+                        }">
+
+                        <i
+                          class="fas"
+                          [ngClass]="{
+                            'fa-plus-circle': h.operation === 'CREATE',
+                            'fa-edit': h.operation === 'UPDATE',
+                            'fa-trash-alt': h.operation === 'DELETE'
+                          }">
+                        </i>
+
+                        {{ h.operation }}
+                      </span>
+                    </td>
+
+                    <!-- AMOUNT BEFORE -->
+                    <td class="text-end">
+                      <span class="history-amount history-amount-before">
+                        {{ h.amountBefore ?? '—' }}
+                      </span>
+                    </td>
+
+                    <!-- AMOUNT AFTER -->
+                    <td class="text-end">
+                      <span class="history-amount history-amount-after">
+                        {{ h.amountAfter ?? '—' }}
+                      </span>
+                    </td>
+
+                    <!-- MONTH BEFORE -->
+                    <td>
+                      <span class="history-value">
+                        {{ h.monthBefore ?? '—' }}
+                      </span>
+                    </td>
+
+                    <!-- MONTH AFTER -->
+                    <td>
+                      <span class="history-value">
+                        {{ h.monthAfter ?? '—' }}
+                      </span>
+                    </td>
+
+                    <!-- PAYMENT DATE BEFORE -->
+                    <td>
+                      <span class="history-date-value">
+                        {{
+                          h.paymentDateBefore
+                            ? (h.paymentDateBefore | date:'dd/MM/yyyy')
+                            : '—'
+                        }}
+                      </span>
+                    </td>
+
+                    <!-- PAYMENT DATE AFTER -->
+                    <td>
+                      <span class="history-date-value">
+                        {{
+                          h.paymentDateAfter
+                            ? (h.paymentDateAfter | date:'dd/MM/yyyy')
+                            : '—'
+                        }}
+                      </span>
+                    </td>
+
+                    <!-- ADMIN -->
+                    <td>
+                      <div class="history-admin">
+
+                        <div class="history-admin-icon">
+                          <i class="fas fa-user-shield"></i>
+                        </div>
+
+                        <span>
+                          {{ h.changedByAdminName || h.changedByAdminId || '—' }}
+                        </span>
+
+                      </div>
+                    </td>
+
+                  </tr>
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+            <!-- TABLE FOOTER -->
+            <div class="history-table-footer">
+              <span>
+                <i class="fas fa-info-circle me-1"></i>
+                Toutes les dates sont affichées selon le format
+                jour/mois/année.
+              </span>
+
+              <span class="history-record-count">
+                {{ loanPaymentHistory.length }} opération(s)
+              </span>
+            </div>
+
+          </div>
+
+        </ng-container>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer history-modal-footer">
+
+        <button
+          type="button"
+          class="btn btn-light border btn-sm px-4"
+          data-bs-dismiss="modal">
+
+          <i class="fas fa-times me-2"></i>
+          Fermer
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+

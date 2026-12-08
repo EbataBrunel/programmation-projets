@@ -1,0 +1,775 @@
+/* =========================================================
+   PAGE DISCUSSION
+========================================================= */
+
+.page-heading {
+  min-height: 70px;
+}
+
+.messaging-card {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.messaging-header {
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+}
+
+.header-icon {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+  font-size: 20px;
+}
+
+/* =========================================================
+   TITRE DE PAGE
+========================================================= */
+
+.page-title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-right: 10px;
+  border-radius: 12px;
+  background: rgba(var(--bs-primary-rgb), 0.1);
+  color: var(--bs-primary);
+  font-size: 20px;
+}
+
+
+/* =========================================================
+   LISTE DES CONVERSATIONS
+========================================================= */
+
+.conversation-wrapper {
+  border: 1px solid #edf0f3;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.conversation-list {
+  width: 100%;
+}
+
+.conversation-item {
+  display: grid;
+  grid-template-columns: 32px 42px 50px minmax(150px, 0.8fr) minmax(200px, 1.8fr) 145px 25px;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 82px;
+  padding: 1rem 1.25rem;
+
+  border-bottom: 1px solid #edf0f3;
+  background: #fff;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.conversation-item:last-child {
+  border-bottom: 0;
+}
+
+.conversation-item:hover {
+  background: #f8fbff;
+  box-shadow: inset 3px 0 0 #0d6efd;
+}
+
+.conversation-check {
+  display: flex;
+  justify-content: center;
+}
+
+.conversation-check .form-check-input {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+.conversation-unread {
+  display: flex;
+  justify-content: center;
+  min-width: 30px;
+}
+
+.unread-badge {
+  min-width: 25px;
+  height: 25px;
+  padding: 0 6px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #198754;
+  color: #fff;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.conversation-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.conversation-avatar img,
+.conversation-avatar .avatar-placeholder {
+  width: 44px;
+  height: 44px;
+}
+
+.conversation-avatar img {
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.avatar-placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f1f3f5;
+  color: #6c757d;
+
+  border-radius: 50%;
+
+  font-size: 18px;
+}
+
+.conversation-user {
+  min-width: 0;
+}
+
+.conversation-name {
+  color: #212529;
+  font-weight: 700;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conversation-status {
+  margin-top: 3px;
+  color: #6c757d;
+  font-size: 0.75rem;
+}
+
+.conversation-status i {
+  color: #20c997;
+  font-size: 7px;
+}
+
+.conversation-message {
+  min-width: 0;
+  color: #6c757d;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conversation-date {
+  color: #6c757d;
+  font-size: 0.78rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.conversation-arrow {
+  color: #adb5bd;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.conversation-item:hover .conversation-arrow {
+  color: #0d6efd;
+  transform: translateX(3px);
+}
+
+
+/* =========================================================
+   ÉTAT VIDE
+========================================================= */
+
+.empty-conversations {
+  padding: 4rem 1rem !important;
+}
+
+.empty-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+
+  font-size: 28px;
+}
+
+
+/* =========================================================
+   MODALES
+========================================================= */
+
+.modal-content {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 1.25rem 1.5rem;
+}
+
+.modal-body {
+  background: #fff;
+}
+
+.modal-footer {
+  padding: 1rem 1.5rem 1.25rem;
+}
+
+.modal-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+
+  font-size: 18px;
+}
+
+
+/* =========================================================
+   FORMULAIRE NOUVEAU MESSAGE
+========================================================= */
+
+.form-section {
+  margin-top: 0.5rem;
+}
+
+.form-icon-wrapper {
+  min-width: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f8f9fa;
+  color: #6c757d;
+
+  border-color: #dee2e6;
+}
+
+.form-select {
+  min-height: 48px;
+}
+
+.message-composer {
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.message-composer textarea {
+  border: 0;
+  border-radius: 0;
+
+  resize: vertical;
+  min-height: 110px;
+
+  box-shadow: none !important;
+}
+
+.composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  padding: 0.75rem;
+
+  background: #f8f9fa;
+  border-top: 1px solid #edf0f3;
+}
+
+.select-user-hint {
+  padding: 1rem;
+
+  color: #6c757d;
+  background: #f8f9fa;
+
+  border: 1px solid #edf0f3;
+  border-radius: 10px;
+
+  font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   MODALE CONVERSATION
+========================================================= */
+
+.conversation-modal {
+  max-height: 90vh;
+}
+
+.conversation-modal-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.conversation-modal-avatar img,
+.conversation-modal-avatar .avatar-placeholder {
+  width: 50px;
+  height: 50px;
+}
+
+.conversation-modal-avatar img {
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+
+.conversation-online {
+  color: #20c997;
+  font-size: 7px;
+}
+
+.conversation-body {
+  padding: 1.25rem !important;
+  background: #f8f9fa !important;
+}
+
+.messages {
+  min-height: 300px;
+  max-height: 480px;
+  overflow-y: auto;
+
+  padding: 1rem;
+
+  border-radius: 12px;
+
+  background: #fff;
+  border: 1px solid #edf0f3;
+}
+
+.conversation-modal {
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.conversation-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.messages {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.conversation-composer {
+  flex-shrink: 0;
+}
+
+.conversation-modal .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  padding: 12px 16px;
+  background: var(--bs-modal-bg, #fff);
+  border-top: 1px solid #dee2e6 !important;
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================================
+   MESSAGES
+========================================================= */
+
+.message-row {
+  display: flex;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.message-row:last-child {
+  margin-bottom: 0;
+}
+
+.message-row-mine {
+  justify-content: flex-end;
+}
+
+.message-row-other {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  position: relative;
+
+  max-width: 75%;
+
+  padding: 0.75rem 1rem;
+
+  border-radius: 14px;
+
+  word-break: break-word;
+}
+
+.message-mine {
+  background: #0d6efd;
+  color: #fff;
+
+  border-bottom-right-radius: 4px;
+}
+
+.message-other {
+  background: #f1f3f5;
+  color: #212529;
+
+  border-bottom-left-radius: 4px;
+}
+
+.message-content {
+  padding-right: 24px;
+  line-height: 1.45;
+}
+
+.message-actions {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+}
+
+.message-delete-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  border-radius: 6px;
+
+  color: rgba(255, 255, 255, 0.75);
+  background: transparent;
+
+  font-size: 11px;
+}
+
+.message-delete-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================================================
+   ZONE DE SAISIE CONVERSATION
+========================================================= */
+
+.conversation-composer {
+  margin-top: 1rem;
+
+  padding: 0.75rem;
+
+  background: #fff;
+
+  border: 1px solid #edf0f3;
+  border-radius: 12px;
+}
+
+.conversation-composer .input-group .form-control {
+  min-height: 46px;
+
+  border-right: 0;
+
+  box-shadow: none;
+}
+
+.conversation-composer .input-group .btn {
+  min-width: 52px;
+}
+
+.conversation-composer small {
+  font-size: 0.75rem;
+}
+
+
+/* =========================================================
+   ÉTAT VIDE DES MESSAGES
+========================================================= */
+
+.empty-messages {
+  padding: 5rem 1rem;
+}
+
+.empty-message-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+
+  font-size: 24px;
+}
+
+
+/* =========================================================
+   BOUTONS
+========================================================= */
+
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   RESPONSIVE TABLETTE
+========================================================= */
+
+@media (max-width: 1199.98px) {
+
+  .conversation-item {
+    grid-template-columns:
+      30px
+      35px
+      45px
+      minmax(130px, 0.8fr)
+      minmax(180px, 1.5fr)
+      120px
+      20px;
+
+    gap: 8px;
+
+    padding: 0.9rem;
+  }
+
+  .conversation-date {
+    font-size: 0.72rem;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 767.98px) {
+
+  .messaging-header {
+    padding: 1rem;
+  }
+
+  .messaging-card .card-body {
+    padding: 1rem !important;
+  }
+
+  .header-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    font-size: 17px;
+  }
+
+  .conversation-wrapper {
+    border-radius: 10px;
+  }
+
+  .conversation-item {
+    display: grid;
+
+    grid-template-columns:
+      25px
+      40px
+      1fr
+      25px;
+
+    gap: 10px;
+
+    padding: 0.9rem;
+  }
+
+  .conversation-check {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .conversation-avatar {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .conversation-user {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .conversation-message {
+    grid-column: 3;
+    grid-row: 2;
+
+    font-size: 0.85rem;
+  }
+
+  .conversation-arrow {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+  }
+
+  .conversation-unread {
+    position: absolute;
+    margin-left: 28px;
+    margin-top: -30px;
+    z-index: 2;
+  }
+
+  .conversation-date {
+    display: none;
+  }
+
+  .conversation-status {
+    display: none;
+  }
+
+  .conversation-name {
+    font-size: 0.9rem;
+  }
+
+  .conversation-avatar img,
+  .conversation-avatar .avatar-placeholder {
+    width: 40px;
+    height: 40px;
+  }
+
+  .composer-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .message-bubble {
+    max-width: 88%;
+  }
+
+  .messages {
+    min-height: 250px;
+    max-height: 400px;
+  }
+
+}
+
+
+/* =========================================================
+   PETITS ÉCRANS
+========================================================= */
+
+@media (max-width: 575.98px) {
+
+  .page-heading h1 {
+    font-size: 1.5rem;
+  }
+
+  .messaging-header .btn {
+    width: 100%;
+  }
+
+  .modal-dialog {
+    margin: 0.75rem;
+  }
+
+  .modal-header {
+    padding: 1rem;
+  }
+
+  .modal-body {
+    padding: 1rem !important;
+  }
+
+  .modal-footer {
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  .conversation-body {
+    padding: 0.75rem !important;
+  }
+
+  .messages {
+    padding: 0.75rem;
+  }
+
+}
+
+
+/* Zone contenant les messages */
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 55vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+
+/* Conserver les bulles de message à leur taille naturelle */
+.message-row {
+  flex-shrink: 0;
+}
+
+/* Barre de défilement discrète */
+.messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages::-webkit-scrollbar-thumb {
+  background: #c7c7c7;
+  border-radius: 8px;
+}

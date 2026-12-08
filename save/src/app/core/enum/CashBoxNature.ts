@@ -1,0 +1,9 @@
+export enum CashBoxNature{
+  LOYER = 'LOYER',
+  ELECTRICITE = 'ELECTRICITE',
+  INTERNET = 'INTERNET',
+  TELEPHONE = 'TELEPHONE',
+  DEPOT = 'DEPOT',
+  RETRAIT = 'RETRAIT',
+  AUTRE = 'AUTRE'
+}

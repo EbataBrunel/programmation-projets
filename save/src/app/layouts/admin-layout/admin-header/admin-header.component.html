@@ -1,0 +1,113 @@
+<nav class="sb-topnav navbar navbar-expand navbar-dark {{ bgMenu }}">
+
+  <a
+    class="navbar-brand ps-3 logo-brand {{ bgMenu }}"
+    routerLink="/dashboard"
+    *ngIf="setting$ | async as setting">
+
+    <span *ngIf="setting.logo; else another" class="logo-container">
+      <img
+        [src]="'http://127.0.0.1:8080/uploads/' + setting.logo"
+        [alt]="setting.nameApp"
+        class="app-logo"
+        [style.width.px]="setting.width"
+        [style.height.px]="setting.height">
+    </span>
+
+    <ng-template #another>
+      <span class="app-name">
+        <b>{{ setting.nameApp }}</b>
+      </span>
+    </ng-template>
+
+  </a>
+
+  <button
+    class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0"
+    id="sidebarToggle"
+    type="button">
+
+    <i class="fas fa-bars"></i>
+
+  </button>
+
+  <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+
+    <div class="input-group">
+
+      <input
+        class="form-control"
+        type="text"
+        placeholder="Search for..."
+        aria-label="Search for..."
+      />
+
+      <button
+        class="btn btn-primary"
+        id="btnNavbarSearch"
+        type="button">
+
+        <i class="fas fa-search"></i>
+
+      </button>
+
+    </div>
+
+  </form>
+
+  <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+
+    <li class="nav-item dropdown">
+
+      <a
+        class="nav-link dropdown-toggle d-flex align-items-center"
+        id="navbarDropdown" href="#"
+        role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <!-- Photo utilisateur -->
+        <img
+          *ngIf="profile?.photo"
+          [src]="'http://127.0.0.1:8080/uploads/' + profile?.photo"
+          class="user-avatar">&nbsp;
+          <!-- Photo par défaut -->
+          <span>
+            {{ profile?.firstName ? (profile?.firstName | titlecase) : user?.userName }}
+          </span>
+
+      </a>
+
+      <ul
+        class="dropdown-menu dropdown-menu-end"
+        aria-labelledby="navbarDropdown">
+
+        <li *ngIf="isSupAdmin$ | async">
+          <a class="dropdown-item" routerLink="/settings">
+            <i class="fa fa-cog me-2"></i>
+            Paramètre
+          </a>
+        </li>
+
+        <li>
+          <a class="dropdown-item" routerLink="user-profile">
+            <i class="fa fa-user-plus me-2"></i>
+            Profil
+          </a>
+        </li>
+
+        <li>
+          <hr class="dropdown-divider"/>
+        </li>
+
+        <li>
+          <a class="dropdown-item" routerLink="/logout">
+            <i class="fas fa-sign-in-alt me-2"></i>
+            Se déconnecter
+          </a>
+        </li>
+
+      </ul>
+
+    </li>
+
+  </ul>
+
+</nav>

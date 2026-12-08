@@ -1,0 +1,1276 @@
+<div class="container-fluid px-4">
+
+  <!-- =========================
+       EN-TÊTE DE PAGE
+  ========================== -->
+  <div class="page-heading d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+      <h2
+        class="mt-4 mb-2 fw-bold"
+        *ngIf="setting$ | async as setting"
+        [ngClass]="setting.textColor">
+        <span class="page-title-icon">
+          <i class="fa fa-users-cog me-2"></i>
+        </span>
+        Utilisateurs
+      </h2>
+
+      <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item">
+          <a routerLink="/dashboard" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+            <i class="fa fa-home me-1"></i>
+            Tableau de bord
+          </a>
+        </li>
+        <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+          <i class="fa fa-user-shield me-1"></i>
+          Administrateurs
+        </li>
+      </ol>
+    </div>
+  </div>
+
+
+  <!-- =========================
+       CARTE PRINCIPALE
+  ========================== -->
+  <div class="card border-0 shadow-sm mb-4 admin-page-card">
+
+    <div class="card-header admin-card-header border-0">
+      <div class="d-flex align-items-center">
+        <div class="header-icon me-3">
+          <i class="fa fa-user-shield"></i>
+        </div>
+
+        <div>
+          <h4 class="mb-1 fw-bold">
+            Gestion des administrateurs
+          </h4>
+          <p class="mb-0 text-muted">
+            Consultez les administrateurs, leurs informations et leurs rôles.
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="card-body p-4">
+
+      <!-- =========================
+           TABLEAU
+      ========================== -->
+      <div class="admin-table-wrapper">
+
+        <div class="table-responsive">
+
+          <table
+            id="datatablesSimple"
+            class="table admin-table align-middle mb-0">
+
+            <thead>
+              <tr>
+                <th>
+                  <i class="fa fa-user me-2"></i>
+                  NOMS
+                </th>
+
+                <th>
+                  <i class="fa fa-user me-2"></i>
+                  PRENOMS
+                </th>
+
+                <th>
+                  <i class="fa fa-at me-2"></i>
+                  NOM UTILISATEUR
+                </th>
+
+                <th>
+                  <i class="fa fa-venus-mars me-2"></i>
+                  SEXE
+                </th>
+
+                <th>
+                  <i class="fa fa-envelope me-2"></i>
+                  EMAIL
+                </th>
+
+                <th>
+                  <i class="fa fa-briefcase me-2"></i>
+                  PREFESSION
+                </th>
+
+                <th *ngIf="isSupAdmin$ | async">
+                  <i class="fa fa-lock me-2"></i>
+                  ACCES
+                </th>
+
+                <th class="text-center">
+                  <i class="fa fa-cogs me-2"></i>
+                  ACTION
+                </th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <!--
+                Les lignes sont conservées pour le système
+                DataTables / remplissage existant.
+              -->
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       MODALE : LISTE DES RÔLES
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="roleModal"
+    tabindex="-1"
+    aria-labelledby="roleModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-md">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header border-0 {{ setting.bodyTheme }}">
+
+          <div class="d-flex align-items-center">
+
+            <div class="modal-icon me-3">
+              <i class="fa fa-user-tag"></i>
+            </div>
+
+            <div>
+              <h5
+                id="roleModalLabel"
+                class="modal-title fw-bold {{ setting.textColor }}">
+
+                Liste des rôles de
+                <span *ngIf="nameUser">{{ nameUser }}</span>
+                <span *ngIf="!nameUser">{{ username }}</span>
+
+              </h5>
+
+              <small class="text-muted {{ setting.textColor }}">
+                Gestion des autorisations
+              </small>
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body p-4">
+
+          <!-- Ajouter un rôle -->
+          <div
+            class="role-add-box"
+            *ngIf="isAdmin$ | async">
+
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+
+              <div>
+                <h6 class="fw-bold mb-1">
+                  <i class="fa fa-plus-circle me-2 text-primary"></i>
+                  Ajouter un rôle
+                </h6>
+
+                <p class="text-muted mb-0 small">
+                  Ajoutez une nouvelle autorisation à cet administrateur.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                (click)="openAddRoleToUserModal()">
+
+                <i class="fa fa-plus me-2"></i>
+                Ajouter un rôle
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="section-divider"></div>
+
+
+          <!-- Liste des rôles -->
+          <div>
+
+            <h6 class="fw-bold mb-3">
+              <i class="fa fa-shield-alt me-2 text-primary"></i>
+              Rôles attribués
+            </h6>
+
+            <div
+              *ngFor="let role of roles"
+              class="role-item">
+
+              <div class="d-flex align-items-center">
+
+                <div class="role-icon me-3">
+                  <i class="fa fa-shield-alt"></i>
+                </div>
+
+                <span class="fw-semibold">
+                  {{ role.name }}
+                </span>
+
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-outline-danger btn-sm action-btn"
+                (click)="openDeleteRoleToUserModal(role.name)"
+                title="Supprimer ce rôle">
+
+                <i class="fa fa-trash"></i>
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer border-0">
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       MODALE : DÉTAIL ADMINISTRATEUR
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="detailModal"
+    tabindex="-1"
+    aria-labelledby="detailModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header border-0 {{ setting.bodyTheme }}">
+
+          <div class="d-flex align-items-center">
+
+            <div class="modal-icon me-3">
+              <i class="fa fa-user-circle"></i>
+            </div>
+
+            <div>
+
+              <h4
+                id="detailModalLabel"
+                class="modal-title fw-bold {{ setting.textColor }}">
+
+                Détail de l'administrateur
+
+              </h4>
+
+              <small class="text-muted {{ setting.textColor }}">
+                Informations personnelles et coordonnées
+              </small>
+
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body p-4">
+
+          <div class="container-fluid">
+
+            <!-- =========================
+                 PROFIL
+            ========================== -->
+            <div class="profile-summary text-center mb-5">
+
+              <div class="user-avatar mb-3">
+
+                <img
+                  *ngIf="selectedDetailUser?.userProfile as profile"
+                  [src]="'http://127.0.0.1:8080/uploads/' + profile?.photo"
+                  alt="Photo de profil"
+                  class="rounded-circle shadow-sm profile-image">
+
+                <div
+                  *ngIf="!selectedDetailUser?.userProfile?.photo"
+                  class="avatar-placeholder rounded-circle">
+
+                  <i class="fa fa-user"></i>
+
+                </div>
+
+              </div>
+
+
+              <h4 class="fw-bold mb-2">
+
+                {{ selectedDetailUser?.userProfile?.firstName | titlecase }}
+                {{ selectedDetailUser?.userProfile?.lastName | uppercase }}
+
+              </h4>
+
+
+              <span class="badge bg-primary profile-badge">
+
+                <i class="fa fa-venus-mars me-1"></i>
+
+                {{ selectedDetailUser?.userProfile?.gender | titlecase }}
+
+              </span>
+
+            </div>
+
+
+            <!-- =========================
+                 INFORMATIONS
+            ========================== -->
+            <div class="row g-4">
+
+              <!-- INFORMATIONS PERSONNELLES -->
+              <div class="col-12 col-lg-6">
+
+                <div class="card border-0 shadow-sm info-card h-100">
+
+                  <div class="card-header bg-light border-0">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fa fa-user me-2 text-primary"></i>
+
+                      Informations personnelles
+
+                    </h6>
+
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div class="info-item">
+
+                      <div class="info-label">
+                        <i class="fa fa-user me-2"></i>
+                        Noms
+                      </div>
+
+                      <div class="info-value">
+                        {{ selectedDetailUser?.userProfile?.lastName | uppercase }}
+                      </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <div class="info-label">
+                        <i class="fa fa-user me-2"></i>
+                        Prénoms
+                      </div>
+
+                      <div class="info-value">
+                        {{ selectedDetailUser?.userProfile?.firstName | titlecase }}
+                      </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <div class="info-label">
+                        <i class="fa fa-venus-mars me-2"></i>
+                        Sexe
+                      </div>
+
+                      <div class="info-value">
+                        {{ selectedDetailUser?.userProfile?.gender | titlecase }}
+                      </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <div class="info-label">
+                        <i class="fa fa-briefcase me-2"></i>
+                        Profession
+                      </div>
+
+                      <div class="info-value">
+                        {{ selectedDetailUser?.userProfile?.profession }}
+                      </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <div class="info-label">
+                        <i class="fa fa-phone me-2"></i>
+                        Téléphone
+                      </div>
+
+                      <div class="info-value">
+                        {{ selectedDetailUser?.userProfile?.phone }}
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- RÉSIDENCE -->
+              <div class="col-12 col-lg-6">
+
+                <div class="card border-0 shadow-sm info-card h-100">
+
+                  <div class="card-header bg-light border-0">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fa fa-map-marker-alt me-2 text-primary"></i>
+
+                      Résidence
+
+                    </h6>
+
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div class="info-item">
+
+                      <div class="info-label">
+                        <i class="fa fa-globe me-2"></i>
+                        Pays
+                      </div>
+
+                      <div class="info-value">
+                        {{ selectedDetailUser?.userProfile?.country }}
+                      </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <div class="info-label">
+                        <i class="fa fa-city me-2"></i>
+                        Ville
+                      </div>
+
+                      <div class="info-value">
+                        {{ selectedDetailUser?.userProfile?.city }}
+                      </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <div class="info-label">
+                        <i class="fa fa-map me-2"></i>
+                        Zone
+                      </div>
+
+                      <div class="info-value">
+                        {{ selectedDetailUser?.userProfile?.borough }}
+                      </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <div class="info-label">
+                        <i class="fa fa-home me-2"></i>
+                        Adresse
+                      </div>
+
+                      <div class="info-value">
+                        {{ selectedDetailUser?.userProfile?.address }}
+                      </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                      <div class="info-label">
+                        <i class="fa fa-calendar-alt me-2"></i>
+                        Date d'inscription
+                      </div>
+
+                      <div class="info-value">
+                        {{ selectedDetailUser?.userProfile?.registrationDate | date:'dd/MM/yyyy' }}
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- ROLE -->
+              <div class="col-12 col-lg-6">
+
+                <div class="card border-0 shadow-sm info-card h-100">
+
+                  <div class="card-header bg-light border-0">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fa fa-shield-alt me-2 text-primary"></i>
+
+                      Rôles
+
+                    </h6>
+
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div class="info-item">
+
+                      <ul>
+                        <li *ngFor="let role of selectedDetailUser?.roles">
+                          <i class="fa fa-shield-alt me-2"></i>
+                          {{ role.name }}
+                        </li>
+                      </ul>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer border-0">
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       MODALE : AJOUTER UN RÔLE
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="addRoleToUserModal"
+    tabindex="-1"
+    aria-labelledby="addRoleToUserModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-md">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div
+          class="modal-header border-0"
+          *ngIf="setting$ | async as setting"
+          [ngClass]="setting.bodyTheme">
+
+          <div class="d-flex align-items-center">
+
+            <div class="modal-icon me-3">
+              <i class="fa fa-user-plus"></i>
+            </div>
+
+            <div>
+
+              <h5
+                id="addRoleToUserModalLabel"
+                class="modal-title fw-bold {{ setting.textColor }}">
+
+                Ajouter un rôle à
+
+                <span *ngIf="nameUser">
+                  {{ nameUser }}
+                </span>
+
+                <span *ngIf="!nameUser">
+                  {{ username }}
+                </span>
+
+              </h5>
+
+              <small class="text-muted">
+                Attribution d'une nouvelle autorisation
+              </small>
+
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body p-4">
+
+          <!-- Rôles déjà attribués -->
+          <div class="mb-4">
+
+            <h6 class="fw-bold mb-3">
+              <i class="fa fa-shield-alt me-2 text-primary"></i>
+              Rôles actuels
+            </h6>
+
+            <div
+              *ngFor="let role of roles"
+              class="current-role">
+
+              <i class="fa fa-check-circle text-success me-2"></i>
+
+              <span>
+                {{ role.name }}
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- Sélection du rôle -->
+          <div class="form-section">
+
+            <label
+              for="roleSelect"
+              class="form-label fw-semibold">
+
+              <i class="fa fa-user-tag me-2 text-primary"></i>
+              Nouveau rôle
+
+            </label>
+
+
+            <div class="input-group input-group-lg">
+
+              <span class="input-group-text form-icon-wrapper">
+                <i class="fa fa-shield-alt"></i>
+              </span>
+
+              <select
+                #roleSelect
+                id="roleSelect"
+                class="form-select">
+
+                <option value="">
+                  Choisir un rôle
+                </option>
+
+                <option
+                  *ngFor="let role of all_roles"
+                  [value]="role.name">
+
+                  {{ role.name }}
+
+                </option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer border-0">
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="addRoleToUser(roleSelect.value)"
+            [disabled]="!roleSelect.value">
+
+            <i class="fa fa-plus me-1"></i>
+            Ajouter le rôle
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       MODALE : SUPPRESSION
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="deleteUserModal"
+    tabindex="-1"
+    aria-labelledby="openDeleteModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div class="modal-header border-0">
+
+          <div class="d-flex align-items-center">
+
+            <div class="modal-icon danger-icon me-3">
+              <i class="fa fa-exclamation-triangle"></i>
+            </div>
+
+            <h5
+              id="openDeleteModalLabel"
+              class="modal-title fw-bold">
+
+              Avertissement
+
+            </h5>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body text-center px-4">
+
+          <div class="danger-state">
+
+            <div class="danger-circle mb-3">
+              <i class="fa fa-user-times"></i>
+            </div>
+
+            <h5 class="mb-2">
+              Voulez-vous vraiment supprimer cet administrateur ?
+              <hr>
+              {{ selectedDetailUser?.username }}
+            </h5>
+
+            <div class="delete-warning-box mt-3">
+
+              <i class="fa fa-exclamation-triangle"></i>
+
+              <span>
+                Cette opération est irréversible.
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer border-0 justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Annuler
+
+          </button>
+
+
+          <button
+            type="button"
+            class="btn btn-danger"
+            *ngIf="selectedDetailUser"
+            (click)="deleteUser(selectedDetailUser.publicId!)">
+
+            <i class="fa fa-trash me-1"></i>
+            Supprimer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ============================================================= -->
+<!-- DELETE ROLE MODAL -->
+<!-- ============================================================= -->
+
+<div
+  class="modal fade"
+  id="deleteRoleToUserModal"
+  tabindex="-1"
+  aria-labelledby="deleteRoleToUserModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+
+    <div class="modal-content modern-modal">
+
+      <!-- HEADER -->
+
+      <div class="modal-header border-0">
+
+          <div class="d-flex align-items-center">
+
+            <div class="modal-icon danger-icon me-3">
+              <i class="fa fa-exclamation-triangle"></i>
+            </div>
+
+            <h5
+              id="openDeleteModalLabel"
+              class="modal-title fw-bold">
+
+              Avertissement
+
+            </h5>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+      <!-- BODY -->
+
+      <div class="modal-body text-center px-4">
+
+        <div class="danger-circle mb-3">
+          <i class="fa fa-trash"></i>
+        </div>
+
+
+        <h5 class="fw-bold mb-2">
+          Confirmer la suppression
+        </h5>
+
+
+        <p class="text-muted mb-3">
+
+          Voulez-vous vraiment supprimer ?
+
+        </p>
+
+
+        <div
+          class="selected-card compact"
+          *ngIf="roleName">
+
+          <div class="selected-card-icon text-primary">
+            <i class="fa fa-shield-alt"></i>
+          </div>
+
+          <div class="selected-card-content text-center">
+
+            <span class="selected-card-label">
+              <strong>
+                {{ roleName }}
+              </strong>
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="delete-warning-box mt-3">
+
+          <i class="fa fa-exclamation-triangle"></i>
+
+          <span>
+              Cette opération est irréversible.
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- FOOTER -->
+
+      <div class="modal-footer border-0">
+
+        <button
+          type="button"
+          class="btn btn-light border btn-sm"
+          data-bs-dismiss="modal">
+
+          <i class="fa fa-times me-1"></i>
+          Annuler
+
+        </button>
+
+
+        <button
+          type="button"
+          class="btn btn-danger btn-sm"
+          *ngIf="roleName"
+          (click)="deleteRoleToUser(roleName)">
+
+          <i class="fa fa-trash me-1"></i>
+          Supprimer
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ============================================================= -->
+<!-- ENABLED ACCOUNT -->
+<!-- ============================================================= -->
+
+<div
+  class="modal fade"
+  id="enabledUserModal"
+  tabindex="-1"
+  aria-labelledby="deleteRoleToUserModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+
+    <div class="modal-content modern-modal">
+
+      <!-- HEADER -->
+
+      <div class="modal-header border-0">
+
+          <div class="d-flex align-items-center">
+
+            <div class="modal-icon danger-icon me-3">
+              <i class="fa fa-exclamation-triangle"></i>
+            </div>
+
+            <h5
+              id="openDeleteModalLabel"
+              class="modal-title fw-bold">
+
+              Avertissement
+
+            </h5>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+      <!-- BODY -->
+
+      <div class="modal-body text-center px-4">
+
+        <div class="danger-circle mb-3">
+          <i class="fa fa-lock"></i>
+        </div>
+
+
+        <h5 class="fw-bold mb-2">
+          Confirmer le droit d'accès
+        </h5>
+
+
+        <p class="text-danger mb-3" *ngIf="selectedDetailUser?.enabled">
+          Voulez-vous vraiment priver l'accès ?
+        </p>
+
+        <p class="text-success mb-3" *ngIf="!selectedDetailUser?.enabled">
+          Voulez-vous vraiment donner l'accès ?
+        </p>
+
+        <div
+          class="selected-card compact">
+
+          <div class="selected-card-icon text-primary">
+            <i class="fa fa-user"></i>
+          </div>
+
+          <div class="selected-card-content text-center">
+
+            <span class="selected-card-label">
+              <strong>
+                {{ selectedDetailUser?.username }}
+              </strong>
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="delete-warning-box mt-3">
+
+          <i class="fa fa-exclamation-triangle"></i>
+
+          <span *ngIf="selectedDetailUser?.enabled">
+              Cette opération privera à l'utilisateur l'accès à l'application.
+          </span>
+          <span *ngIf="!selectedDetailUser?.enabled">
+              Cette opération donnera à l'utilisateur l'accès à l'application.
+          </span>
+        </div>
+
+      </div>
+
+
+      <!-- FOOTER -->
+
+      <div class="modal-footer border-0">
+
+        <button
+          type="button"
+          class="btn btn-light border btn-sm"
+          data-bs-dismiss="modal">
+
+          <i class="fa fa-times me-1"></i>
+          Annuler
+
+        </button>
+
+
+        <button
+          type="button"
+          class="btn btn-danger btn-sm"
+          *ngIf="selectedDetailUser?.enabled"
+          (click)="updateEbnabledUser(selectedDetailUser?.publicId!)">
+
+          <i class="fa fa-remove me-1"></i>
+          Priver accès
+
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-success btn-sm"
+          *ngIf="!selectedDetailUser?.enabled"
+          (click)="updateEbnabledUser(selectedDetailUser?.publicId!)">
+
+          <i class="fa fa-check me-1"></i>
+          Donner accès
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- =========================================================
+       MODALE : INFORMATION
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="infoModal"
+    tabindex="-1"
+    aria-labelledby="infoModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div class="modal-header border-0">
+
+          <div class="d-flex align-items-center">
+
+            <div class="modal-icon success-icon me-3">
+              <i class="fa fa-check"></i>
+            </div>
+
+            <h5
+              id="infoModalLabel"
+              class="modal-title fw-bold">
+
+              Information
+
+            </h5>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body text-center px-4 pb-4">
+
+          <div>
+
+            <div class="success-state">
+
+              <div class="success-circle mb-3">
+                <i class="fa fa-check"></i>
+              </div>
+
+              <h5 class="fw-bold text-success">
+                Opération a réussi
+              </h5>
+
+              <p class="text-muted mb-0">
+                {{ statusInfo }}
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer border-0 justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>

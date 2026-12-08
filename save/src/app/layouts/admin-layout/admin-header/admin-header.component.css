@@ -1,0 +1,130 @@
+.logo-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* Conteneur rond du logo */
+.logo-container {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+/* Halo animé autour du logo */
+.logo-container::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(13, 110, 253, 0.7);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.4s ease;
+}
+
+/* Image ronde */
+.app-logo {
+  position: relative;
+  z-index: 2;
+
+  width: 48px !important;
+  height: 48px !important;
+
+  object-fit: cover;
+  border-radius: 50%;
+
+  border: 3px solid rgba(255, 255, 255, 0.9);
+
+  box-shadow:
+    0 0 0 rgba(13, 110, 253, 0),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.45s ease,
+    filter 0.45s ease;
+}
+
+/* Animation intense au survol */
+.logo-brand:hover .app-logo {
+  transform: scale(1.22) rotate(8deg);
+
+  box-shadow:
+    0 0 0 4px rgba(13, 110, 253, 0.15),
+    0 0 25px rgba(13, 110, 253, 0.75),
+    0 8px 25px rgba(0, 0, 0, 0.5);
+
+  filter: brightness(1.15) saturate(1.2);
+}
+
+.logo-brand:hover .logo-container::before {
+  opacity: 1;
+  transform: scale(1.15);
+
+  animation: logoPulse 1s infinite;
+}
+
+/* Animation du halo */
+@keyframes logoPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.25);
+    opacity: 0.25;
+  }
+
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+/* Animation quand on clique */
+.logo-brand:active .app-logo {
+  transform: scale(0.92) rotate(-5deg);
+}
+
+/* Nom de l'application */
+.app-name {
+  color: #fff;
+  font-size: 18px;
+  margin-left: 8px;
+  transition: all 0.3s ease;
+}
+
+.logo-brand:hover .app-name {
+  transform: translateX(4px);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.navbar-brand {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+
+
+
+
+.user-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+
+.user-name {
+  color: white;
+  font-size: 14px;
+}

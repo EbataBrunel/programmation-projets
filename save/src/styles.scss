@@ -1,0 +1,121 @@
+.bg-dark-light {
+  background-color: rgba(28, 28, 28, 0.80) !important;
+  color:rgb(153, 153, 151);
+}
+
+.text-decoration {
+  text-decoration: none;
+}
+
+.bg-teal {
+  background:
+    linear-gradient(
+      135deg,
+      #071b3a 0%,
+      #063b83 55%,
+      #0756d6 100%
+    );
+}
+.bg-navy {
+  background:
+    linear-gradient(
+      135deg,
+      #111827 0%,
+      #1e293b 50%,
+      #312e81 100%
+    );
+}
+
+.bg-maroon {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(60, 10, 20, 0.92) 0%,
+      rgba(99, 20, 42, 0.88) 50%,
+      rgba(127, 29, 63, 0.85) 100%
+    );
+}
+
+.bg-orange {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(154, 52, 18, 0.90) 0%,
+      rgba(217, 78, 6, 0.85) 50%,
+      rgba(249, 115, 22, 0.80) 100%
+    );
+}
+
+.bg-purple {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(67, 20, 110, 0.90) 0%,
+      rgba(112, 45, 170, 0.85) 50%,
+      rgba(168, 50, 120, 0.80) 100%
+    );
+}
+
+.bg-black-transparent {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.92) 0%,
+      rgba(50, 50, 50, 0.08) 50%,
+      rgba(35, 35, 35, 0.82) 100%
+    );
+}
+
+/* ============================================================= */
+/* STATUS */
+/* ============================================================= */
+
+.card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 5px 9px;
+
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.status-closed {
+background: #fff1f2;
+color: #be123c;
+}
+
+.status-active {
+background: #eff6ff;
+color: #2563eb;
+}
+
+.card-status i {
+  font-size: 12px;
+}
+
+/* Actif / Validé */
+.card-activate {
+  color: #198754;
+  background: #d1e7dd;
+  border: 1px solid #a3cfbb;
+}
+
+/* En attente */
+.card-pending {
+  color: #856404;
+  background: #fff3cd;
+  border: 1px solid #ffecb5;
+}
+
+/* Abandonnée */
+.card-abandoned {
+  color: #842029;
+  background: #f8d7da;
+  border: 1px solid #f1aeb5;
+}

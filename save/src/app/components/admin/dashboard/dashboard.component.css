@@ -1,0 +1,838 @@
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.dashboard-heading {
+  min-height: 70px;
+}
+
+
+/* =========================================================
+   CARTES STATISTIQUES
+========================================================= */
+
+.dashboard-stat-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  transition: all 0.25s ease;
+}
+
+.dashboard-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.10) !important;
+}
+
+.dashboard-stat-card .card-body {
+  padding: 1.35rem;
+  min-height: 145px;
+}
+
+.stat-label {
+  display: block;
+  margin-bottom: 0.5rem;
+
+  color: #6c757d;
+
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.stat-value {
+  margin: 0 0 0.35rem;
+
+  color: #212529;
+
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.stat-description {
+  display: block;
+
+  color: #8a929a;
+
+  font-size: 0.78rem;
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  font-size: 21px;
+}
+
+/* =========================================================
+   TITRE DE PAGE
+========================================================= */
+
+.page-title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-right: 10px;
+  border-radius: 12px;
+  background: rgba(var(--bs-primary-rgb), 0.1);
+  color: var(--bs-primary);
+  font-size: 20px;
+}
+
+
+/* =========================================================
+   COULEURS DES ICÔNES
+========================================================= */
+
+.stat-icon-primary {
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+}
+
+.stat-icon-warning {
+  background: rgba(255, 193, 7, 0.14);
+  color: #d39e00;
+}
+
+.stat-icon-info {
+  background: rgba(13, 202, 240, 0.12);
+  color: #0aa2c0;
+}
+
+.stat-icon-danger {
+  background: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+}
+
+.stat-icon-success {
+  background: rgba(25, 135, 84, 0.1);
+  color: #198754;
+}
+
+.stat-icon-dark {
+  background: rgba(33, 37, 41, 0.08);
+  color: #343a40;
+}
+
+.stat-icon-secondary {
+  background: rgba(108, 117, 125, 0.1);
+  color: #6c757d;
+}
+
+.stat-icon-black {
+  background: rgba(0, 0, 0, 0.08);
+  color: #212529;
+}
+
+
+/* =========================================================
+   FOOTER DES CARTES
+========================================================= */
+
+.stat-footer {
+  padding: 0.75rem 1.25rem;
+
+  background: #fff;
+
+  border-top: 1px solid #edf0f3;
+
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.stat-footer a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-footer-primary a {
+  color: #0d6efd;
+}
+
+.stat-footer-warning a {
+  color: #b88600;
+}
+
+.stat-footer-info a {
+  color: #0891aa;
+}
+
+.stat-footer-danger a {
+  color: #dc3545;
+}
+
+.stat-footer-success a {
+  color: #198754;
+}
+
+.stat-footer-dark a {
+  color: #343a40;
+}
+
+.stat-footer-secondary a {
+  color: #6c757d;
+}
+
+.stat-footer-black a {
+  color: #212529;
+}
+
+
+/* =========================================================
+   CARTES CONTENU
+========================================================= */
+
+.dashboard-content-card {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.dashboard-section-header {
+  padding: 1.15rem 1.35rem;
+
+  background: #fff;
+}
+
+.section-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  font-size: 17px;
+}
+
+.section-icon-primary {
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+}
+
+.section-icon-info {
+  background: rgba(13, 202, 240, 0.1);
+  color: #0aa2c0;
+}
+
+.section-icon-success {
+  background: rgba(25, 135, 84, 0.1);
+  color: #198754;
+}
+
+
+/* =========================================================
+   GRAPHIQUES
+========================================================= */
+
+.chart-container {
+  position: relative;
+  min-height: 300px;
+  padding: 1.5rem !important;
+}
+
+
+/* =========================================================
+   TABLEAU
+========================================================= */
+
+.dashboard-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.dashboard-table thead th {
+  padding: 1rem 1.25rem;
+
+  background: #f8f9fa;
+
+  color: #495057;
+
+  border-bottom: 1px solid #e9ecef;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.dashboard-table tbody td {
+  padding: 1rem 1.25rem;
+
+  border-bottom: 1px solid #edf0f3;
+
+  color: #495057;
+
+  font-size: 0.9rem;
+}
+
+.dashboard-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.dashboard-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.dashboard-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1199.98px) {
+
+  .stat-value {
+    font-size: 1.8rem;
+  }
+
+  .stat-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+  }
+
+}
+
+
+@media (max-width: 767.98px) {
+
+  .dashboard-heading h1 {
+    font-size: 1.5rem;
+  }
+
+  .dashboard-stat-card .card-body {
+    min-height: 125px;
+  }
+
+  .dashboard-section-header {
+    padding: 1rem;
+  }
+
+  .chart-container {
+    min-height: 250px;
+    padding: 1rem !important;
+  }
+
+  .dashboard-table thead th,
+  .dashboard-table tbody td {
+    padding: 0.8rem;
+  }
+
+}
+
+
+@media (max-width: 575.98px) {
+
+  .stat-value {
+    font-size: 1.65rem;
+  }
+
+  .stat-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 11px;
+    font-size: 17px;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+  }
+
+  .stat-description {
+    font-size: 0.72rem;
+  }
+
+}
+
+
+/* =========================
+   PASSAGE DES CLIENTS
+========================= */
+
+
+
+.customer-withdrawals {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.customer-withdrawal-card {
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.customer-withdrawal-card:hover {
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================
+   CLIENT HEADER
+========================= */
+
+.customer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.customer-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.customer-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #212529;
+  color: #ffffff;
+
+  font-size: 18px;
+}
+
+.customer-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.customer-label {
+  font-size: 11px;
+  color: #8a9299;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.customer-details h5 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #212529;
+}
+
+
+/* =========================
+   TOTAL
+========================= */
+
+.customer-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.total-label {
+  font-size: 11px;
+  color: #8a9299;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.customer-total strong {
+  font-size: 21px;
+  font-weight: 700;
+  color: #198754;
+}
+
+.customer-total small {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =========================
+   CARDS SECTION
+========================= */
+
+.cards-section {
+  padding: 18px 22px 20px;
+}
+
+.cards-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 12px;
+
+  font-size: 13px;
+  font-weight: 600;
+  color: #495057;
+}
+
+.cards-count {
+  min-width: 25px;
+  height: 25px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #f1f3f5;
+  color: #495057;
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   CARD ITEM
+========================= */
+
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 14px;
+
+  border: 1px solid #edf0f2;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  transition: background 0.15s ease;
+}
+
+.card-item:hover {
+  background: #f8f9fa;
+}
+
+.card-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.card-icon {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  background: #f1f3f5;
+  color: #495057;
+
+  font-size: 14px;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.card-label {
+  font-size: 10px;
+  color: #999;
+  text-transform: uppercase;
+}
+
+.card-info strong {
+  font-size: 13px;
+  color: #343a40;
+}
+
+
+/* =========================
+   PASSAGE
+========================= */
+
+.card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.passage-label {
+  font-size: 10px;
+  color: #999;
+  text-transform: uppercase;
+}
+
+.passage-time {
+  font-size: 13px;
+  font-weight: 600;
+  color: #495057;
+}
+
+.passage-time i {
+  font-size: 11px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 576px) {
+
+  .customer-header {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .customer-total {
+    text-align: right;
+  }
+
+  .customer-total strong {
+    font-size: 17px;
+  }
+
+  .cards-section {
+    padding: 15px;
+  }
+
+  .customer-header {
+    padding: 16px;
+  }
+
+  .card-item {
+    padding: 10px;
+  }
+}
+
+
+
+
+
+
+
+
+
+/* ================================
+   MODAL ALERTE RETRAIT
+================================ */
+
+.withdrawal-modal {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+/* Icône */
+.withdrawal-icon {
+  width: 65px;
+  height: 65px;
+  margin: auto;
+  border-radius: 50%;
+  background: #fff1f1;
+  color: #dc3545;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 26px;
+
+  animation: bellAttention 1.5s ease-in-out infinite;
+}
+
+/* Petite animation de cloche */
+@keyframes bellAttention {
+
+  0% {
+    transform: rotate(0deg);
+  }
+
+  10% {
+    transform: rotate(-12deg);
+  }
+
+  20% {
+    transform: rotate(12deg);
+  }
+
+  30% {
+    transform: rotate(-8deg);
+  }
+
+  40% {
+    transform: rotate(8deg);
+  }
+
+  50% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Bouton */
+.withdrawal-modal .btn-danger {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+
+.withdrawal-reminder {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 1050;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 280px;
+  padding: 14px 16px;
+
+  background: #fff;
+  border-radius: 14px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+  border-left: 4px solid #dc3545;
+
+  cursor: pointer;
+
+  animation: reminderIn 0.5s ease-out;
+}
+
+.reminder-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #fff1f1;
+  color: #dc3545;
+
+  flex-shrink: 0;
+
+  animation: reminderBell 2s ease-in-out infinite;
+}
+
+.reminder-content {
+  flex: 1;
+}
+
+.reminder-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #212529;
+}
+
+.reminder-text {
+  font-size: 13px;
+  color: #6c757d;
+  margin-top: 2px;
+}
+
+.reminder-arrow {
+  color: #6c757d;
+  transition: transform 0.2s ease;
+}
+
+.withdrawal-reminder:hover .reminder-arrow {
+  transform: translateX(4px);
+}
+
+/* Apparition */
+@keyframes reminderIn {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Petite animation de la cloche */
+@keyframes reminderBell {
+
+  0%, 70%, 100% {
+    transform: rotate(0);
+  }
+
+  75% {
+    transform: rotate(-10deg);
+  }
+
+  80% {
+    transform: rotate(10deg);
+  }
+
+  85% {
+    transform: rotate(-7deg);
+  }
+
+  90% {
+    transform: rotate(7deg);
+  }
+
+  95% {
+    transform: rotate(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+
+  .withdrawal-reminder {
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    min-width: auto;
+  }
+
+}

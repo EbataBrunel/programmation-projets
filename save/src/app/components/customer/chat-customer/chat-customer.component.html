@@ -1,0 +1,139 @@
+
+<div class="container-fluid px-4">
+
+  <div class="row">
+
+    <div class="col-12 col-xl-10">
+
+      <div class="page-header mb-4">
+
+          <h3
+            class="mt-4 mb-1 fw-bold {{ setting.textColor }}"
+            *ngIf="setting$ | async as setting">
+
+            <i class="fas fa-dashboard me-2 text-secondary"></i>
+            Tableau de bord
+
+          </h3>
+
+          <ol class="breadcrumb mb-0" *ngIf="setting$ | async as setting">
+
+            <li class="breadcrumb-item">
+
+              <a routerLink="/db-customer" class="text-decoration {{ setting.textColor }}">
+                <i class="fas fa-home me-1"></i>
+                Tableau de bord
+              </a>
+
+            </li>
+
+            <li class="breadcrumb-item active {{ setting.textColor }}">
+              Messages
+            </li>
+
+          </ol>
+
+      </div>
+      <!-- Messagerie -->
+      <div class="messages-card">
+
+        <!-- Header -->
+        <div class="messages-header {{ setting.bodyTheme }}" *ngIf="setting$ | async as setting">
+          <div class="{{ setting.textColor }}">
+            <h4 class="mb-1">
+              <i class="fas fa-comments me-2"></i>
+              Conversations
+            </h4>
+
+            <small>
+              Échangez avec votre interlocuteur
+            </small>
+          </div>
+        </div>
+
+        <!-- Zone des messages -->
+        <div #messagesContainer class="messages-body">
+
+          <div class="messages-list">
+
+            <div
+              *ngFor="let chat of chats"
+              class="message-wrapper"
+              [class.mine]="chat.receiverId === customerId"
+              [class.theirs]="chat.receiverId != customerId"
+            >
+
+              <div class="message-bubble">
+
+                <div class="message-content">
+                  {{ chat.content }}
+                </div>
+
+                <div class="message-meta">
+
+                  <span>
+                    {{ chat.sentAt | date:'dd/MM/yyyy HH:mm' }}
+                  </span>
+
+                  <span
+                    *ngIf="chat.userId === customerId"
+                    class="message-status"
+                  >
+                    {{ chat.status === 'READ' ? '✓✓' : '✓' }}
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Aucun message -->
+            <div
+              *ngIf="!chats || chats.length === 0"
+              class="empty-messages"
+            >
+              <i class="fas fa-comments"></i>
+              <p class="mb-0">Aucun message pour le moment.</p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Zone de saisie -->
+        <div class="message-input-area">
+
+          <div class="input-wrapper">
+
+            <input
+              type="text"
+              class="message-input"
+              [(ngModel)]="content"
+              (keyup.enter)="send()"
+              placeholder="Écrire un message..."
+            />
+
+            <button
+              type="button"
+              class="send-button"
+              (click)="send()"
+              [disabled]="!content.trim()"
+              aria-label="Envoyer le message"
+            >
+              <i class="fas fa-paper-plane"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="col-xl-2"></div>
+
+  </div>
+
+</div>

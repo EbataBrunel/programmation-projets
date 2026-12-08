@@ -1,0 +1,2637 @@
+<div class="container-fluid px-4">
+
+  <!-- ========================================================= -->
+  <!-- TITRE DE LA PAGE                                          -->
+  <!-- ========================================================= -->
+
+  <div *ngIf="setting$ | async as setting">
+
+    <h2 class="mt-4 {{ setting.textColor }} fw-bold">
+      <span class="page-title-icon">
+          <i class="fas fa-users me-2 me-2"></i>
+      </span>
+      Utilisateurs
+    </h2>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- BREADCRUMB                                                 -->
+  <!-- ========================================================= -->
+
+  <ol class="breadcrumb mb-4">
+
+    <li class="breadcrumb-item">
+      <a routerLink="/dashboard" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <i class="fas fa-home me-1"></i>
+        Tableau de bord
+      </a>
+    </li>
+
+    <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+      <i class="fas fa-user me-1"></i>
+      Clients
+    </li>
+
+  </ol>
+
+
+  <!-- ========================================================= -->
+  <!-- CARD PRINCIPALE                                            -->
+  <!-- ========================================================= -->
+
+  <div class="card mb-4 border-0 shadow-sm">
+
+    <div class="card-header bg-white py-3">
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        <div>
+
+          <h4 class="mb-1 fw-semibold">
+
+            <i class="fas fa-users me-2 text-muted"></i>
+            Gestion des clients
+
+          </h4>
+
+          <small class="text-muted">
+            Gérez les informations, les comptes et les dossiers de vos clients.
+          </small>
+
+        </div>
+
+
+        <!-- BOUTON AJOUT -->
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="openAddModal()">
+
+          <i class="fas fa-user-plus me-2"></i>
+          Ajouter un client
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- BODY                                                       -->
+    <!-- ========================================================= -->
+
+    <div class="card-body">
+
+      <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+          <div class="table-responsive">
+
+            <table
+              id="datatablesSimple"
+              class="table table-hover align-middle mb-0">
+
+              <thead class="table-light">
+
+                <tr>
+
+                  <th>
+                    <i class="fas fa-id-card me-1 text-muted"></i>
+                    NOMS
+                  </th>
+
+                  <th>
+                    <i class="fas fa-user me-1 text-muted"></i>
+                    PRENOMS
+                  </th>
+
+                  <th>
+                    <i class="fas fa-venus-mars me-1 text-muted"></i>
+                    SEXE
+                  </th>
+
+                  <th>
+                    <i class="fas fa-phone me-1 text-muted"></i>
+                    TELEPHONE
+                  </th>
+
+                  <th>
+                    <i class="fas fa-briefcase me-1 text-muted"></i>
+                    PROFESSION
+                  </th>
+
+                  <th>
+                    <i class="fa fa-lock me-2"></i>
+                    ACCES
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fas fa-key me-1"></i>
+                    REINITIALISER
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fas fa-cogs me-1 text-muted"></i>
+                    ACTIONS
+                  </th>
+
+                </tr>
+
+              </thead>
+
+              <tbody>
+                <!-- DataTables / Angular -->
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- MODALE AJOUT CLIENT                                       -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="addCustomerModal"
+    tabindex="-1"
+    aria-labelledby="addCustomerModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <!-- HEADER -->
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div>
+
+            <h5
+              class="modal-title {{ setting.textColor }} fw-bold"
+              id="addCustomerModalLabel">
+
+              <i class="fas fa-user-plus me-2"></i>
+              Ajouter un client
+
+            </h5>
+
+            <small class="{{ setting.textColor }} opacity-75">
+
+              <i class="fas fa-info-circle me-1"></i>
+              Veuillez renseigner les informations du client.
+
+            </small>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+        <div class="modal-body bg-light">
+
+          <form
+            [formGroup]="customerForm"
+            (ngSubmit)="addCustomer()"
+            novalidate>
+
+            <div class="row g-3">
+
+
+              <!-- ================================================= -->
+              <!-- INFORMATIONS PERSONNELLES                        -->
+              <!-- ================================================= -->
+
+              <div class="col-12">
+
+                <div class="card border-0 shadow-sm">
+
+                  <div class="card-header bg-white">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fas fa-user me-2 text-muted"></i>
+                      Informations personnelles
+
+                    </h6>
+
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div class="row g-3">
+
+
+                      <!-- SEXE -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="gender"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-venus-mars me-1 text-muted"></i>
+                          Sexe <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-venus-mars text-muted"></i>
+                          </span>
+
+                          <select
+                            id="gender"
+                            formControlName="gender"
+                            class="form-select"
+                            [class.is-invalid]="
+                              customerForm.get('gender')?.invalid &&
+                              customerForm.get('gender')?.touched
+                            ">
+
+                            <option [ngValue]="null">
+                              -- Sélectionnez un sexe --
+                            </option>
+
+                            <option
+                              *ngFor="let gender of genders"
+                              [ngValue]="gender">
+
+                              {{ gender | titlecase }}
+
+                            </option>
+
+                          </select>
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('gender')?.invalid &&
+                            customerForm.get('gender')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          Le sexe est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- NOM -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="lastName"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-id-card me-1 text-muted"></i>
+                          Nom <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-user text-muted"></i>
+                          </span>
+
+                          <input
+                            type="text"
+                            id="lastName"
+                            formControlName="lastName"
+                            class="form-control"
+                            placeholder="Ex : DUPONT"
+                            [class.is-invalid]="
+                              customerForm.get('lastName')?.invalid &&
+                              customerForm.get('lastName')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('lastName')?.invalid &&
+                            customerForm.get('lastName')?.touched
+                          ">
+
+                          <span
+                            *ngIf="customerForm.get('lastName')?.errors?.['required']">
+
+                            <i class="fas fa-exclamation-circle me-1"></i>
+                            Le nom est obligatoire.
+
+                          </span>
+
+                          <span
+                            *ngIf="customerForm.get('lastName')?.errors?.['minlength']">
+
+                            <i class="fas fa-exclamation-circle me-1"></i>
+                            Le nom doit contenir au moins 2 caractères.
+
+                          </span>
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- PRENOM -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="firstName"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-user me-1 text-muted"></i>
+                          Prénom <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-user text-muted"></i>
+                          </span>
+
+                          <input
+                            type="text"
+                            id="firstName"
+                            formControlName="firstName"
+                            class="form-control"
+                            placeholder="Ex : Jean"
+                            [class.is-invalid]="
+                              customerForm.get('firstName')?.invalid &&
+                              customerForm.get('firstName')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('firstName')?.invalid &&
+                            customerForm.get('firstName')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          Le prénom est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- DATE NAISSANCE -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="dateBirth"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-calendar-alt me-1 text-muted"></i>
+                          Date de naissance
+                          <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-calendar-alt text-muted"></i>
+                          </span>
+
+                          <input
+                            type="date"
+                            id="dateBirth"
+                            formControlName="dateBirth"
+                            class="form-control"
+                            [class.is-invalid]="
+                              customerForm.get('dateBirth')?.invalid &&
+                              customerForm.get('dateBirth')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('dateBirth')?.invalid &&
+                            customerForm.get('dateBirth')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          La date de naissance est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- PROFESSION -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="profession"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-briefcase me-1 text-muted"></i>
+                          Profession
+                          <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-briefcase text-muted"></i>
+                          </span>
+
+                          <input
+                            type="text"
+                            id="profession"
+                            formControlName="profession"
+                            class="form-control"
+                            placeholder="Ex : Enseignant"
+                            [class.is-invalid]="
+                              customerForm.get('profession')?.invalid &&
+                              customerForm.get('profession')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('profession')?.invalid &&
+                            customerForm.get('profession')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          La profession est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- TELEPHONE -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="phone"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-phone me-1 text-muted"></i>
+                          Téléphone
+                          <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-phone text-muted"></i>
+                          </span>
+
+                          <input
+                            type="tel"
+                            id="phone"
+                            formControlName="phone"
+                            class="form-control"
+                            placeholder="Ex : 06 00 00 00 00"
+                            [class.is-invalid]="
+                              customerForm.get('phone')?.invalid &&
+                              customerForm.get('phone')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('phone')?.invalid &&
+                            customerForm.get('phone')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          Le téléphone est obligatoire.
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+
+              <!-- ================================================= -->
+              <!-- ADRESSE                                           -->
+              <!-- ================================================= -->
+
+              <div class="col-12">
+
+                <div class="card border-0 shadow-sm">
+
+                  <div class="card-header bg-white">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fas fa-map-marker-alt me-2 text-muted"></i>
+                      Adresse et résidence
+
+                    </h6>
+
+                  </div>
+
+                  <div class="card-body">
+
+                    <div class="row g-3">
+
+
+                      <!-- PAYS -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="country"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-globe me-1 text-muted"></i>
+                          Pays <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-globe text-muted"></i>
+                          </span>
+
+                          <input
+                            type="text"
+                            id="country"
+                            formControlName="country"
+                            class="form-control"
+                            placeholder="Ex : France"
+                            [class.is-invalid]="
+                              customerForm.get('country')?.invalid &&
+                              customerForm.get('country')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('country')?.invalid &&
+                            customerForm.get('country')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          Le pays est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- VILLE -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="city"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-city me-1 text-muted"></i>
+                          Ville <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-city text-muted"></i>
+                          </span>
+
+                          <input
+                            type="text"
+                            id="city"
+                            formControlName="city"
+                            class="form-control"
+                            placeholder="Ex : Paris"
+                            [class.is-invalid]="
+                              customerForm.get('city')?.invalid &&
+                              customerForm.get('city')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('city')?.invalid &&
+                            customerForm.get('city')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          La ville est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- ZONE -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="borough"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-map me-1 text-muted"></i>
+                          Zone <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-map text-muted"></i>
+                          </span>
+
+                          <input
+                            type="text"
+                            id="borough"
+                            formControlName="borough"
+                            class="form-control"
+                            placeholder="Ex : Centre-ville"
+                            [class.is-invalid]="
+                              customerForm.get('borough')?.invalid &&
+                              customerForm.get('borough')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('borough')?.invalid &&
+                            customerForm.get('borough')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          La zone est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- ADRESSE -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="address"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-home me-1 text-muted"></i>
+                          Adresse <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-home text-muted"></i>
+                          </span>
+
+                          <input
+                            type="text"
+                            id="address"
+                            formControlName="address"
+                            class="form-control"
+                            placeholder="Ex : 15 rue de Paris"
+                            [class.is-invalid]="
+                              customerForm.get('address')?.invalid &&
+                              customerForm.get('address')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('address')?.invalid &&
+                            customerForm.get('address')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          L'adresse est obligatoire.
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+
+              <!-- ================================================= -->
+              <!-- PHOTO                                             -->
+              <!-- ================================================= -->
+
+              <div class="col-12">
+
+                <div class="card border-0 shadow-sm">
+
+                  <div class="card-header bg-white">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fas fa-camera me-2 text-muted"></i>
+                      Photo du client
+
+                    </h6>
+
+                  </div>
+
+                  <div class="card-body">
+
+                    <label
+                      for="photo"
+                      class="form-label fw-semibold">
+
+                      <i class="fas fa-image me-1 text-muted"></i>
+                      Photo <span class="text-danger">*</span>
+
+                    </label>
+
+                    <input
+                      id="photo"
+                      type="file"
+                      class="form-control"
+                      accept="image/*"
+                      (change)="onFileSelected($event)">
+
+                    <small class="text-muted">
+
+                      <i class="fas fa-info-circle me-1"></i>
+                      Formats acceptés : JPG, JPEG, PNG.
+
+                    </small>
+
+                    <div
+                      class="alert alert-danger mt-3 mb-0"
+                      *ngIf="errorMessage">
+
+                      <i class="fas fa-exclamation-triangle me-2"></i>
+                      {{ errorMessage }}
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                type="button"
+                class="btn btn-light border"
+                data-bs-dismiss="modal">
+
+                <i class="fas fa-times me-1"></i>
+                Annuler
+
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="customerForm.invalid">
+
+                <i class="fas fa-save me-1"></i>
+                Enregistrer
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- MODALE MODIFICATION CLIENT                               -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="updateCustomerModal"
+    tabindex="-1"
+    aria-labelledby="updateCustomerModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div>
+
+            <h5
+              class="modal-title {{ setting.textColor }} fw-bold"
+              id="updateCustomerModalLabel">
+
+              <i class="fas fa-user-edit me-2"></i>
+              Modifier le client
+
+            </h5>
+
+            <small class="{{ setting.textColor }} opacity-75">
+
+              <i class="fas fa-info-circle me-1"></i>
+              Modifiez les informations du client.
+
+            </small>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body bg-light">
+
+          <form
+            [formGroup]="customerForm"
+            (ngSubmit)="updCustomer()"
+            novalidate>
+
+            <div class="row g-3">
+
+
+              <!-- INFORMATIONS PERSONNELLES -->
+              <div class="col-12">
+
+                <div class="card border-0 shadow-sm">
+
+                  <div class="card-header bg-white">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fas fa-user-edit me-2 text-muted"></i>
+                      Informations personnelles
+
+                    </h6>
+
+                  </div>
+
+                  <div class="card-body">
+
+                    <div class="row g-3">
+
+
+                      <!-- SEXE -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="editGender"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-venus-mars me-1 text-muted"></i>
+                          Sexe <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-venus-mars text-muted"></i>
+                          </span>
+
+                          <select
+                            id="editGender"
+                            formControlName="gender"
+                            class="form-select"
+                            [class.is-invalid]="
+                              customerForm.get('gender')?.invalid &&
+                              customerForm.get('gender')?.touched
+                            ">
+
+                            <option [ngValue]="null">
+                              -- Sélectionnez un sexe --
+                            </option>
+
+                            <option
+                              *ngFor="let gender of genders"
+                              [ngValue]="gender">
+
+                              {{ gender | titlecase }}
+
+                            </option>
+
+                          </select>
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('gender')?.invalid &&
+                            customerForm.get('gender')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          Le sexe est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- NOM -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="editLastName"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-id-card me-1 text-muted"></i>
+                          Nom <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-user text-muted"></i>
+                          </span>
+
+                          <input
+                            type="text"
+                            id="editLastName"
+                            formControlName="lastName"
+                            class="form-control"
+                            placeholder="Nom"
+                            [class.is-invalid]="
+                              customerForm.get('lastName')?.invalid &&
+                              customerForm.get('lastName')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('lastName')?.invalid &&
+                            customerForm.get('lastName')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          Le nom est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- PRENOM -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="editFirstName"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-user me-1 text-muted"></i>
+                          Prénom <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-user text-muted"></i>
+                          </span>
+
+                          <input
+                            type="text"
+                            id="editFirstName"
+                            formControlName="firstName"
+                            class="form-control"
+                            placeholder="Prénom"
+                            [class.is-invalid]="
+                              customerForm.get('firstName')?.invalid &&
+                              customerForm.get('firstName')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('firstName')?.invalid &&
+                            customerForm.get('firstName')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          Le prénom est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- DATE -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="editDateBirth"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-calendar-alt me-1 text-muted"></i>
+                          Date de naissance
+                          <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-calendar-alt text-muted"></i>
+                          </span>
+
+                          <input
+                            type="date"
+                            id="editDateBirth"
+                            formControlName="dateBirth"
+                            class="form-control"
+                            [class.is-invalid]="
+                              customerForm.get('dateBirth')?.invalid &&
+                              customerForm.get('dateBirth')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('dateBirth')?.invalid &&
+                            customerForm.get('dateBirth')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          La date de naissance est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- PROFESSION -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="editProfession"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-briefcase me-1 text-muted"></i>
+                          Profession
+                          <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-briefcase text-muted"></i>
+                          </span>
+
+                          <input
+                            type="text"
+                            id="editProfession"
+                            formControlName="profession"
+                            class="form-control"
+                            placeholder="Profession"
+                            [class.is-invalid]="
+                              customerForm.get('profession')?.invalid &&
+                              customerForm.get('profession')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('profession')?.invalid &&
+                            customerForm.get('profession')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          La profession est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- TELEPHONE -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="editPhone"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-phone me-1 text-muted"></i>
+                          Téléphone
+                          <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-phone text-muted"></i>
+                          </span>
+
+                          <input
+                            type="tel"
+                            id="editPhone"
+                            formControlName="phone"
+                            class="form-control"
+                            placeholder="Téléphone"
+                            [class.is-invalid]="
+                              customerForm.get('phone')?.invalid &&
+                              customerForm.get('phone')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('phone')?.invalid &&
+                            customerForm.get('phone')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          Le téléphone est obligatoire.
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+
+              <!-- ADRESSE -->
+              <div class="col-12">
+
+                <div class="card border-0 shadow-sm">
+
+                  <div class="card-header bg-white">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fas fa-map-marker-alt me-2 text-muted"></i>
+                      Adresse et résidence
+
+                    </h6>
+
+                  </div>
+
+                  <div class="card-body">
+
+                    <div class="row g-3">
+
+
+                      <!-- PAYS -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="editCountry"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-globe me-1 text-muted"></i>
+                          Pays <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-globe text-muted"></i>
+                          </span>
+
+                          <input
+                            type="text"
+                            id="editCountry"
+                            formControlName="country"
+                            class="form-control"
+                            placeholder="Pays"
+                            [class.is-invalid]="
+                              customerForm.get('country')?.invalid &&
+                              customerForm.get('country')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('country')?.invalid &&
+                            customerForm.get('country')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          Le pays est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- VILLE -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="editCity"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-city me-1 text-muted"></i>
+                          Ville <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-city text-muted"></i>
+                          </span>
+
+                          <input
+                            type="text"
+                            id="editCity"
+                            formControlName="city"
+                            class="form-control"
+                            placeholder="Ville"
+                            [class.is-invalid]="
+                              customerForm.get('city')?.invalid &&
+                              customerForm.get('city')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('city')?.invalid &&
+                            customerForm.get('city')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          La ville est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- ZONE -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="editBorough"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-map me-1 text-muted"></i>
+                          Zone <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-map text-muted"></i>
+                          </span>
+
+                          <input
+                            type="text"
+                            id="editBorough"
+                            formControlName="borough"
+                            class="form-control"
+                            placeholder="Zone"
+                            [class.is-invalid]="
+                              customerForm.get('borough')?.invalid &&
+                              customerForm.get('borough')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('borough')?.invalid &&
+                            customerForm.get('borough')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          La zone est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                      <!-- ADRESSE -->
+                      <div class="col-md-6">
+
+                        <label
+                          for="editAddress"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-home me-1 text-muted"></i>
+                          Adresse <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fas fa-home text-muted"></i>
+                          </span>
+
+                          <input
+                            type="text"
+                            id="editAddress"
+                            formControlName="address"
+                            class="form-control"
+                            placeholder="Adresse"
+                            [class.is-invalid]="
+                              customerForm.get('address')?.invalid &&
+                              customerForm.get('address')?.touched
+                            ">
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            customerForm.get('address')?.invalid &&
+                            customerForm.get('address')?.touched
+                          ">
+
+                          <i class="fas fa-exclamation-circle me-1"></i>
+                          L'adresse est obligatoire.
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+
+              <!-- PHOTO -->
+              <div class="col-12">
+
+                <div class="card border-0 shadow-sm">
+
+                  <div class="card-header bg-white">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fas fa-camera me-2 text-muted"></i>
+                      Photo du client
+
+                    </h6>
+
+                  </div>
+
+                  <div class="card-body">
+
+                    <div class="row align-items-center g-3">
+
+                      <div class="col-md-8">
+
+                        <label
+                          for="editPhoto"
+                          class="form-label fw-semibold">
+
+                          <i class="fas fa-image me-1 text-muted"></i>
+                          Modifier la photo
+
+                        </label>
+
+                        <input
+                          id="editPhoto"
+                          type="file"
+                          class="form-control"
+                          accept="image/*"
+                          (change)="onFileSelected($event)">
+
+                        <small class="text-muted">
+
+                          <i class="fas fa-info-circle me-1"></i>
+                          Formats acceptés : JPG, JPEG, PNG.
+
+                        </small>
+
+                        <div
+                          class="alert alert-danger mt-3 mb-0"
+                          *ngIf="errorMessage">
+
+                          <i class="fas fa-exclamation-triangle me-2"></i>
+                          {{ errorMessage }}
+
+                        </div>
+
+                      </div>
+
+
+                      <!-- APERCU -->
+                      <div
+                        class="col-md-4 text-center"
+                        *ngIf="photoPreview">
+
+                        <small class="d-block text-muted mb-2">
+                          Aperçu de la photo
+                        </small>
+
+                        <img
+                          [src]="'http://127.0.0.1:8080/uploads/' + photoPreview"
+                          alt="Photo du client"
+                          class="rounded-circle shadow-sm border"
+                          style="
+                            width:110px;
+                            height:110px;
+                            object-fit:cover;
+                          ">
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                type="button"
+                class="btn btn-light border"
+                data-bs-dismiss="modal">
+
+                <i class="fas fa-times me-1"></i>
+                Annuler
+
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="customerForm.invalid">
+
+                <i class="fas fa-save me-1"></i>
+                Enregistrer les modifications
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+
+  <!-- ========================================================= -->
+  <!-- MODALE MODIFICATION CLIENT                               -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="updateAdvisorModal"
+    tabindex="-1"
+    aria-labelledby="updateCustomerAdvisorModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div>
+
+            <h5
+              class="modal-title {{ setting.textColor }} fw-bold"
+              id="updateCustomerAdvisorModalLabel">
+
+              <i class="fas fa-user-edit me-2"></i>
+              Changer le conseiller
+
+            </h5>
+
+            <small class="{{ setting.textColor }} opacity-75">
+
+              <i class="fas fa-info-circle me-1"></i>
+              Attribuer un autre conseiller au client .
+
+            </small>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body bg-light">
+
+          <form
+            #updateForm="ngForm"
+            (ngSubmit)="updateAdvisor(updateForm)"
+            novalidate>
+
+            <div class="row g-3">
+
+
+              <!-- INFORMATIONS PERSONNELLES -->
+              <div class="col-12">
+
+                <div class="card border-0 shadow-sm">
+
+                  <div class="card-header bg-white">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fas fa-user-edit me-2 text-muted"></i>
+                      {{ selectedCustomer?.firstName | titlecase }} {{ selectedCustomer?.lastName | uppercase }}
+
+                    </h6>
+
+                  </div>
+
+                  <div class="card-body">
+
+                    <div class="row g-3">
+
+
+                      <!-- SEXE -->
+                      <div class="col-md-12">
+
+                        <label
+                          for="adviserId"
+                          class="form-label fw-semibold">
+
+                          <i class="fa fa-user me-1 text-muted"></i>
+                          Conseiller <span class="text-danger">*</span>
+
+                        </label>
+
+                        <div class="input-group">
+
+                          <span class="input-group-text bg-white">
+                            <i class="fa fa-user text-muted"></i>
+                          </span>
+
+                          <select
+                            id="adviseId"
+                            name="adviseId"
+                            [(ngModel)]="customerAdvise.adviseId"
+                            class="form-select"
+                            #updateCustomerAdvisorModel="ngModel"
+                             required
+                            [class.is-invalid]="
+                              updateCustomerAdvisorModel.invalid &&
+                              updateCustomerAdvisorModel.touched
+                            ">
+
+                            <option
+                              *ngFor="let user of users"
+                              [ngValue]="user.id">
+
+                              {{ user.userProfile.lastName| uppercase }}
+                              {{ user.userProfile.firstName| titlecase }}
+
+                            </option>
+
+                          </select>
+
+                        </div>
+
+                        <div
+                          class="invalid-feedback d-block"
+                          *ngIf="
+                            updateCustomerAdvisorModel.invalid &&
+                            updateCustomerAdvisorModel.touched
+                          ">
+
+                          <i class="fa fa-exclamation-circle"></i>
+                          Le conseiller est obligatoire.
+
+                        </div>
+
+                      </div>
+
+
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+
+
+            </div>
+
+
+            <!-- ACTIONS -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                type="button"
+                class="btn btn-light border"
+                data-bs-dismiss="modal">
+
+                <i class="fas fa-times me-1"></i>
+                Annuler
+
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="updateForm.invalid">
+
+                <i class="fas fa-save me-1"></i>
+                Changer le conseiller
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- MODALE DETAIL CLIENT                                     -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="detailModal"
+    tabindex="-1"
+    aria-labelledby="detailModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <!-- HEADER -->
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <h5
+            class="modal-title {{ setting.textColor }} fw-bold"
+            id="detailModalLabel">
+
+            <i class="fas fa-id-card me-2"></i>
+            Détails du client
+
+          </h5>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+        <div class="modal-body bg-light">
+
+          <!-- PROFIL -->
+          <div class="text-center mb-4">
+
+            <div class="customer-avatar mb-3">
+
+              <img
+                *ngIf="selectedCustomer?.photo"
+                [src]="'http://127.0.0.1:8080/uploads/' + selectedCustomer!.photo"
+                alt="Photo du client"
+                class="rounded-circle shadow border"
+                style="
+                  width:130px;
+                  height:130px;
+                  object-fit:cover;
+                ">
+
+              <div
+                *ngIf="!selectedCustomer?.photo"
+                class="avatar-placeholder rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center mx-auto"
+                style="
+                  width:130px;
+                  height:130px;
+                ">
+
+                <i class="fas fa-user fa-3x"></i>
+
+              </div>
+
+            </div>
+
+            <h4 class="fw-bold mb-1">
+
+              {{ selectedCustomer?.firstName | titlecase }}
+              {{ selectedCustomer?.lastName | uppercase }}
+
+            </h4>
+
+            <span class="badge bg-secondary px-3 py-2">
+
+              <i class="fas fa-venus-mars me-1"></i>
+
+              {{ selectedCustomer?.gender | titlecase }}
+
+            </span>
+
+          </div>
+
+
+          <!-- INFORMATIONS -->
+          <div class="row g-3">
+
+
+            <!-- PERSONNEL -->
+            <div class="col-md-6">
+
+              <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-header bg-white">
+
+                  <h6 class="mb-0 fw-bold">
+
+                    <i class="fas fa-user me-2 text-muted"></i>
+                    Informations personnelles
+
+                  </h6>
+
+                </div>
+
+                <div class="card-body">
+
+                  <div class="info-item mb-3">
+
+                    <div class="text-muted small">
+                      <i class="fas fa-id-card me-1"></i>
+                      Nom
+                    </div>
+
+                    <div class="fw-semibold">
+                      {{ selectedCustomer?.lastName | uppercase }}
+                    </div>
+
+                  </div>
+
+
+                  <div class="info-item mb-3">
+
+                    <div class="text-muted small">
+                      <i class="fas fa-user me-1"></i>
+                      Prénom
+                    </div>
+
+                    <div class="fw-semibold">
+                      {{ selectedCustomer?.firstName | titlecase }}
+                    </div>
+
+                  </div>
+
+                  <div class="info-item mb-3">
+
+                    <div class="text-muted small">
+                      <i class="fas fa-calendar me-1"></i>
+                      Date de naissance
+                    </div>
+
+                    <div class="fw-semibold">
+                      {{ selectedCustomer?.dateBirth | date:'dd/MM/yyyy' }}
+                    </div>
+
+                  </div>
+
+                  <div class="info-item mb-3">
+
+                    <div class="text-muted small">
+                      <i class="fas fa-venus-mars me-1"></i>
+                      Sexe
+                    </div>
+
+                    <div class="fw-semibold">
+                      {{ selectedCustomer?.gender | titlecase }}
+                    </div>
+
+                  </div>
+
+
+                  <div class="info-item mb-3">
+
+                    <div class="text-muted small">
+                      <i class="fas fa-briefcase me-1"></i>
+                      Profession
+                    </div>
+
+                    <div class="fw-semibold">
+                      {{ selectedCustomer?.profession }}
+                    </div>
+
+                  </div>
+
+
+                  <div class="info-item">
+
+                    <div class="text-muted small">
+                      <i class="fas fa-phone me-1"></i>
+                      Téléphone
+                    </div>
+
+                    <div class="fw-semibold">
+                      {{ selectedCustomer?.phone }}
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+
+            <!-- RESIDENCE -->
+            <div class="col-md-6">
+
+              <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-header bg-white">
+
+                  <h6 class="mb-0 fw-bold">
+
+                    <i class="fas fa-map-marker-alt me-2 text-muted"></i>
+                    Résidence
+
+                  </h6>
+
+                </div>
+
+                <div class="card-body">
+
+                  <div class="info-item mb-3">
+
+                    <div class="text-muted small">
+                      <i class="fas fa-globe me-1"></i>
+                      Pays
+                    </div>
+
+                    <div class="fw-semibold">
+                      {{ selectedCustomer?.country }}
+                    </div>
+
+                  </div>
+
+
+                  <div class="info-item mb-3">
+
+                    <div class="text-muted small">
+                      <i class="fas fa-city me-1"></i>
+                      Ville
+                    </div>
+
+                    <div class="fw-semibold">
+                      {{ selectedCustomer?.city }}
+                    </div>
+
+                  </div>
+
+
+                  <div class="info-item mb-3">
+
+                    <div class="text-muted small">
+                      <i class="fas fa-map me-1"></i>
+                      Zone
+                    </div>
+
+                    <div class="fw-semibold">
+                      {{ selectedCustomer?.borough }}
+                    </div>
+
+                  </div>
+
+
+                  <div class="info-item mb-3">
+
+                    <div class="text-muted small">
+                      <i class="fas fa-home me-1"></i>
+                      Adresse
+                    </div>
+
+                    <div class="fw-semibold">
+                      {{ selectedCustomer?.address }}
+                    </div>
+
+                  </div>
+
+
+                  <div class="info-item">
+
+                    <div class="text-muted small">
+                      <i class="fas fa-calendar-check me-1"></i>
+                      Date d'inscription
+                    </div>
+
+                    <div class="fw-semibold">
+                      {{ selectedCustomer?.registrationDate | date:'dd/MM/yyyy' }}
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+
+            <!-- CONSEILLER -->
+            <div class="col-12">
+
+              <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white">
+
+                  <h6 class="mb-0 fw-bold">
+
+                    <i class="fas fa-user-tie me-2 text-muted"></i>
+                    Informations du conseiller
+
+                  </h6>
+
+                </div>
+
+                <div class="card-body">
+
+                  <div class="row g-3">
+
+                    <div class="col-md-4">
+
+                      <div class="text-muted small">
+                        <i class="fas fa-user me-1"></i>
+                        Nom
+                      </div>
+
+                      <div class="fw-semibold">
+                        {{ selectedCustomer?.adviseLastName | uppercase }}
+                      </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                      <div class="text-muted small">
+                        <i class="fas fa-user me-1"></i>
+                        Prénom
+                      </div>
+
+                      <div class="fw-semibold">
+                        {{ selectedCustomer?.adviseFirstName | titlecase }}
+                      </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                      <div class="text-muted small">
+                        <i class="fas fa-phone me-1"></i>
+                        Téléphone
+                      </div>
+
+                      <div class="fw-semibold" *ngIf="setting$ | async as setting">
+                        {{ setting.phone }}
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal">
+
+            <i class="fas fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ============================================================= -->
+<!-- ENABLED ACCOUNT -->
+<!-- ============================================================= -->
+
+<div
+  class="modal fade"
+  id="enabledCustomerModal"
+  tabindex="-1"
+  aria-labelledby="deleteRoleToUserModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+
+    <div class="modal-content modern-modal">
+
+      <!-- HEADER -->
+
+      <div class="modal-header border-0">
+
+          <div class="d-flex align-items-center">
+
+            <div class="modal-icon danger-icon me-3">
+              <i class="fa fa-exclamation-triangle"></i>
+            </div>
+
+            <h5
+              id="openDeleteModalLabel"
+              class="modal-title fw-bold">
+
+              Avertissement
+
+            </h5>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+      <!-- BODY -->
+
+      <div class="modal-body text-center px-4">
+
+        <div class="danger-circle mb-3">
+          <i class="fa fa-lock"></i>
+        </div>
+
+
+        <h5 class="fw-bold mb-2">
+          Confirmer le droit d'accès
+        </h5>
+
+
+        <p class="text-danger mb-3" *ngIf="selectedCustomer?.enabled">
+          Voulez-vous vraiment priver l'accès ?
+        </p>
+
+        <p class="text-success mb-3" *ngIf="!selectedCustomer?.enabled">
+          Voulez-vous vraiment donner l'accès ?
+        </p>
+
+        <div
+          class="selected-card compact">
+
+          <div class="selected-card-icon text-primary">
+            <i class="fa fa-user"></i>
+          </div>
+
+          <div class="selected-card-content text-center">
+
+            <span class="selected-card-label">
+              <strong>
+                {{ selectedCustomer?.lastName }} {{ selectedCustomer?.firstName }}
+              </strong>
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="delete-warning-box mt-3">
+
+          <i class="fa fa-exclamation-triangle"></i>
+
+          <span *ngIf="selectedCustomer?.enabled">
+              Cette opération privera au client l'accès à l'application.
+          </span>
+          <span *ngIf="!selectedCustomer?.enabled">
+              Cette opération donnera au client l'accès à l'application.
+          </span>
+        </div>
+
+      </div>
+
+
+      <!-- FOOTER -->
+
+      <div class="modal-footer border-0">
+
+        <button
+          type="button"
+          class="btn btn-light border btn-sm"
+          data-bs-dismiss="modal">
+
+          <i class="fa fa-times me-1"></i>
+          Annuler
+
+        </button>
+
+
+        <button
+          type="button"
+          class="btn btn-danger btn-sm"
+          *ngIf="selectedCustomer?.enabled"
+          (click)="updateEnabledCustomer(selectedCustomer?.publicId!)">
+
+          <i class="fa fa-remove me-1"></i>
+          Priver accès
+
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-success btn-sm"
+          *ngIf="!selectedCustomer?.enabled"
+          (click)="updateEnabledCustomer(selectedCustomer?.publicId!)">
+
+          <i class="fa fa-check me-1"></i>
+          Donner accès
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+  <!-- ========================================================= -->
+  <!-- MODALE INFORMATION / SUCCES                              -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="infoModal"
+    tabindex="-1"
+    aria-labelledby="infoModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div class="modal-header border-0">
+
+          <h5
+            class="modal-title text-success fw-bold"
+            id="infoModalLabel">
+
+            <i class="fas fa-check-circle me-2"></i>
+            Opération réussie
+
+          </h5>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body text-center py-4">
+
+          <div class="success-icon mb-3">
+
+            <i class="fas fa-check"></i>
+
+          </div>
+
+          <p class="text-success fw-semibold mb-0">
+            {{ info }}
+          </p>
+
+        </div>
+
+
+        <div class="modal-footer border-0 justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-success"
+            data-bs-dismiss="modal">
+
+            <i class="fas fa-check me-1"></i>
+            Femer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- MODALE SUPPRESSION                                       -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="deleteModal"
+    tabindex="-1"
+    aria-labelledby="deleteModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div class="modal-header border-0">
+
+          <div class="d-flex align-items-center">
+
+            <div class="modal-icon danger-icon me-3">
+              <i class="fa fa-exclamation-triangle"></i>
+            </div>
+
+            <h5
+              id="openDeleteModalLabel"
+              class="modal-title fw-bold">
+
+              Avertissement
+
+            </h5>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body text-center">
+
+          <div class="danger-icon mb-3">
+
+            <i class="fas fa-user-plus"></i>
+
+          </div>
+
+          <p class="mb-2">
+            Voulez-vous vraiment supprimer ce client ?
+          </p>
+
+          <p
+            class="fw-bold mb-1"
+            *ngIf="selectedCustomer">
+
+            {{ selectedCustomer.lastName | uppercase }}
+            {{ selectedCustomer.firstName | titlecase }}
+
+          </p>
+
+          <div class="delete-warning-box mt-3">
+
+            <i class="fa fa-exclamation-triangle"></i>
+
+            <span>
+                Cette opération est irréversible.
+            </span>
+
+          </div>
+
+          <div
+            class="alert alert-danger mt-3 mb-0"
+            *ngIf="errorMessage">
+
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            {{ errorMessage }}
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer border-0 justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-light border"
+            data-bs-dismiss="modal">
+
+            <i class="fas fa-times me-1"></i>
+            Annuler
+
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-danger"
+            *ngIf="selectedCustomer"
+            (click)="deleteCustomer(selectedCustomer.publicId!)">
+
+            <i class="fas fa-trash-alt me-1"></i>
+            Supprimer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- MODALE RESET PASSWORD                                    -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="resetModal"
+    tabindex="-1"
+    aria-labelledby="resetModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div class="modal-header border-0">
+
+          <h5
+            class="modal-title text-warning fw-bold"
+            id="resetModalLabel">
+
+            <i class="fas fa-key me-2"></i>
+            Réinitialisation
+
+          </h5>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body text-center">
+
+          <div class="warning-icon mb-3">
+
+            <i class="fas fa-key"></i>
+
+          </div>
+
+          <p>
+            Voulez-vous vraiment réinitialiser le mot de passe de :
+          </p>
+
+          <p
+            class="fw-bold"
+            *ngIf="selectedCustomer">
+
+            {{ selectedCustomer.lastName | uppercase }}
+            {{ selectedCustomer.firstName | titlecase }}
+
+          </p>
+
+          <div class="alert alert-warning small">
+
+            <i class="fas fa-info-circle me-1"></i>
+            Le mot de passe actuel sera remplacé par un nouveau mot de passe.
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer border-0 justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-light border"
+            data-bs-dismiss="modal">
+
+            <i class="fas fa-times me-1"></i>
+            Annuler
+
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-warning"
+            *ngIf="selectedCustomer"
+            (click)="resetPassword(selectedCustomer.publicId!)">
+
+            <i class="fas fa-sync-alt me-1"></i>
+            Réinitialiser
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+</div>

@@ -1,0 +1,1821 @@
+
+
+
+<div class="container-fluid px-4 padding">
+
+  <div class="row">
+
+    <div class="col-md-10">
+
+      <div class="save-page">
+
+        <!-- =========================================================
+            NAVIGATION / MENU
+        ========================================================== -->
+        <nav class="save-navbar">
+
+          <div class="container">
+
+            <div class="save-nav-content">
+
+              <!-- Logo -->
+              <a id="home" class="save-logo">
+                <span class="save-logo-icon">
+                  <i class="fas fa-money-bill-wave"></i>
+                </span>
+
+                <span class="save-logo-text" *ngIf="setting$ | async as setting">
+                  {{ setting.nameApp }}
+                </span>
+              </a>
+
+
+              <!-- Menu -->
+              <div class="save-menu">
+
+                <a href="#home">
+                  <i class="fas fa-home"></i>
+                  Accueil
+                </a>
+
+                <a href="#avantages">
+                  <i class="fas fa-star"></i>
+                  Avantages
+                </a>
+
+                <a href="#fonctionnement">
+                  <i class="fas fa-cogs"></i>
+                  Fonctionnement
+                </a>
+
+                <a href="#about">
+                  <i class="fas fa-info-circle"></i>
+                  À propos
+                </a>
+
+                <a href="#contact" class="save-menu-contact">
+                  <i class="fas fa-envelope"></i>
+                  Contact
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </nav>
+
+
+        <!-- =========================================================
+            HERO / ACCUEIL
+        ========================================================== -->
+        <section id="home" class="save-hero" *ngIf="setting$ | async as setting">
+
+          <div class="container">
+
+            <div class="row align-items-center">
+
+              <!-- Texte -->
+              <div class="col-lg-6">
+
+                <div class="save-hero-content">
+
+                  <span class="save-badge">
+                    <i class="fas fa-lightbulb"></i>
+                    Votre solution d'épargne
+                  </span>
+
+
+                  <h1 class="save-hero-title">
+
+                    <span class="save-title-line line-1">
+                      <span>Votre argent.</span>
+                    </span>
+
+                    <span class="save-title-line line-2">
+                      <span>Votre sécurité.</span>
+                    </span>
+
+                    <span class="save-title-line line-3">
+                      <span>
+                        Votre <strong>SAVE.</strong>
+                      </span>
+                    </span>
+
+                  </h1>
+
+                  <p class="save-hero-lead">
+
+                    Une solution financière simple, moderne et accessible
+                    pour vous accompagner dans la gestion et l'épargne
+                    de votre argent au quotidien.
+
+                  </p>
+
+
+                  <p class="save-hero-text" *ngIf="setting$ | async as setting">
+
+                    Que vous souhaitiez mettre de côté
+                    <strong>500 FCFA</strong>,
+                    <strong>1 000 FCFA</strong> ou davantage,
+                    {{ setting.nameApp }} vous accompagne dans la construction progressive
+                    de votre épargne.
+
+                  </p>
+
+
+                  <!-- Boutons -->
+                  <div class="save-hero-buttons">
+
+                    <a href="#about" class="save-btn save-btn-primary" *ngIf="setting$ | async as setting">
+
+                      <i class="fas fa-info-circle"></i>
+
+                      Découvrir {{ setting.nameApp }}
+
+                    </a>
+
+
+                    <a href="#contact" class="save-btn save-btn-outline">
+
+                      <i class="fas fa-envelope"></i>
+
+                      Nous contacter
+
+                    </a>
+
+                  </div>
+
+
+                  <!-- Petits avantages -->
+                  <div class="save-hero-features">
+
+                    <div>
+                      <i class="fas fa-check-circle"></i>
+                      Simple
+                    </div>
+
+                    <div>
+                      <i class="fas fa-check-circle"></i>
+                      Accessible
+                    </div>
+
+                    <div>
+                      <i class="fas fa-check-circle"></i>
+                      Moderne
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- Image -->
+              <div class="col-lg-6">
+
+                <div class="save-hero-image">
+
+                  <div class="save-image-decoration decoration-one"></div>
+                  <div class="save-image-decoration decoration-two"></div>
+
+                  <img
+                    src="assets/img/services.jpg"
+                    alt="Présentation de la plateforme SAVE"
+                  >
+
+
+                  <!-- Carte flottante -->
+                  <div class="save-floating-card save-floating-card-one">
+
+                    <div class="floating-icon">
+                      <i class="fas fa-wallet"></i>
+                    </div>
+
+                    <div>
+                      <small>Votre épargne</small>
+                      <strong>Simple & accessible</strong>
+                    </div>
+
+                  </div>
+
+
+                  <div class="save-floating-card save-floating-card-two">
+
+                    <div class="floating-icon">
+                      <i class="fas fa-shield-alt"></i>
+                    </div>
+
+                    <div *ngIf="setting$ | async as setting">
+                      <small>Avec {{ setting.nameApp }}</small>
+                      <strong>Gérez simplement</strong>
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =========================================================
+            STATISTIQUES / INTRODUCTION
+        ========================================================== -->
+        <section class="save-stats" *ngIf="setting$ | async as setting">
+
+          <div class="container">
+
+            <div class="save-stats-box">
+
+              <div class="save-stat">
+
+                <div class="save-stat-icon">
+                  <i class="fas fa-calendar-alt"></i>
+                </div>
+
+                <div>
+                  <strong>2026</strong>
+                  <span>Création de {{ setting.nameApp }}</span>
+                </div>
+
+              </div>
+
+
+              <div class="save-stat">
+
+                <div class="save-stat-icon">
+                  <i class="fas fa-coins"></i>
+                </div>
+
+                <div>
+                  <strong>500 FCFA</strong>
+                  <span>Pour commencer à épargner</span>
+                </div>
+
+              </div>
+
+
+              <div class="save-stat">
+
+                <div class="save-stat-icon">
+                  <i class="fas fa-users"></i>
+                </div>
+
+                <div>
+                  <strong>Pour tous</strong>
+                  <span>Une solution accessible</span>
+                </div>
+
+              </div>
+
+
+              <div class="save-stat">
+
+                <div class="save-stat-icon">
+                  <i class="fas fa-credit-card"></i>
+                </div>
+
+                <div>
+                  <strong>Carte {{ setting.nameApp }}</strong>
+                  <span>Une solution pratique</span>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =========================================================
+            AVANTAGES
+        ========================================================== -->
+        <section id="avantages" class="save-section save-section-light">
+
+          <div class="container" *ngIf="setting$ | async as setting">
+
+            <div class="save-section-header">
+
+              <span class="save-section-label">
+                NOS AVANTAGES
+              </span>
+
+              <h2>
+                Pourquoi choisir
+                <span>{{ setting.nameApp }} ?</span>
+              </h2>
+
+              <p>
+                Une solution conçue pour rendre l'épargne plus simple,
+                plus accessible et plus adaptée aux besoins du quotidien.
+              </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+              <!-- Carte 1 -->
+              <div class="col-md-4">
+
+                <div class="save-feature-card">
+
+                  <div class="save-feature-icon">
+                    <i class="fas fa-universal-access"></i>
+                  </div>
+
+                  <h3>
+                    Accessible à tous
+                  </h3>
+
+                  <p>
+                    {{ setting.nameApp }} a été pensée notamment pour les personnes
+                    qui ne disposent pas facilement d'un compte bancaire
+                    classique ou qui souhaitent commencer à épargner
+                    avec de petites sommes.
+                  </p>
+
+                  <a href="#about">
+                    En savoir plus
+                    <i class="fas fa-arrow-right"></i>
+                  </a>
+
+                </div>
+
+              </div>
+
+
+              <!-- Carte 2 -->
+              <div class="col-md-4">
+
+                <div class="save-feature-card featured">
+
+                  <div class="save-feature-icon">
+                    <i class="fas fa-wallet"></i>
+                  </div>
+
+                  <h3>
+                    Épargnez simplement
+                  </h3>
+
+                  <p>
+                    Commencez progressivement avec les sommes dont
+                    vous disposez. Chaque montant peut représenter
+                    une étape vers la constitution de votre épargne.
+                  </p>
+
+                  <a href="#fonctionnement">
+                    Comment ça marche
+                    <i class="fas fa-arrow-right"></i>
+                  </a>
+
+                </div>
+
+              </div>
+
+
+              <!-- Carte 3 -->
+              <div class="col-md-4">
+
+                <div class="save-feature-card">
+
+                  <div class="save-feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                  </div>
+
+                  <h3>
+                    Simple et pratique
+                  </h3>
+
+                  <p>
+                    Une plateforme moderne pensée pour vous permettre
+                    de mieux organiser votre argent et de développer
+                    progressivement vos habitudes financières.
+                  </p>
+
+                  <a href="#contact">
+                    Nous contacter
+                    <i class="fas fa-arrow-right"></i>
+                  </a>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =========================================================
+            FONCTIONNEMENT
+        ========================================================== -->
+        <section id="fonctionnement" class="save-section">
+
+          <div class="container" *ngIf="setting$ | async as setting">
+
+            <div class="save-section-header">
+
+              <span class="save-section-label">
+                FONCTIONNEMENT
+              </span>
+
+              <h2>
+                Comment fonctionne
+                <span>{{ setting.nameApp }} ?</span>
+              </h2>
+
+              <p>
+                Une approche simple pour vous accompagner
+                dans votre parcours d'épargne.
+              </p>
+
+            </div>
+
+
+            <div class="save-steps">
+
+
+              <!-- Etape 1 -->
+              <div class="save-step">
+
+                <div class="save-step-number">
+                  01
+                </div>
+
+                <div class="save-step-icon">
+                  <i class="fas fa-user-plus"></i>
+                </div>
+
+                <h3>
+                  Créez votre compte
+                </h3>
+
+                <p>
+                  Rapprochez-vous de l’agence la plus proche de chez vous.
+                  Vous serez accueilli(e) par un agent qui vous inscrira et
+                  vous expliquera comment utiliser votre espace {{ setting.nameApp }}.
+                </p>
+
+              </div>
+
+
+              <!-- Etape 2 -->
+              <div class="save-step">
+
+                <div class="save-step-number">
+                  02
+                </div>
+
+                <div class="save-step-icon">
+                  <i class="fas fa-coins"></i>
+                </div>
+
+                <h3>
+                  Commencez à épargner
+                </h3>
+
+                <p>
+                  Mettez progressivement de l'argent de côté,
+                  même avec de petites sommes adaptées
+                  à vos possibilités.
+                </p>
+
+              </div>
+
+
+              <!-- Etape 3 -->
+              <div class="save-step">
+
+                <div class="save-step-number">
+                  03
+                </div>
+
+                <div class="save-step-icon">
+                  <i class="fas fa-credit-card"></i>
+                </div>
+
+                <h3>
+                  Utilisez votre carte {{ setting.nameApp }}
+                </h3>
+
+                <p>
+                  Utilisez votre carte {{ setting.nameApp }} et profitez des
+                  fonctionnalités proposées par la plateforme
+                  selon les services disponibles.
+                </p>
+
+              </div>
+
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =========================================================
+            À PROPOS
+        ========================================================== -->
+        <section id="about" class="save-about">
+
+          <div class="container">
+
+            <div class="row align-items-start g-5">
+
+
+              <!-- Texte -->
+              <div class="col-lg-7">
+
+                <span class="save-section-label">
+                  QUI SOMMES-NOUS ?
+                </span>
+
+                <h2 class="save-about-title">
+
+                  À propos de
+                  <span *ngIf="setting$ | async as setting"> {{ setting.nameApp }}</span>
+
+                </h2>
+
+
+                <div class="save-about-content" *ngIf="setting$ | async as setting">
+
+
+                  <h3>
+                    Une solution financière pensée pour tous
+                  </h3>
+
+                  <p>
+                    <strong>{{ setting.nameApp }}</strong> est une plateforme financière
+                    créée en <strong>2026</strong> par l'équipe
+                    <strong>EJAC</strong>, avec pour ambition de faciliter
+                    l'accès aux services financiers et de simplifier
+                    la gestion de l'argent au quotidien.
+                  </p>
+
+
+                  <p>
+                    L'idée à l'origine de {{ setting.nameApp }} part d'un constat simple :
+                    de nombreuses personnes disposent de revenus ou de
+                    petites sommes d'argent qu'elles souhaitent conserver
+                    et épargner, mais n'ont pas toujours la possibilité
+                    d'ouvrir ou d'utiliser facilement un compte bancaire
+                    classique.
+                  </p>
+
+
+                  <p>
+                    Pour certaines personnes, notamment celles qui
+                    souhaitent mettre de côté de petites sommes comme
+                    <strong>500 FCFA, 1 000 FCFA, 2 000 FCFA ou 5 000 FCFA</strong>,
+                    les solutions financières traditionnelles peuvent
+                    parfois sembler complexes, difficiles d'accès ou
+                    peu adaptées à leurs besoins quotidiens.
+                  </p>
+
+
+                  <div class="save-highlight">
+
+                    <i class="fas fa-lightbulb"></i>
+
+                    <p>
+                      C'est dans cette perspective que l'équipe EJAC
+                      a imaginé {{ setting.nameApp }} : une solution simple, accessible
+                      et adaptée aux réalités financières du quotidien.
+                    </p>
+
+                  </div>
+
+
+                  <!-- Mission -->
+                  <h3>
+                    Notre mission
+                  </h3>
+
+                  <p>
+                    La mission de {{ setting.nameApp }} est de contribuer à rendre les
+                    services financiers plus accessibles au plus grand nombre.
+                  </p>
+
+                  <p>
+                    Nous souhaitons permettre aux personnes qui rencontrent
+                    des difficultés à accéder aux services bancaires
+                    traditionnels de disposer d'une solution leur permettant
+                    de mieux organiser leur argent et de développer
+                    progressivement leurs habitudes d'épargne.
+                  </p>
+
+                  <p>
+                    {{ setting.nameApp }} s'inscrit ainsi dans une démarche visant à favoriser
+                    l'inclusion financière, en particulier auprès des personnes
+                    qui commencent à épargner ou qui manipulent principalement
+                    de petites sommes.
+                  </p>
+
+
+                  <!-- Intermédiaire -->
+                  <h3>
+                    Un intermédiaire entre l'utilisateur
+                    et les services financiers
+                  </h3>
+
+                  <p>
+                    {{ setting.nameApp }} a été pensée pour faciliter la relation entre
+                    ses utilisateurs et les services financiers proposés
+                    par ses partenaires.
+                  </p>
+
+                  <p>
+                    La plateforme a pour vocation de servir d'intermédiaire
+                    afin de rendre certaines opérations financières plus
+                    simples et plus accessibles aux utilisateurs.
+                  </p>
+
+                  <p>
+                    À travers son environnement numérique et ses différents
+                    services, {{ setting.nameApp }} cherche à rapprocher les utilisateurs
+                    des solutions financières dont ils peuvent avoir besoin
+                    au quotidien.
+                  </p>
+
+
+                  <!-- Petites sommes -->
+                  <h3>
+                    Épargner, même avec de petites sommes
+                  </h3>
+
+                  <p>
+                    L'un des principes fondamentaux de {{ setting.nameApp }} est de considérer
+                    que <strong>chaque petite somme compte.</strong>
+                  </p>
+
+                  <p>
+                    Il n'est pas toujours nécessaire de disposer d'un revenu
+                    important pour commencer à épargner. Une personne peut
+                    commencer avec ce qu'elle a à sa disposition et construire
+                    progressivement une épargne.
+                  </p>
+
+
+                  <div class="save-amounts">
+
+                    <div>
+                      <strong>500</strong>
+                      <span>FCFA</span>
+                    </div>
+
+                    <div>
+                      <strong>1 000</strong>
+                      <span>FCFA</span>
+                    </div>
+
+                    <div>
+                      <strong>2 000</strong>
+                      <span>FCFA</span>
+                    </div>
+
+                    <div>
+                      <strong>5 000</strong>
+                      <span>FCFA</span>
+                    </div>
+
+                  </div>
+
+
+                  <p>
+                    Pris individuellement, ces montants peuvent sembler
+                    modestes. Cependant, lorsqu'ils sont épargnés
+                    régulièrement, ils peuvent permettre de constituer
+                    progressivement une réserve financière.
+                  </p>
+
+
+                  <!-- Plateforme -->
+                  <h3>
+                    Une plateforme adaptée aux besoins du quotidien
+                  </h3>
+
+                  <p>
+                    La gestion de l'argent ne devrait pas être réservée
+                    uniquement aux personnes disposant de revenus importants.
+                  </p>
+
+                  <p>
+                    {{ setting.nameApp }} cherche à proposer une solution adaptée aux différents
+                    profils d'utilisateurs, notamment aux personnes qui
+                    souhaitent :
+                  </p>
+
+
+                  <ul class="save-check-list">
+
+                    <li>
+                      <i class="fas fa-check"></i>
+                      conserver de petites sommes ;
+                    </li>
+
+                    <li>
+                      <i class="fas fa-check"></i>
+                      commencer à épargner ;
+                    </li>
+
+                    <li>
+                      <i class="fas fa-check"></i>
+                      mieux organiser leur argent ;
+                    </li>
+
+                    <li>
+                      <i class="fas fa-check"></i>
+                      suivre leurs opérations ;
+                    </li>
+
+                    <li>
+                      <i class="fas fa-check"></i>
+                      disposer d'un moyen pratique d'accès aux services ;
+                    </li>
+
+                    <li>
+                      <i class="fas fa-check"></i>
+                      développer progressivement de meilleures habitudes
+                      financières.
+                    </li>
+
+                  </ul>
+
+
+                  <!-- Carte -->
+                  <h3>
+                    La carte {{ setting.nameApp }}
+                  </h3>
+
+                  <p>
+                    Dans le cadre de sa stratégie de développement et d’amélioration continue
+                    de ses services, {{ setting.nameApp }} propose également une
+                    {{ setting.nameApp }} SAVE destinée à faciliter
+                    le suivi des dépôts effectués par les utilisateurs. Cette carte, disponible
+                    sous format carton, permet de consulter l’historique des dépôts qui y sont
+                    enregistrés et d’assurer un meilleur suivi des opérations réalisées. Elle
+                    constitue ainsi un outil pratique de traçabilité, offrant aux utilisateurs
+                    une vision claire des dépôts effectués et leur permettant de conserver une
+                    trace des opérations au fil du temps. À ce titre, la carte {{ setting.nameApp }} représente
+                    un élément complémentaire du dispositif mis en place par {{ setting.nameApp }} pour améliorer
+                    le suivi et la gestion des dépôts.
+                  </p>
+
+                  <p>
+                    La carte {{ setting.nameApp }} a notamment pour objectif de permettre aux utilisateurs de
+                    consulter et de suivre l’historique de leurs pointages de manière simple,
+                    pratique et organisée. Elle leur offre ainsi une meilleure visibilité sur
+                    leurs activités, en facilitant la consultation des informations relatives
+                    aux pointages effectués. Grâce à cette fonctionnalité, les utilisateurs
+                    peuvent retrouver les données enregistrées, vérifier leurs opérations
+                    passées et disposer d’un historique accessible pour assurer un meilleur
+                    suivi de leurs activités.
+                  </p>
+
+
+                  <!-- Inclusion -->
+                  <h3>
+                    Une solution tournée vers l'inclusion financière
+                  </h3>
+
+                  <p>
+                    L'inclusion financière constitue l'un des piliers
+                    du projet {{ setting.nameApp }}.
+                  </p>
+
+                  <p>
+                    Nous considérons que l'accès à des solutions permettant
+                    de conserver, gérer et épargner son argent doit pouvoir
+                    concerner un public aussi large que possible.
+                  </p>
+
+                  <p>
+                    {{ setting.nameApp }} souhaite contribuer à réduire certaines barrières
+                    en proposant une solution plus proche des réalités
+                    quotidiennes de ses utilisateurs.
+                  </p>
+
+
+                  <!-- Simplicité -->
+                  <h3>
+                    La simplicité au cœur de notre démarche
+                  </h3>
+
+                  <p>
+                    {{ setting.nameApp }} a été conçue autour d'un principe essentiel :
+                    <strong>rendre les choses simples.</strong>
+                  </p>
+
+                  <p>
+                    Nous voulons que l'utilisateur puisse comprendre
+                    facilement les services qui lui sont proposés et
+                    utiliser la plateforme sans avoir besoin de connaissances
+                    financières particulières.
+                  </p>
+
+
+                  <!-- Sécurité -->
+                  <h3>
+                    La sécurité et la confiance
+                  </h3>
+
+                  <p>
+                    La confiance est un élément essentiel lorsqu'il
+                    s'agit d'argent.
+                  </p>
+
+                  <p>
+                    C'est pourquoi la sécurité des opérations, la protection
+                    des informations personnelles et la transparence envers
+                    les utilisateurs doivent occuper une place importante
+                    dans le développement de {{ setting.nameApp }}.
+                  </p>
+
+                  <p>
+                    Nous souhaitons construire une relation durable avec
+                    nos utilisateurs en leur fournissant des informations
+                    claires sur les services proposés, leurs conditions
+                    d'utilisation et les opérations réalisées sur
+                    la plateforme.
+                  </p>
+
+
+                  <!-- Vision -->
+                  <h3>
+                    Notre vision
+                  </h3>
+
+                  <p>
+                    À long terme, {{ setting.nameApp }} souhaite devenir une solution
+                    permettant à davantage de personnes d'accéder à des
+                    services financiers simples et adaptés à leurs besoins.
+                  </p>
+
+                  <p>
+                    Notre vision est de contribuer à une société dans
+                    laquelle une personne peut commencer à épargner avec
+                    les moyens dont elle dispose, même lorsqu'il s'agit
+                    de petites sommes.
+                  </p>
+
+
+                  <!-- Ambition -->
+                  <h3>
+                    Notre ambition
+                  </h3>
+
+                  <p>
+                    L'ambition de {{ setting.nameApp }} est donc plus large que la simple
+                    création d'une plateforme.
+                  </p>
+
+                  <p>
+                    Nous voulons construire un écosystème financier
+                    accessible, basé sur la technologie, la simplicité
+                    et les besoins réels des utilisateurs.
+                  </p>
+
+                  <div class="save-quote">
+
+                    <i class="fas fa-quote-left"></i>
+
+                    <p>
+                      500 FCFA peuvent être un début.
+                      1 000 FCFA peuvent devenir une habitude.
+                      Et une habitude peut devenir une véritable épargne.
+                    </p>
+
+                  </div>
+
+
+                  <h3>
+                    {{ setting.nameApp }}, pour construire progressivement son avenir
+                  </h3>
+
+                  <p>
+                    {{ setting.nameApp }} repose finalement sur une idée simple :
+                    il n'est jamais trop tôt pour commencer à mieux
+                    gérer son argent.
+                  </p>
+
+                  <p>
+                    Que l'on dispose d'une petite ou d'une grande somme,
+                    l'essentiel est de pouvoir disposer d'une solution
+                    adaptée à ses besoins.
+                  </p>
+
+
+                  <p class="save-final-message">
+
+                    {{ setting.nameApp }} — Épargner simplement, gérer intelligemment,
+                    avancer sereinement.
+
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <!-- Image / Carte -->
+              <div class="col-lg-5" *ngIf="setting$ | async as setting">
+
+                <div class="save-card-showcase">
+
+                  <div class="save-card-header">
+
+                    <span>
+                      <i class="fas fa-credit-card"></i>
+                      Carte {{ setting.nameApp }}
+                    </span>
+
+                    <span>
+                      EJAC
+                    </span>
+
+                  </div>
+
+
+                  <img
+                    src="assets/img/Image Card.PNG"
+                    class="save-card-image"
+                    alt="Carte SAVE"
+                  >
+
+
+                  <div class="save-card-info">
+
+                    <div>
+                      <small>
+                        SOLUTION
+                      </small>
+
+                      <strong>
+                        {{ setting.nameApp }}
+                      </strong>
+                    </div>
+
+
+                    <div>
+                      <small>
+                        CRÉÉE EN
+                      </small>
+
+                      <strong>
+                        2026
+                      </strong>
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <!-- Bloc vision -->
+                <div class="save-side-box">
+
+                  <div class="save-side-icon">
+                    <i class="fas fa-bullseye"></i>
+                  </div>
+
+                  <div>
+
+                    <h4>
+                      Notre objectif
+                    </h4>
+
+                    <p>
+                      Rendre l'épargne et les services financiers
+                      plus accessibles au quotidien.
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                <!-- Bloc EJAC -->
+                <div class="save-side-box">
+
+                  <div class="save-side-icon">
+                    <i class="fas fa-users"></i>
+                  </div>
+
+                  <div>
+
+                    <h4>
+                      L'équipe EJAC
+                    </h4>
+
+                    <p>
+                      Une équipe qui place l'innovation et les besoins
+                      des utilisateurs au cœur du projet {{ setting.nameApp }}.
+                    </p>
+
+                  </div>
+
+                </div>
+
+                <!-- Bloc EJAC -->
+                <div class="save-side-box">
+
+                  <div class="save-side-icon">
+                    <i class="fas fa-heart"></i>
+                  </div>
+
+                  <div>
+
+                    <h4>
+                      Bloc conseil
+                    </h4>
+
+                    <p>
+                      Notre équipe est à votre disposition pour vous conseiller
+                      dans la gestion de votre argent et vous accompagner dans
+                      vos démarches ainsi que dans la réalisation de vos projets.
+                    </p>
+
+                  </div>
+
+                </div>
+
+                <div class="save-hero-image">
+
+                  <div class="save-image-decoration decoration-one"></div>
+                  <div class="save-image-decoration decoration-two"></div>
+
+                  <img
+                    src="assets/img/photo3.jpg"
+                    alt="Présentation de la plateforme SAVE"
+                  >
+
+
+                  <!-- Carte flottante -->
+                  <div class="save-floating-card save-floating-card-one">
+
+                    <div class="floating-icon">
+                      <i class="fas fa-wallet"></i>
+                    </div>
+
+                    <div>
+                      <small>Votre épargne</small>
+                      <strong>Simple & accessible</strong>
+                    </div>
+
+                  </div>
+
+
+                  <div class="save-floating-card save-floating-card-two">
+
+                    <div class="floating-icon">
+                      <i class="fas fa-shield-alt"></i>
+                    </div>
+
+                    <div *ngIf="setting$ | async as setting">
+                      <small>Avec {{ setting.nameApp }}</small>
+                      <strong>Gérez simplement</strong>
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <!-- Carte principale -->
+                <div class="save-card-showcase loan-showcase">
+                  <div class="save-card-header">
+                    <span>
+                      <i class="fas fa-hand-holding-usd"></i> Prêt {{ setting.nameApp }}
+                    </span> <span> EJAC </span>
+                  </div>
+                  <div class="loan-main-icon text-white">
+                    <div class="loan-icon-circle">
+                      <i class="fas fa-coins"></i>
+                    </div>
+                    <h3> Un financement pour vos projets </h3>
+                    <p> {{ setting.nameApp }} vous accompagne dans vos besoins de financement en vous permettant de soumettre une demande de prêt et de suivre son évolution depuis votre espace. </p>
+                  </div>
+                  <div class="loan-summary text-white">
+                    <div class="loan-summary-item">
+                      <small> MEMBRE </small>
+                      <strong> 1 an minimum </strong>
+                    </div> <div class="loan-summary-item">
+                      <small> REMBOURSEMENT </small>
+                      <strong> Selon capacité </strong>
+                    </div>
+                    <div class="loan-summary-item">
+                      <small> SUIVI </small>
+                      <strong> En ligne </strong>
+                    </div>
+                  </div>
+                </div>
+                <!-- ===================================================== CONDITIONS D'ACCÈS ====================================================== -->
+                 <div class="save-side-box loan-condition-box">
+                  <div class="save-side-icon">
+                    <i class="fas fa-user-check"></i>
+                  </div>
+                  <div>
+                    <h4> Être membre actif </h4>
+                    <p> Pour pouvoir faire une demande de prêt, vous devez être un <strong>membre actif de {{ setting.nameApp }}</strong> depuis au moins <strong>une année</strong>. </p>
+                  </div>
+                </div> <!-- ===================================================== CAPACITÉ DE REMBOURSEMENT ====================================================== -->
+                <div class="save-side-box loan-condition-box">
+                  <div class="save-side-icon">
+                    <i class="fas fa-wallet"></i>
+                  </div>
+                  <div>
+                    <h4> Avoir une capacité de remboursement </h4>
+                    <p> Le demandeur doit disposer de ressources ou de revenus suffisants lui permettant d'assurer le remboursement du prêt dans les conditions prévues. </p>
+                  </div>
+                </div>
+                <!-- ===================================================== ÉTUDE DE LA DEMANDE ====================================================== -->
+                <div class="save-side-box loan-condition-box">
+                  <div class="save-side-icon">
+                    <i class="fas fa-file-invoice"></i>
+                  </div>
+                  <div>
+                    <h4> Une demande étudiée </h4>
+                    <p> Chaque demande de prêt fait l'objet d'une étude. Le montant, la durée, le motif du prêt et la situation du membre peuvent notamment être pris en compte avant toute décision. </p>
+                  </div>
+                </div>
+                <!-- =====================================================
+                    DÉLAI ENTRE LES DEMANDES DE PRÊT
+                ====================================================== -->
+                <div class="save-side-box loan-condition-box">
+
+                  <div class="save-side-icon">
+                    <i class="fas fa-hourglass-half"></i>
+                  </div>
+
+                  <div>
+
+                    <h4>
+                      Une demande de prêt par année
+                    </h4>
+
+                    <p>
+                      Si vous êtes déjà un <strong>membre actif</strong> et que vous
+                      effectuez une demande de prêt, une nouvelle demande ne pourra
+                      être effectuée qu'à l'issue d'une période de
+                      <strong>12 mois</strong> à compter de la précédente demande,
+                      conformément aux conditions applicables.
+                    </p>
+
+                    <p>
+                      Cette période permet notamment de laisser au membre le temps
+                      de respecter ses engagements et de suivre correctement le
+                      remboursement de son précédent financement.
+                    </p>
+
+                  </div>
+
+                </div>
+
+                <!-- ===================================================== HISTORIQUE DU MEMBRE ====================================================== -->
+                <div class="save-side-box loan-condition-box">
+                  <div class="save-side-icon">
+                    <i class="fas fa-history"></i>
+                  </div>
+                  <div>
+                    <h4> Un historique pris en compte </h4>
+                    <p> L'ancienneté du membre, son historique au sein de la plateforme et le respect de ses engagements financiers peuvent contribuer à l'étude de sa demande. </p>
+                  </div>
+                </div>
+                <!-- ===================================================== MONTANT ET DURÉE ====================================================== -->
+                <div class="save-side-box loan-condition-box">
+                  <div class="save-side-icon">
+                    <i class="fas fa-calculator"></i>
+                  </div>
+                  <div>
+                    <h4> Montant et durée adaptés </h4>
+                    <p> Le montant accordé et la durée de remboursement sont déterminés en fonction des conditions applicables et de la capacité du membre à respecter les échéances prévues. </p>
+                  </div>
+                </div>
+                <!-- ===================================================== REMBOURSEMENTS ====================================================== -->
+                 <div class="save-side-box loan-condition-box">
+                  <div class="save-side-icon">
+                    <i class="fas fa-calendar-check"></i>
+                  </div>
+                  <div>
+                    <h4> Respecter les échéances </h4>
+                    <p> Une fois le prêt accordé, le membre doit respecter les échéances de remboursement. Chaque paiement peut être enregistré et suivi avec son montant, sa date et le mois concerné. </p>
+                  </div>
+                </div>
+                <!-- ===================================================== TRANSPARENCE ====================================================== -->
+                <div class="save-side-box loan-condition-box">
+                  <div class="save-side-icon">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                  </div>
+                  <div>
+                    <h4> Des informations claires </h4>
+                    <p> Avant de s'engager, le membre doit pouvoir connaître les principales informations liées à son prêt : montant, durée, taux d'intérêt, mensualité, montant total et conditions de remboursement. </p>
+                  </div>
+                </div>
+                <!-- ===================================================== SUIVI DU PRÊT ====================================================== -->
+                <div class="save-side-box loan-condition-box">
+                  <div class="save-side-icon">
+                    <i class="fas fa-chart-line"></i>
+                  </div>
+                  <div>
+                    <h4> Suivre son prêt </h4>
+                    <p> Depuis son espace, le membre peut suivre l'évolution de sa demande, consulter son statut et retrouver les informations relatives à son prêt et à ses remboursements. </p>
+                  </div>
+                </div>
+                <!-- ===================================================== MOTIF DU PRÊT ====================================================== -->
+                <div class="save-side-box loan-condition-box">
+                  <div class="save-side-icon">
+                    <i class="fas fa-bullseye"></i>
+                  </div>
+                  <div>
+                    <h4> Préciser le motif du prêt </h4>
+                    <p> Lors de la demande, le membre indique le motif pour lequel le financement est sollicité. Cette information permet de mieux comprendre le besoin présenté. </p>
+                  </div>
+                </div>
+                <!-- ===================================================== IMAGE ====================================================== -->
+                <div class="save-hero-image loan-hero-image">
+                  <div class="save-image-decoration decoration-one"></div>
+                  <div class="save-image-decoration decoration-two"></div>
+                  <img src="assets/img/photo3.jpg" alt="Présentation des prêts {{ setting.nameApp }}" > <!-- Carte flottante -->
+                  <div class="save-floating-card save-floating-card-one">
+                    <div class="floating-icon">
+                      <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div>
+                      <small> Condition principale </small> <strong> 1 an de membre actif </strong>
+                    </div>
+                  </div>
+                  <!-- Carte flottante -->
+                  <div class="save-floating-card save-floating-card-two">
+                      <div class="floating-icon">
+                        <i class="fas fa-check-circle"></i>
+                      </div>
+                      <div>
+                        <small> Avant toute demande </small>
+                        <strong> Vérifiez votre capacité </strong>
+                      </div>
+                    </div>
+                </div>
+                <!-- =====================================================
+                    NOTE IMPORTANTE
+                ====================================================== -->
+                <div class="save-loan-note">
+
+                  <i class="fas fa-info-circle"></i>
+
+                  <div>
+
+                    <h4>
+                      À retenir
+                    </h4>
+
+                    <ul class="save-check-list">
+
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Être membre actif depuis au moins
+                        <strong>1 année</strong>.
+                      </li>
+
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Disposer d'une capacité suffisante pour
+                        <strong>rembourser le prêt</strong>.
+                      </li>
+
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Soumettre une demande complète précisant
+                        le montant, la durée et le motif du prêt.
+                      </li>
+
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Respecter les échéances et les conditions
+                        de remboursement du prêt accordé.
+                      </li>
+
+                      <li>
+                        <i class="fas fa-check"></i>
+                        Après une demande de prêt, une nouvelle demande
+                        est possible 12 mois après la précédente,
+                        selon les conditions applicables.
+                      </li>
+
+                    </ul>
+
+                  </div>
+
+                  <p>
+                      L'ancienneté du membre ne constitue pas à elle seule une garantie
+                      d'obtention d'un prêt. Chaque demande reste soumise à une étude
+                      et à la vérification des conditions applicables.
+                  </p>
+
+                </div>
+
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =========================================================
+            CONTACT
+        ========================================================== -->
+        <br>
+        <section id="contact" class="save-contact">
+
+          <div class="container">
+
+            <div class="save-section-header light">
+
+              <span class="save-section-label">
+                CONTACT
+              </span>
+
+              <h2>
+                Parlons de votre
+                <span>projet.</span>
+              </h2>
+
+              <p>
+                Une question, une suggestion ou besoin d'aide ?
+                Notre équipe est à votre écoute.
+              </p>
+
+            </div>
+
+
+            <!-- Informations -->
+            <div
+              class="row g-4 mb-5"
+              *ngIf="setting$ | async as setting"
+            >
+
+
+              <!-- Adresse -->
+              <div class="col-md-4">
+
+                <div class="save-contact-card">
+
+                  <div class="save-contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                  </div>
+
+                  <div>
+
+                    <h4>
+                      Adresse
+                    </h4>
+
+                    <p>
+                      {{ setting.address }}
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- Téléphone -->
+              <div class="col-md-4">
+
+                <div class="save-contact-card">
+
+                  <div class="save-contact-icon">
+                    <i class="fas fa-phone"></i>
+                  </div>
+
+                  <div>
+
+                    <h4>
+                      Téléphone
+                    </h4>
+
+                    <p>
+                      Contactez-nous directement pour toute
+                      question concernant nos services.
+                    </p>
+
+                    <strong>
+                      {{ setting.phone }}
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- Email -->
+              <div class="col-md-4">
+
+                <div class="save-contact-card">
+
+                  <div class="save-contact-icon">
+                    <i class="fas fa-envelope"></i>
+                  </div>
+
+                  <div>
+
+                    <h4>
+                      Email
+                    </h4>
+
+                    <p>
+                      Envoyez-nous un courriel.
+                    </p>
+
+                    <strong>
+                      {{ setting.email }}
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- Formulaire -->
+            <div class="row justify-content-center">
+
+              <div class="col-lg-9">
+
+                <div class="save-contact-form">
+
+                  <div class="text-center mb-4">
+
+                    <span class="save-form-icon">
+                      <i class="fas fa-paper-plane"></i>
+                    </span>
+
+                    <h3>
+                      Envoyez-nous un message
+                    </h3>
+
+                    <p>
+                      Remplissez le formulaire ci-dessous et
+                      notre équipe vous répondra.
+                    </p>
+
+                  </div>
+
+
+                  <form
+                    #form="ngForm"
+                    (ngSubmit)="addContact(form)"
+                  >
+
+                    <div class="row">
+
+
+                      <!-- Nom -->
+                      <div class="col-md-6 mb-4">
+
+                        <label for="lastname">
+                          Nom *
+                        </label>
+
+                        <div class="save-input">
+
+                          <i class="fas fa-user"></i>
+
+                          <input
+                            type="text"
+                            [(ngModel)]="contact.lastName"
+                            name="lastname"
+                            #lastnameModel="ngModel"
+                            id="lastname"
+                            placeholder="Votre nom"
+                            required
+                          >
+
+                        </div>
+
+                        <div
+                          class="save-error"
+                          *ngIf="lastnameModel.invalid && lastnameModel.touched"
+                        >
+                          Le nom est obligatoire.
+                        </div>
+
+                      </div>
+
+
+                      <!-- Prénom -->
+                      <div class="col-md-6 mb-4">
+
+                        <label for="firstname">
+                          Prénom *
+                        </label>
+
+                        <div class="save-input">
+
+                          <i class="fas fa-user"></i>
+
+                          <input
+                            type="text"
+                            [(ngModel)]="contact.firstName"
+                            name="firstname"
+                            #firstnameModel="ngModel"
+                            id="firstname"
+                            placeholder="Votre prénom"
+                            required
+                          >
+
+                        </div>
+
+                        <div
+                          class="save-error"
+                          *ngIf="firstnameModel.invalid && firstnameModel.touched"
+                        >
+                          Le prénom est obligatoire.
+                        </div>
+
+                      </div>
+
+
+                      <!-- Email -->
+                      <div class="col-md-6 mb-4">
+
+                        <label for="email">
+                          Email *
+                        </label>
+
+                        <div class="save-input">
+
+                          <i class="fas fa-envelope"></i>
+
+                          <input
+                            type="email"
+                            [(ngModel)]="contact.email"
+                            #emailModel="ngModel"
+                            name="email"
+                            id="email"
+                            placeholder="exemple@email.com"
+                            required
+                            email
+                          >
+
+                        </div>
+
+                        <div
+                          class="save-error"
+                          *ngIf="emailModel.invalid && emailModel.touched"
+                        >
+                          Veuillez saisir une adresse email valide.
+                        </div>
+
+                      </div>
+
+
+                      <!-- Téléphone -->
+                      <div class="col-md-6 mb-4">
+
+                        <label for="phone">
+                          Téléphone *
+                        </label>
+
+                        <div class="save-input">
+
+                          <i class="fas fa-phone"></i>
+
+                          <input
+                            type="text"
+                            [(ngModel)]="contact.phone"
+                            #phoneModel="ngModel"
+                            name="phone"
+                            id="phone"
+                            placeholder="Votre numéro"
+                            required
+                          >
+
+                        </div>
+
+                        <div
+                          class="save-error"
+                          *ngIf="phoneModel.invalid && phoneModel.touched"
+                        >
+                          Le numéro de téléphone est obligatoire.
+                        </div>
+
+                      </div>
+
+
+                      <!-- Message -->
+                      <div class="col-12 mb-4">
+
+                        <label for="message">
+                          Message *
+                        </label>
+
+                        <div class="save-input save-textarea">
+
+                          <i class="fas fa-comment-alt"></i>
+
+                          <textarea
+                            id="message"
+                            [(ngModel)]="contact.message"
+                            #messageModel="ngModel"
+                            name="message"
+                            placeholder="Écrivez votre message..."
+                            rows="6"
+                            required
+                          ></textarea>
+
+                        </div>
+
+                        <div
+                          class="save-error"
+                          *ngIf="messageModel.invalid && messageModel.touched"
+                        >
+                          Le message est obligatoire.
+                        </div>
+
+                      </div>
+
+
+                      <!-- Bouton -->
+                      <div class="col-12 text-center">
+
+                        <button
+                          type="submit"
+                          class="save-submit"
+                          [disabled]="form.invalid"
+                        >
+
+                          <span>
+                            <i class="fas fa-paper-plane"></i>
+                            Envoyer le message
+                          </span>
+
+                        </button>
+
+                      </div>
+
+                    </div>
+
+                  </form>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =========================================================
+            FOOTER
+        ========================================================== -->
+        <footer class="save-footer" *ngIf="setting$ | async as setting">
+
+          <div class="container">
+
+            <div class="save-footer-content">
+
+              <div class="save-footer-logo">
+
+                <span class="save-logo-icon">
+                  <i class="fas fa-wallet"></i>
+                </span>
+
+                <strong>
+                  {{ setting.nameApp }}
+                </strong>
+
+              </div>
+
+
+              <p>
+                Une solution simple pour commencer à construire
+                son avenir financier.
+              </p>
+
+
+              <div class="save-footer-links">
+
+                <a href="#home">
+                  Accueil
+                </a>
+
+                <a href="#about">
+                  À propos
+                </a>
+
+                <a href="#fonctionnement">
+                  Fonctionnement
+                </a>
+
+                <a href="#contact">
+                  Contact
+                </a>
+
+              </div>
+
+
+              <div class="save-footer-bottom">
+
+                <span>
+                  © 2026 {{ setting.nameApp }} — Équipe EJAC. Tous droits réservés.
+                </span>
+
+                <span>
+                  Épargner simplement • Avancer sereinement
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </footer>
+
+        <br>
+        <!-- =========================================================
+            MODAL SUCCÈS
+        ========================================================== -->
+        <div
+          class="modal fade"
+          id="info-modal"
+          tabindex="-1"
+          aria-labelledby="infoModalLabel"
+          aria-hidden="true"
+        >
+
+          <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content save-modal">
+
+              <div class="modal-body text-center">
+
+                <div class="save-success-icon">
+
+                  <i class="fas fa-check"></i>
+
+                </div>
+
+                <h3>
+                  Message envoyé !
+                </h3>
+
+                <p>
+                  Votre message a bien été envoyé.
+                  Notre équipe vous répondra dans les meilleurs délais.
+                </p>
+
+                <button
+                  type="button"
+                  class="save-modal-button"
+                  data-bs-dismiss="modal"
+                >
+                  Fermer
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+    <div class="col-md-2">
+    </div>
+  </div>
+
+</div>
+

@@ -1,0 +1,3167 @@
+<div class="container-fluid px-4 dashboard-page">
+
+  <div class="row">
+
+    <div class="col-12 col-xl-10">
+
+      <!-- ============================================================= -->
+      <!-- HEADER -->
+      <!-- ============================================================= -->
+
+      <div class="page-header mb-4">
+
+        <div *ngIf="setting$ | async as setting">
+          <h1
+            class="mt-4 mb-1 fw-bold {{ setting.textColor }}">
+            <i class="fas fa-dashboard me-2 text-secondary"></i>
+            Tableau de bord
+          </h1>
+
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item active {{ setting.textColor }}">
+              <i class="fas fa-home me-1"></i>
+              Tableau de bord
+            </li>
+          </ol>
+        </div>
+
+      </div>
+
+
+      <!-- ============================================================= -->
+      <!-- MAIN CARD -->
+      <!-- ============================================================= -->
+
+      <div class="card dashboard-main-card border-0 shadow-sm mb-4">
+
+        <div class="card-header dashboard-card-header bg-white border-0">
+
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+
+            <div class="d-flex align-items-center">
+
+              <div class="section-icon me-3">
+                <i class="fas fa-chart-line"></i>
+              </div>
+
+              <div>
+                <h4 class="mb-1 fw-bold">
+                  Vue d'ensemble
+                </h4>
+
+                <p class="mb-0 text-muted small">
+                  Retrouvez rapidement les informations importantes de votre compte.
+                </p>
+              </div>
+
+            </div>
+
+            <div class="dashboard-date">
+              <i class="fas fa-calendar-alt me-2 text-muted"></i>
+
+              <span>
+                {{ today | date:'dd/MM/yyyy' }}
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="card-body dashboard-card-body">
+
+
+          <!-- ============================================================= -->
+          <!-- ALERTE RETRAIT EN ATTENTE -->
+          <!-- ============================================================= -->
+
+          <div
+            class="modal fade"
+            id="withdrawalAlertModal"
+            tabindex="-1"
+            aria-labelledby="withdrawalAlertModalLabel"
+            aria-hidden="true">
+
+            <div class="modal-dialog modal-dialog-centered modal-sm">
+
+              <div class="modal-content border-0 shadow-lg withdrawal-modal">
+
+                <div class="modal-body text-center p-4">
+
+                  <div class="withdrawal-icon mb-3">
+                    <i class="fas fa-bell"></i>
+                  </div>
+
+                  <h5
+                    class="fw-bold mb-2"
+                    id="withdrawalAlertModalLabel">
+
+                    Cartes en attente
+
+                  </h5>
+
+                  <p class="text-muted mb-3">
+                    Vous avez
+                    <strong class="text-danger">
+                      {{ cardsClosedNotWithdrawn.length }}
+                    </strong>
+                    carte(s) clôturée(s) qui attendent encore leur retrait.
+                  </p>
+
+                  <button
+                    type="button"
+                    class="btn btn-danger w-100"
+                    data-bs-dismiss="modal"
+                    (click)="openValidateCardModal()">
+
+                    <i class="fas fa-credit-card me-2"></i>
+                    Vérifier maintenant
+
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn btn-light w-100 mt-2"
+                    data-bs-dismiss="modal"
+                    (click)="showWithdrawalReminder = true">
+
+                    <i class="fas fa-clock me-2"></i>
+                    Plus tard
+
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- ============================================================= -->
+          <!-- ALERTE FLOTTANTE -->
+          <!-- ============================================================= -->
+
+          <div
+            *ngIf="showWithdrawalReminder && cardsClosedNotWithdrawn.length > 0"
+            class="withdrawal-reminder"
+            (click)="showModal('withdrawalAlertModal')">
+
+            <div class="reminder-icon">
+              <i class="fas fa-bell"></i>
+            </div>
+
+            <div class="reminder-content">
+
+              <div class="reminder-title">
+                Carte(s) en attente
+              </div>
+
+              <div class="reminder-text">
+                {{ cardsClosedNotWithdrawn.length }}
+                carte(s) à retirer
+              </div>
+
+            </div>
+
+            <div class="reminder-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+
+          </div>
+
+
+          <!-- =========================================================== -->
+          <!-- STATISTIQUES / SERVICES -->
+          <!-- =========================================================== -->
+
+          <div class="row g-4">
+
+
+            <!-- ========================================================= -->
+            <!-- CARTES -->
+            <!-- ========================================================= -->
+
+            <div class="col-xl-4 col-md-6">
+
+              <div class="dashboard-service-card cards-service h-100">
+
+                <div class="service-card-body">
+
+                  <div class="service-card-top">
+
+                    <div class="service-icon">
+                      <i class="fas fa-credit-card"></i>
+                    </div>
+
+                    <div class="service-card-title">
+
+                      <h5 class="mb-1">
+                        Mes cartes
+                      </h5>
+
+                      <small>
+                        Informations de votre carte
+                      </small>
+
+                    </div>
+
+                  </div>
+
+
+                  <div class="service-divider"></div>
+
+
+                  <div class="row g-3">
+
+                    <div class="col-6">
+
+                      <div class="service-stat">
+
+                        <div class="service-stat-label">
+                          <i class="fas fa-wallet me-1"></i>
+                          Solde
+                        </div>
+
+                        <div class="service-stat-value">
+
+                          {{ totalAmountCustomerClosed | number:'1.2-2' }}
+
+                          <span *ngIf="setting$ | async as setting">
+                            {{ setting.currency }}
+                          </span>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+
+                    <div class="col-6">
+
+                      <div class="service-stat">
+
+                        <div class="service-stat-label">
+                          <i class="fas fa-calendar-alt me-1"></i>
+                          Date
+                        </div>
+
+                        <div class="service-stat-value">
+                          {{ today | date:'dd/MM/yyyy' }}
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <div class="service-card-footer">
+
+                  <a
+                    class="service-card-link"
+                    (click)="openCardsModal()">
+
+                    Voir mes cartes
+
+                    <i class="fas fa-arrow-right"></i>
+
+                  </a>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- MESSAGES -->
+            <!-- ========================================================= -->
+
+            <div class="col-xl-4 col-md-6">
+
+              <div class="dashboard-service-card messages-service h-100">
+
+                <div class="service-card-body">
+
+                  <div class="service-card-top">
+
+                    <div class="service-icon">
+                      <i class="fas fa-envelope"></i>
+                    </div>
+
+                    <div class="service-card-title">
+
+                      <h5 class="mb-1">
+                        Messages
+                      </h5>
+
+                      <small>
+                        Messages de votre conseiller
+                      </small>
+
+                    </div>
+
+                  </div>
+
+
+                  <div class="service-divider"></div>
+
+
+                  <div class="row g-3">
+
+                    <div class="col-6">
+
+                      <div class="service-stat">
+
+                        <div class="service-stat-label">
+                          <i class="fas fa-envelope-open me-1"></i>
+                          Non lus
+                        </div>
+
+                        <div class="service-stat-value">
+
+                          <span
+                            *ngIf="countUnread"
+                            class="unread-count">
+
+                            {{ countUnread }}
+
+                          </span>
+
+                          <span *ngIf="!countUnread">
+                            0
+                          </span>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+
+                    <div class="col-6">
+
+                      <div class="service-stat">
+
+                        <div class="service-stat-label">
+                          <i class="fas fa-calendar-alt me-1"></i>
+                          Date
+                        </div>
+
+                        <div class="service-stat-value">
+                          {{ today | date:'dd/MM/yyyy' }}
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <div class="service-card-footer">
+
+                  <a
+                    class="service-card-link"
+                    routerLink="/chat-customer">
+
+                    Ouvrir mes messages
+
+                    <i class="fas fa-arrow-right"></i>
+
+                  </a>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- MESSAGES -->
+            <!-- ========================================================= -->
+
+            <div class="col-xl-4 col-md-6">
+
+              <div class="dashboard-service-card loans-service h-100">
+
+                <div class="service-card-body">
+
+                  <div class="service-card-top">
+
+                    <div class="service-icon">
+                      <i class="fas fa-money-bill-wave"></i>
+                    </div>
+
+                    <div class="service-card-title">
+
+                      <h5 class="mb-1">
+                        Prêts
+                      </h5>
+
+                      <small>
+                        Réponse de votre conseiller
+                      </small>
+
+                    </div>
+
+                  </div>
+
+
+                  <div class="service-divider"></div>
+
+
+                  <div class="row g-3">
+
+                    <div class="col-6">
+
+                      <div class="service-stat">
+
+                        <div class="service-stat-label">
+                          <i class="fas fa-envelope-open me-1"></i>
+                          Non lus
+                        </div>
+
+                        <div class="service-stat-value">
+
+                          <span
+                            *ngIf="countlaonRequest"
+                            class="unread-count">
+
+                            {{ countlaonRequest }}
+
+                          </span>
+
+                          <span *ngIf="!countlaonRequest">
+                            0
+                          </span>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+
+                    <div class="col-6">
+
+                      <div class="service-stat">
+
+                        <div class="service-stat-label">
+                          <i class="fas fa-calendar-alt me-1"></i>
+                          Date
+                        </div>
+
+                        <div class="service-stat-value">
+                          {{ today | date:'dd/MM/yyyy' }}
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <div class="service-card-footer">
+
+                  <a
+                    class="service-card-link"
+                    routerLink="/laon-customer">
+
+                    Ouvrir mes requêtes de prêt
+
+                    <i class="fas fa-arrow-right"></i>
+
+                  </a>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- ========================================================= -->
+            <!-- REGLEMENTS -->
+            <!-- ========================================================= -->
+
+            <div class="col-xl-4 col-md-6">
+
+              <div class="dashboard-service-card regulations-service h-100">
+
+                <div class="service-card-body">
+
+                  <div class="service-card-top">
+
+                    <div class="service-icon">
+                      <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+
+                    <div class="service-card-title">
+
+                      <h5 class="mb-1">
+                        Règlements
+                      </h5>
+
+                      <small>
+                        Informations des règlements
+                      </small>
+
+                    </div>
+
+                  </div>
+
+
+                  <div class="service-divider"></div>
+
+
+                  <div class="row g-3">
+
+                    <div class="col-6">
+
+                      <div class="service-stat">
+
+                        <div class="service-stat-label">
+                          <i class="fas fa-list me-1"></i>
+                          Total
+                        </div>
+
+                        <div class="service-stat-value">
+                          {{ regulations.length }}
+                        </div>
+
+                      </div>
+
+                    </div>
+
+
+                    <div class="col-6">
+
+                      <div class="service-stat">
+
+                        <div class="service-stat-label">
+                          <i class="fas fa-calendar-alt me-1"></i>
+                          Date
+                        </div>
+
+                        <div class="service-stat-value">
+                          {{ today | date:'dd/MM/yyyy' }}
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <div class="service-card-footer">
+
+                  <a
+                    class="service-card-link"
+                    (click)="openRegulationModal()">
+
+                    Consulter les règlements
+
+                    <i class="fas fa-arrow-right"></i>
+
+                  </a>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ============================================================= -->
+      <!-- MODAL CARTES -->
+      <!-- ============================================================= -->
+
+      <div
+        class="modal fade"
+        id="cardsModal"
+        tabindex="-1"
+        aria-labelledby="cardsModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+
+          <div class="modal-content modern-modal">
+
+            <div
+              *ngIf="setting$ | async as setting"
+              class="modal-header {{ setting.bodyTheme }}">
+
+              <div class="modal-title-wrapper">
+
+                <div class="modal-icon">
+                  <i class="fas fa-credit-card"></i>
+                </div>
+
+                <div>
+
+                  <h5
+                    class="modal-title mb-1 {{ setting.textColor }}"
+                    id="cardsModalLabel">
+
+                    Liste des cartes
+
+                  </h5>
+
+                  <small class="{{ setting.textColor }} opacity-75">
+                    Consultez les informations de vos cartes.
+                  </small>
+
+                </div>
+
+              </div>
+
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Fermer">
+              </button>
+
+            </div>
+
+
+            <div class="modal-body bg-light">
+
+              <!-- ACTIONS -->
+
+              <div class="card border-0 shadow-sm mb-4">
+
+                <div class="card-body">
+
+                  <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+
+                    <div>
+
+                      <h6 class="fw-bold mb-1">
+                        <i class="fas fa-filter me-2 text-secondary"></i>
+                        Filtrer les cartes
+                      </h6>
+
+                      <small class="text-muted">
+                        Sélectionnez le type de carte à afficher.
+                      </small>
+
+                    </div>
+
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                      <button
+                        type="button"
+                        (click)="openCardClosedModal(false)"
+                        class="btn btn-outline-primary">
+
+                        <i class="fas fa-sync-alt me-2"></i>
+                        Cartes en cours
+
+                      </button>
+
+
+                      <button
+                        type="button"
+                        (click)="openCardClosedModal(true)"
+                        class="btn btn-outline-danger">
+
+                        <i class="fas fa-times-circle me-2"></i>
+                        Cartes clôturées
+
+                      </button>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- MONTANT -->
+
+              <div class="row g-3 mb-4">
+
+                <div class="col-md-6">
+
+                  <div class="summary-card">
+
+                    <div class="summary-icon">
+                      <i class="fas fa-wallet"></i>
+                    </div>
+
+                    <div>
+
+                      <span class="summary-label">
+                        Montant total
+                      </span>
+
+                      <div class="summary-value">
+
+                        {{ totalAmountCustomerClosed | number:'1.2-2' }}
+
+                        <span *ngIf="setting$ | async as setting">
+                          {{ setting.currency }}
+                        </span>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- TABLE -->
+
+              <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white border-0">
+
+                  <h6 class="mb-0 fw-bold">
+                    <i class="fas fa-list me-2 text-secondary"></i>
+                    Liste des cartes
+                  </h6>
+
+                </div>
+
+                <div class="card-body">
+
+                  <div class="table-responsive">
+
+                    <table
+                      id="datatablesSimple"
+                      class="table table-hover align-middle">
+
+                      <thead>
+
+                        <tr>
+
+                          <th class="text-center">
+                            Numéro
+                          </th>
+
+                          <th class="text-center">
+                            Montant
+                            <span *ngIf="setting$ | async as setting">
+                              ({{ setting.currency }})
+                            </span>
+                          </th>
+
+                          <th class="text-center">
+                            Autorisé
+                            <span *ngIf="setting$ | async as setting">
+                              ({{ setting.currency }})
+                            </span>
+                          </th>
+
+                          <th class="text-center">
+                            Total
+                            <span *ngIf="setting$ | async as setting">
+                              ({{ setting.currency }})
+                            </span>
+                          </th>
+
+                          <th class="text-center">
+                            Retrait
+                            <span *ngIf="setting$ | async as setting">
+                              ({{ setting.currency }})
+                            </span>
+                          </th>
+
+                          <th class="text-center">
+                            Statut
+                          </th>
+
+                          <th class="text-center">
+                            Pointage
+                          </th>
+
+                        </tr>
+
+                      </thead>
+
+                      <tbody>
+                      </tbody>
+
+                    </table>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-bs-dismiss="modal">
+
+                <i class="fas fa-times me-1"></i>
+                Fermer
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ============================================================= -->
+      <!-- MODAL DETAIL CARTE -->
+      <!-- ============================================================= -->
+
+      <div
+        class="modal fade"
+        id="detailModal"
+        tabindex="-1"
+        aria-labelledby="detailModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+
+          <div class="modal-content modern-modal">
+
+            <div
+              *ngIf="setting$ | async as setting"
+              class="modal-header {{ setting.bodyTheme }}">
+
+              <div class="modal-title-wrapper">
+
+                <div class="modal-icon">
+                  <i class="fas fa-credit-card"></i>
+                </div>
+
+                <h5
+                  class="modal-title {{ setting.textColor }}"
+                  id="detailModalLabel">
+
+                  Détail de la carte
+
+                </h5>
+
+              </div>
+
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Fermer">
+              </button>
+
+            </div>
+
+
+            <div class="modal-body bg-light">
+
+              <div class="row g-4">
+
+
+                <!-- INFORMATIONS CARTE -->
+
+                <div class="col-md-6">
+
+                  <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-header bg-white border-0">
+
+                      <h6 class="mb-0 fw-bold">
+
+                        <i class="fas fa-credit-card me-2 text-secondary"></i>
+                        Informations de la carte
+
+                      </h6>
+
+                    </div>
+
+
+                    <div class="card-body">
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+                          Numéro
+                        </span>
+
+                        <span class="info-value">
+                          <b>{{ selectedCard?.number }}</b>
+                        </span>
+
+                      </div>
+
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+
+                          Montant
+
+                          <span *ngIf="setting$ | async as setting">
+                            ({{ setting.currency }})
+                          </span>
+
+                        </span>
+
+                        <span class="info-value">
+                          <b>{{ selectedCard?.amount }}</b>
+                        </span>
+
+                      </div>
+
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+                          Date
+                        </span>
+
+                        <span class="info-value">
+                          <b>
+                            {{ selectedCard?.startDate | date:'dd/MM/yyyy' }}
+                          </b>
+                        </span>
+
+                      </div>
+
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+                          Statut de clôture
+                        </span>
+
+                        <span class="info-value">
+
+                          <span
+                            *ngIf="selectedCard?.closed"
+                            class="badge bg-danger rounded-pill">
+
+                            Clôturée
+
+                          </span>
+
+                          <span
+                            *ngIf="!selectedCard?.closed"
+                            class="badge bg-success rounded-pill">
+
+                            En cours
+
+                          </span>
+
+                        </span>
+
+                      </div>
+
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+
+                          Statut de fin
+
+                          <span *ngIf="selectedCard?.finished" class="text-success">
+                            <b>(Terminé)</b>
+                          </span>
+
+                          <span
+                            *ngIf="selectedCard && !selectedCard.finished">
+
+                            <span *ngIf="!selectedCard.closed" class="text-warning">
+                              <b>(Abandonné)</b>
+                            </span>
+
+                          </span>
+
+                        </span>
+
+
+                        <span class="info-value">
+
+                          <b *ngIf="selectedCard?.finished">
+
+                            Félicitations
+
+                            <i class="fas fa-thumbs-up text-success ms-1"></i>
+
+                          </b>
+
+
+                          <span
+                            *ngIf="!selectedCard?.finished && selectedCard?.closed">
+
+                            Courage
+
+                            <i class="fas fa-hand-paper text-warning ms-1"></i>
+
+                          </span>
+
+
+                          <span
+                            *ngIf="!selectedCard?.finished && !selectedCard?.closed"
+                            class="badge bg-success rounded-pill">
+
+                            En cours
+
+                          </span>
+
+                        </span>
+
+                      </div>
+
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+
+                          Montant total
+
+                          <span *ngIf="setting$ | async as setting">
+                            ({{ setting.currency }})
+                          </span>
+
+                        </span>
+
+                        <span class="info-value">
+                          <b>{{ selectedCard?.amountTotal }}</b>
+                        </span>
+
+                      </div>
+
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+
+                          Montant autorisé
+
+                          <span *ngIf="setting$ | async as setting">
+                            ({{ setting.currency }})
+                          </span>
+
+                        </span>
+
+                        <span class="info-value">
+                          {{ selectedCard?.authorizedTotal }}
+                        </span>
+
+                      </div>
+
+
+                      <div
+                        class="info-item"
+                        *ngIf="selectedCard?.closed">
+
+                        <span class="info-label">
+
+                          Montant retiré
+
+                          <span *ngIf="setting$ | async as setting">
+                            ({{ setting.currency }})
+                          </span>
+
+                        </span>
+
+                        <span class="info-value">
+                          <b>{{ selectedCard?.withdrawnTotal }}</b>
+                        </span>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <!-- CLIENT / ADMIN -->
+
+                <div class="col-md-6">
+
+                  <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-header bg-white border-0">
+
+                      <h6 class="mb-0 fw-bold">
+
+                        <i class="fas fa-users me-2 text-secondary"></i>
+                        Client & administrateur
+
+                      </h6>
+
+                    </div>
+
+
+                    <div class="card-body">
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+                          Nom du client
+                        </span>
+
+                        <span class="info-value">
+                          <b>{{ selectedCard?.customerLastName | uppercase }}</b>
+                        </span>
+
+                      </div>
+
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+                          Prénom du client
+                        </span>
+
+                        <span class="info-value">
+                          <b>{{ selectedCard?.customerFirstName | titlecase }}</b>
+                        </span>
+
+                      </div>
+
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+                          Nom de l'administrateur
+                        </span>
+
+                        <span class="info-value">
+                          <b>{{ selectedCard?.userLastName | uppercase }}</b>
+                        </span>
+
+                      </div>
+
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+                          Prénom de l'administrateur
+                        </span>
+
+                        <span class="info-value">
+                          <b>{{ selectedCard?.userFirstName | titlecase }}</b>
+                        </span>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-bs-dismiss="modal">
+
+                <i class="fas fa-times me-1"></i>
+                Fermer
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ============================================================= -->
+      <!-- MODAL DEPOTS -->
+      <!-- ============================================================= -->
+
+      <div
+        class="modal fade"
+        id="viewModal"
+        tabindex="-1"
+        aria-labelledby="viewModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+          <div class="modal-content modern-modal">
+
+            <div
+              *ngIf="setting$ | async as setting"
+              class="modal-header {{ setting.bodyTheme }}">
+
+              <div class="modal-title-wrapper">
+
+                <div class="modal-icon">
+                  <i class="fas fa-money-check-alt"></i>
+                </div>
+
+                <h5
+                  class="modal-title {{ setting.textColor }}"
+                  id="viewModalLabel">
+
+                  Liste des dépôts
+
+                </h5>
+
+              </div>
+
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Fermer">
+              </button>
+
+            </div>
+
+
+            <div class="modal-body bg-light">
+
+
+              <!-- RESUME CARTE -->
+
+              <div class="card border-0 shadow-sm mb-4">
+
+                <div class="card-body">
+
+                  <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+
+                    <div>
+
+                      <span class="text-muted small d-block mb-1">
+                        Carte
+                      </span>
+
+                      <strong class="fs-5">
+                        {{ selectedCard?.number }}
+                      </strong>
+
+                    </div>
+
+
+                    <div>
+
+                      <span
+                        *ngIf="selectedCard?.closed"
+                        class="badge bg-danger rounded-pill px-3 py-2">
+
+                        <i class="fas fa-lock me-1"></i>
+                        Clôturée
+
+                      </span>
+
+
+                      <span
+                        *ngIf="!selectedCard?.closed"
+                        class="badge bg-success rounded-pill px-3 py-2">
+
+                        <i class="fas fa-unlock me-1"></i>
+                        En cours
+
+                      </span>
+
+                    </div>
+
+                  </div>
+
+
+                  <hr>
+
+
+                  <div class="amount-summary">
+
+                    <span class="amount-summary-label">
+
+                      Montant
+
+                      <span *ngIf="setting$ | async as setting">
+                        ({{ setting.currency }})
+                      </span>
+
+                    </span>
+
+                    <strong>
+                      {{ selectedCard?.amount }}
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- TABLE DEPOTS -->
+
+              <div class="card border-0 shadow-sm">
+
+                <div class="card-header bg-white border-0">
+
+                  <h6 class="mb-0 fw-bold">
+
+                    <i class="fas fa-list-ol me-2 text-secondary"></i>
+                    Historique des dépôts
+
+                  </h6>
+
+                </div>
+
+
+                <div class="card-body">
+
+                  <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                      <thead>
+
+                        <tr>
+
+                          <th class="text-center">
+                            N°
+                          </th>
+
+                          <th class="text-center">
+
+                            Montant
+
+                            <span *ngIf="setting$ | async as setting">
+                              ({{ setting.currency }})
+                            </span>
+
+                          </th>
+
+                          <th class="text-center">
+                            Date
+                          </th>
+
+                          <th>
+                            Signature
+                          </th>
+
+                        </tr>
+
+                      </thead>
+
+
+                      <tbody>
+
+                        <tr
+                          *ngFor="let table of tableDeposits; let i = index"
+                          [ngClass]="{
+                            'table-danger':
+                            (
+                              (
+                                !(selectedCard?.closed ?? false) ||
+                                (selectedCard?.closed ?? false) &&
+                                (selectedCard?.finished ?? false)
+                              )
+                              &&
+                              i >= tableDeposits.length - 2
+                            )
+                            ||
+                            (
+                              (selectedCard?.closed ?? false) &&
+                              !(selectedCard?.finished ?? false) &&
+                              i >= tableDeposits.length - 3
+                            )
+                          }">
+
+                          <th class="text-center">
+                            {{ table.number }}
+                          </th>
+
+                          <td class="text-center">
+                            {{ table.amount }}
+                          </td>
+
+                          <td class="text-center">
+                            {{ table.date | date:"dd/MM/yyyy" }}
+                          </td>
+
+                          <td>
+                            {{ table.signature }}
+                          </td>
+
+                        </tr>
+
+                      </tbody>
+
+                    </table>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+              <button
+                class="btn btn-dark btn-sm"
+                (click)="download(selectedCard?.publicId!)">
+
+                <i class="fas fa-download me-2"></i>
+                Télécharger le PDF
+
+              </button>
+
+
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-bs-dismiss="modal">
+
+                <i class="fas fa-times me-1"></i>
+                Fermer
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ============================================================= -->
+      <!-- MODAL REGLEMENTATIONS -->
+      <!-- ============================================================= -->
+
+      <div
+        class="modal fade"
+        id="regulationModal"
+        tabindex="-1"
+        aria-labelledby="regulationModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+          <div class="modal-content modern-modal">
+
+            <div
+              *ngIf="setting$ | async as setting"
+              class="modal-header {{ setting.bodyTheme }}">
+
+              <div class="modal-title-wrapper">
+
+                <div class="modal-icon">
+                  <i class="fas fa-book"></i>
+                </div>
+
+                <div>
+
+                  <h5
+                    class="modal-title mb-1 {{ setting.textColor }}"
+                    id="regulationModalLabel">
+
+                    Réglementations
+
+                  </h5>
+
+                  <small class="{{ setting.textColor }} opacity-75">
+                    Consultez les différentes réglementations de l'organisation.
+                  </small>
+
+                </div>
+
+              </div>
+
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Fermer">
+              </button>
+
+            </div>
+
+
+            <div class="modal-body bg-light">
+
+              <div
+                class="row g-4"
+                *ngIf="regulations.length > 0">
+
+                <div
+                  class="col-md-12"
+                  *ngFor="let regulation of regulations">
+
+                  <div class="card regulation-card border-0 shadow-sm">
+
+                    <div class="card-header bg-white border-0">
+
+                      <div class="d-flex align-items-center">
+
+                        <div class="regulation-icon me-3">
+                          <i class="fas fa-file-alt"></i>
+                        </div>
+
+                        <div>
+
+                          <h5 class="mb-1 fw-bold">
+                            {{ regulation.name }}
+                          </h5>
+
+                          <small class="text-muted">
+                            Réglementation
+                          </small>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+
+                    <div class="card-body">
+
+                      <div class="description-box">
+
+                        <div class="description-title">
+
+                          <i class="fas fa-align-left me-2 text-secondary"></i>
+                          Description
+
+                        </div>
+
+                        <p class="description-text mb-0">
+                          {{ regulation.description }}
+                        </p>
+
+                      </div>
+
+                    </div>
+
+
+                    <div class="card-footer bg-white border-0">
+
+                      <div class="regulation-dates">
+
+                        <div class="date-item">
+
+                          <i class="fas fa-calendar-plus text-muted me-2"></i>
+
+                          <span>
+                            Enregistrée le
+                            <strong>
+                              {{ regulation.createdAt | date:'dd/MM/yyyy' }}
+                            </strong>
+                          </span>
+
+                        </div>
+
+
+                        <div
+                          class="date-item mt-2"
+                          *ngIf="regulation.updateAt">
+
+                          <i class="fas fa-calendar-check text-muted me-2"></i>
+
+                          <span>
+                            Modifiée le
+                            <strong>
+                              {{ regulation.updateAt | date:'dd/MM/yyyy' }}
+                            </strong>
+                          </span>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- EMPTY STATE -->
+
+              <div
+                *ngIf="regulations.length === 0"
+                class="empty-state">
+
+                <div class="empty-state-icon">
+
+                  <i class="fas fa-file-alt"></i>
+
+                </div>
+
+                <h5 class="fw-bold mt-3">
+                  Aucune réglementation
+                </h5>
+
+                <p class="text-muted mb-0">
+                  Aucune réglementation n'est disponible pour le moment.
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-bs-dismiss="modal">
+
+                <i class="fas fa-times me-1"></i>
+                Fermer
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ============================================================= -->
+      <!-- MODAL CARTES EN COURS / TERMINEES -->
+      <!-- ============================================================= -->
+
+      <div
+        class="modal fade"
+        id="cardCloseModal"
+        tabindex="-1"
+        aria-labelledby="cardCloseModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+          <div class="modal-content modern-modal">
+
+            <div
+              *ngIf="setting$ | async as setting"
+              class="modal-header {{ setting.bodyTheme }}">
+
+              <div class="modal-title-wrapper">
+
+                <div class="modal-icon">
+
+                  <i
+                    class="fas"
+                    [ngClass]="closed ? 'fa-lock' : 'fa-credit-card'">
+                  </i>
+
+                </div>
+
+                <h5
+                  class="modal-title {{ setting.textColor }}"
+                  id="cardCloseModalLabel">
+
+                  Liste des cartes
+
+                  <span
+                    *ngIf="closed"
+                    class="badge bg-danger ms-2 rounded-pill">
+
+                    Clôturées
+
+                  </span>
+
+                  <span
+                    *ngIf="!closed"
+                    class="badge bg-success ms-2 rounded-pill">
+
+                    En cours
+
+                  </span>
+
+                </h5>
+
+              </div>
+
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Fermer">
+              </button>
+
+            </div>
+
+
+            <div class="modal-body bg-light">
+
+              <!-- ========================================================= -->
+              <!-- LISTE DES CARTES -->
+              <!-- ========================================================= -->
+
+              <div class="row g-4">
+
+                <div
+                  class="col-md-6"
+                  *ngFor="let card of cardsClosed">
+
+                  <div class="card border-0 shadow-sm h-100">
+
+                    <div
+                      class="card-header"
+                      [ngClass]="closed ? 'bg-danger text-white' : 'bg-dark text-white'">
+
+                      <div class="d-flex align-items-center">
+
+                        <i class="fas fa-credit-card me-2"></i>
+
+                        <div>
+
+                          <small class="d-block opacity-75">
+                            NUMÉRO DE CARTE
+                          </small>
+
+                          <strong class="fs-5">
+                            {{ card.number }}
+                          </strong>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+
+                    <div class="card-body">
+
+
+                      <!-- ================================================= -->
+                      <!-- MONTANT -->
+                      <!-- ================================================= -->
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+
+                          Montant
+
+                          <span *ngIf="setting$ | async as setting">
+                            ({{ setting.currency }})
+                          </span>
+
+                        </span>
+
+                        <span class="info-value">
+                          <b>{{ card?.amount | number:'1.2-2' }}</b>
+                        </span>
+
+                      </div>
+
+
+                      <!-- ================================================= -->
+                      <!-- DATE -->
+                      <!-- ================================================= -->
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+                          Date
+                        </span>
+
+                        <span class="info-value">
+
+                          <b>
+                            {{ card.startDate | date:'dd/MM/yyyy' }}
+                          </b>
+
+                        </span>
+
+                      </div>
+
+
+                      <!-- ================================================= -->
+                      <!-- STATUT DE FIN -->
+                      <!-- ================================================= -->
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+
+                          Statut de fin
+
+                          <span *ngIf="card.finished">
+                            (Terminé)
+                          </span>
+
+                          <span
+                            *ngIf="card && !card.finished">
+
+                            <span *ngIf="card.closed">
+                              (Abandonnée)
+                            </span>
+
+                          </span>
+
+                        </span>
+
+
+                        <span class="info-value">
+
+                          <b *ngIf="card.finished">
+
+                            Félicitations
+
+                            <i class="fas fa-thumbs-up text-success ms-1"></i>
+
+                          </b>
+
+
+                          <span
+                            *ngIf="!card.finished && card.closed">
+
+                            Courage
+
+                            <i class="fas fa-hand-paper text-warning ms-1"></i>
+
+                          </span>
+
+
+                          <span
+                            *ngIf="!card.finished && !card.closed"
+                            class="badge bg-success rounded-pill">
+
+                            En cours
+
+                          </span>
+
+                        </span>
+
+                      </div>
+
+
+                      <!-- ================================================= -->
+                      <!-- MONTANT A RETIRER -->
+                      <!-- ================================================= -->
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+
+                          Montant autorisé
+
+                          <span *ngIf="setting$ | async as setting">
+                            ({{ setting.currency }})
+                          </span>
+
+                        </span>
+
+                        <span class="info-value">
+                          <b>{{ card.authorizedTotal | number:'1.2-2' }}</b>
+                        </span>
+
+                      </div>
+
+                      <!-- ================================================= -->
+                      <!-- MONTANT TOTAL -->
+                      <!-- ================================================= -->
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+
+                          Montant total
+
+                          <span *ngIf="setting$ | async as setting">
+                            ({{ setting.currency }})
+                          </span>
+
+                        </span>
+
+                        <span class="info-value">
+
+                          <b class="text-success">
+                            {{ card.amountTotal | number:'1.2-2' }}
+                          </b>
+
+                        </span>
+
+                      </div>
+
+                      <!-- ================================================= -->
+                      <!-- MONTANT A RETIRER -->
+                      <!-- ================================================= -->
+
+                      <div class="info-item">
+
+                        <span class="info-label">
+
+                          Montant retenu
+
+                          <span *ngIf="setting$ | async as setting">
+                            ({{ setting.currency }})
+                          </span>
+
+                        </span>
+
+                        <span class="info-value">
+                          <b *ngIf="card.finished">
+                            {{
+                            ((card?.amount ?? 0) * (card?.maxSpaceRemove ?? 0)) | number:'1.2-2'
+                          }}
+                          </b>
+                          <b *ngIf="!card.finished">
+                            {{
+                            ((card?.amount ?? 0) * ((card?.maxSpaceRemove ?? 0) + 1)) | number:'1.2-2'
+                          }}
+                          </b>
+                        </span>
+
+                      </div>
+
+                      <!-- ================================================= -->
+                      <!-- MONTANT RETIRE -->
+                      <!-- ================================================= -->
+
+                      <div
+                        class="info-item"
+                        *ngIf="card.closed">
+
+                        <span class="info-label">
+
+                          Montant retiré
+
+                          <span *ngIf="setting$ | async as setting">
+                            ({{ setting.currency }})
+                          </span>
+
+                        </span>
+
+                        <span class="info-value text-danger">
+                          <b>{{ card?.withdrawnTotal | number:'1.2-2' }}</b>
+                        </span>
+
+                      </div>
+
+                      <!-- ================================================= -->
+                      <!-- MONTANT A RETIRE -->
+                      <!-- ================================================= -->
+
+                      <div
+                        class="info-item"
+                        *ngIf="!card.closed">
+
+                        <span class="info-label">
+
+                          Montant à retiré
+
+                          <span *ngIf="setting$ | async as setting">
+                            ({{ setting.currency }})
+                          </span>
+
+                        </span>
+
+                        <b class="text-danger" *ngIf="card.finished">
+                          {{
+                            ((card?.amountTotal ?? 0) -
+                            ((card?.amount ?? 0) * (card?.maxSpaceRemove ?? 0))) | number:'1.2-2'
+                          }}
+                        </b>
+
+                        <b class="text-danger" *ngIf="!card.finished">
+                          {{
+                            ((card?.amountTotal ?? 0) -
+                            ((card?.amount ?? 0) * ((card?.maxSpaceRemove ?? 0) + 1))) | number:'1.2-2'
+                          }}
+                        </b>
+
+                      </div>
+
+
+
+                      <!-- ========================================================= -->
+                      <!-- INFORMER DE LA DATE DU RETRAIT -->
+                      <!-- ========================================================= -->
+
+                      <div
+                        *ngIf="!closed"
+                        class="withdrawal-selection-section">
+
+
+                        <!-- ================================================= -->
+                        <!-- AUCUNE DATE DE PASSAGE -->
+                        <!-- ================================================= -->
+
+                        <div *ngIf="!card.passageDate">
+
+                          <div class="section-title">
+
+                            <div class="section-title-icon">
+                              <i class="fas fa-calendar-check"></i>
+                            </div>
+
+                            <div>
+
+                              <h5 class="mb-1">
+                                Informer de la date du retrait
+                              </h5>
+
+                              <small class="text-muted">
+                                Sélectionnez les cartes concernées par votre retrait.
+                              </small>
+
+                            </div>
+
+                          </div>
+
+
+                          <div class="card-selection-list">
+
+                            <div class="card-selection-item">
+
+                              <label class="card-selection-label">
+
+                                <input
+                                  type="checkbox"
+                                  class="form-check-input"
+                                  [checked]="isCardSelected(card)"
+                                  (change)="toggleCard(card)"
+                                />
+
+                                <span class="card-selection-icon">
+                                  <i class="fas fa-credit-card"></i>
+                                </span>
+
+                                <span class="card-selection-content">
+
+                                  <span class="card-selection-title">
+                                    Carte {{ card.number }}
+                                  </span>
+
+                                  <span class="card-selection-subtitle">
+                                    Sélectionner cette carte pour le retrait
+                                  </span>
+
+                                </span>
+
+                              </label>
+
+                            </div>
+
+                          </div>
+
+                        </div>
+
+
+                        <!-- ================================================= -->
+                        <!-- DATE DE PASSAGE DEJA DEFINIE -->
+                        <!-- ================================================= -->
+
+                        <div *ngIf="card.passageDate">
+
+                          <div class="section-title">
+
+                            <div class="section-title-icon">
+                              <i class="fas fa-calendar-check"></i>
+                            </div>
+
+                            <div>
+
+                              <h5 class="mb-1">
+                                Date du retrait
+                              </h5>
+
+                              <small class="text-muted">
+                                Vous allez passer à cette date pour le retrait de votre argent.
+                              </small>
+
+                            </div>
+
+                          </div>
+
+
+                          <div class="card-selection-list">
+
+                            <div class="card-selection-item">
+
+                              <div class="section-title-icon">
+
+                                <i class="fas fa-calendar-check"></i>
+
+                              </div>
+                              {{ card.passageDate | date:'dd/MM/yyyy à HH:mm' }}
+
+                            </div>
+
+                          </div>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <!-- TOTAL A RETIRER -->
+
+                <div class="withdrawal-total" *ngIf="!closed">
+
+                  <div class="withdrawal-total-icon">
+
+                    <i class="fas fa-wallet"></i>
+
+                  </div>
+
+
+                  <div class="withdrawal-total-content">
+
+                    <span>
+                      Total à retirer
+                    </span>
+
+                    <strong class="text-danger">
+                      {{ amountTotalToWithdarwPassage | number:'1.2-2' }}
+                    </strong>
+
+                  </div>
+
+                </div>
+
+
+              <!-- ========================================================= -->
+              <!-- CHOIX DE L'HORAIRE -->
+              <!-- ========================================================= -->
+
+              <div
+                *ngIf="!closed"
+                class="withdrawal-schedule-section">
+
+
+                <!-- TITRE -->
+
+                <div class="section-title">
+
+                  <div class="section-title-icon">
+                    <i class="fas fa-clock"></i>
+                  </div>
+
+                  <div>
+
+                    <h5 class="mb-1">
+                      Choisissez votre horaire
+                    </h5>
+
+                    <small class="text-muted">
+                      Sélectionnez la date et l'heure auxquelles vous souhaitez effectuer le retrait.
+                    </small>
+
+                  </div>
+
+                </div>
+
+
+                <!-- CHARGEMENT -->
+
+                <div
+                  *ngIf="loadingSchedules"
+                  class="schedule-loading">
+
+                  <div
+                    class="spinner-border spinner-border-sm me-2"
+                    role="status"
+                    aria-hidden="true">
+                  </div>
+
+                  Chargement des horaires...
+
+                </div>
+
+
+                <!-- HORAIRES -->
+
+                <div
+                  *ngIf="!loadingSchedules"
+                  class="schedule-list">
+
+                  <label
+                    *ngFor="let schedule of schedules"
+                    class="schedule-option"
+                    [class.selected]="selectedScheduleId === schedule.id">
+
+                    <input
+                      type="radio"
+                      name="schedule"
+                      [value]="schedule.id"
+                      [(ngModel)]="selectedScheduleId"
+                    />
+
+                    <span class="schedule-radio">
+
+                      <span></span>
+
+                    </span>
+
+
+                    <span class="schedule-content">
+
+                      <span class="schedule-date">
+
+                        <i class="fas fa-calendar-day me-2"></i>
+
+                        {{ schedule.date | date:'dd/MM/yyyy' }}
+
+                      </span>
+
+
+                      <span class="schedule-time">
+
+                        <i class="fas fa-clock me-2"></i>
+
+                        {{ schedule.startTime }} -
+                        {{ schedule.endTime }}
+
+                      </span>
+
+                    </span>
+
+
+                    <i
+                      *ngIf="selectedScheduleId === schedule.id"
+                      class="fas fa-check-circle schedule-check">
+                    </i>
+
+                  </label>
+
+                </div>
+
+
+                <!-- TOTAL -->
+
+                <div class="withdrawal-total" *ngIf="amountTotalWindrawn">
+
+                  <div class="withdrawal-total-icon">
+
+                    <i class="fas fa-wallet"></i>
+
+                  </div>
+
+
+                  <div class="withdrawal-total-content">
+
+                    <span>
+                      Total à retirer
+                    </span>
+
+                    <strong>
+                      {{ amountTotalWindrawn | number:'1.2-2' }}
+                    </strong>
+
+                  </div>
+
+                </div>
+
+
+                <!-- CONFIRMATION -->
+
+                <button
+                  type="button"
+                  class="btn btn-dark withdrawal-confirm-btn"
+                  (click)="confirmPassageDate()"
+                  [disabled]="
+                    selectedCardIds.length === 0 ||
+                    selectedScheduleId === null ||
+                    saving
+                  ">
+
+                  <span
+                    *ngIf="saving"
+                    class="spinner-border spinner-border-sm me-2"
+                    role="status"
+                    aria-hidden="true">
+                  </span>
+
+
+                  <i
+                    *ngIf="!saving"
+                    class="fas fa-check-circle me-2">
+                  </i>
+
+
+                  {{
+                    saving
+                      ? 'Enregistrement...'
+                      : 'Confirmer le passage'
+                  }}
+
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="modal-footer">
+
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-bs-dismiss="modal">
+
+                <i class="fas fa-times me-1"></i>
+                Fermer
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ============================================================= -->
+      <!-- MODAL VALIDATION DES RETRAITS -->
+      <!-- ============================================================= -->
+
+      <div
+        class="modal fade"
+        id="validateModal"
+        tabindex="-1"
+        aria-labelledby="validateModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+          <div class="modal-content withdrawal-modal">
+
+
+            <!-- HEADER -->
+
+            <div class="modal-header withdrawal-modal-header {{ setting.textColor }} {{ setting.bodyTheme }}" *ngIf="setting$ | async as setting">
+
+              <div class="modal-header-title">
+
+                <div class="modal-header-icon">
+                  <i class="fas fa-credit-card"></i>
+                </div>
+
+                <div>
+
+                  <h5
+                    class="modal-title"
+                    id="validateModalLabel">
+
+                    Validation des retraits
+
+                  </h5>
+
+                  <small>
+                    Vérifiez les opérations avant leur validation.
+                  </small>
+
+                </div>
+
+              </div>
+
+
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Fermer">
+              </button>
+
+            </div>
+
+
+            <!-- BODY -->
+
+            <div class="modal-body withdrawal-modal-body">
+
+
+              <!-- INTRO -->
+
+              <div class="validation-intro">
+
+                <div class="validation-intro-icon">
+                  <i class="fas fa-exclamation-triangle"></i>
+                </div>
+
+                <div>
+
+                  <strong>
+
+                    {{
+                      cardsClosedNotWithdrawn.length === 1
+                        ? 'Une opération nécessite votre validation'
+                        : cardsClosedNotWithdrawn.length + ' opérations nécessitent votre validation'
+                    }}
+
+                  </strong>
+
+                  <p>
+                    Veuillez vérifier chaque carte et le montant du retrait
+                    avant de confirmer l'opération.
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <!-- CARTES -->
+
+              <div
+                class="withdrawal-card"
+                *ngFor="let card of cardsClosedNotWithdrawn">
+
+
+                <!-- HEADER CARTE -->
+
+                <div class="withdrawal-card-header">
+
+                  <div class="card-number">
+
+                    <div class="card-number-icon">
+                      <i class="fas fa-credit-card"></i>
+                    </div>
+
+                    <div>
+
+                      <span>
+                        Carte
+                      </span>
+
+                      <strong>
+                        {{ card.number }}
+                      </strong>
+
+                    </div>
+
+                  </div>
+
+
+                  <span class="status-badge">
+
+                    <i class="fas fa-clock me-1"></i>
+                    En attente
+
+                  </span>
+
+                </div>
+
+
+                <div class="withdrawal-divider"></div>
+
+
+                <!-- MONTANT -->
+
+                <div class="withdrawal-amount">
+
+                  <span class="withdrawal-label">
+                    Montant du retrait
+                  </span>
+
+                  <strong>
+
+                    {{
+                      card
+                        ? (amountWithdrawnTotal(card) | number:'1.2-2')
+                        : '0.00'
+                    }}
+
+                    €
+
+                  </strong>
+
+                </div>
+
+
+                <!-- WARNING -->
+
+                <div class="warning-box">
+
+                  <div class="warning-box-icon">
+                    <i class="fas fa-lock"></i>
+                  </div>
+
+                  <div class="warning-box-content">
+
+                    <strong>
+                      Validation de l'opération
+                    </strong>
+
+                    <p>
+
+                      En validant cette opération, vous confirmez avoir
+                      effectué et encaissé le retrait indiqué ci-dessus
+                      pour cette carte.
+
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                <!-- IRREVERSIBLE -->
+
+                <div class="irreversible">
+
+                  <i class="fas fa-info-circle"></i>
+
+                  <span>
+
+                    Cette opération est
+                    <strong>irréversible</strong>.
+                    Vérifiez attentivement les informations avant de continuer.
+
+                  </span>
+
+                </div>
+
+
+                <!-- ACTION -->
+
+                <div class="withdrawal-card-action">
+
+                  <button
+                    type="button"
+                    class="btn btn-danger validate-withdrawal-btn"
+                    (click)="updateClosedCard(card.publicId!)">
+
+                    <i class="fas fa-close me-2"></i>
+
+                    Annuler ce retrait
+
+                  </button>
+                  &nbsp;
+                  <button
+                    type="button"
+                    class="btn btn-success validate-withdrawal-btn"
+                    (click)="openCheckPasswordModal(card)">
+
+                    <i class="fas fa-check-circle me-2"></i>
+
+                    Valider ce retrait
+
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="modal-footer withdrawal-modal-footer">
+
+              <button
+                type="button"
+                class="btn btn-light cancel-btn"
+                data-bs-dismiss="modal">
+
+                <i class="fas fa-times me-1"></i>
+
+                Fermer
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ============================================================= -->
+      <!-- MODAL VERIFICATION MOT DE PASSE -->
+      <!-- ============================================================= -->
+
+      <div
+        class="modal fade"
+        id="checkPasswordModal"
+        tabindex="-1"
+        aria-labelledby="checkPasswordModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+
+          <div class="modal-content password-modal">
+
+
+            <!-- HEADER -->
+
+            <div
+              *ngIf="setting$ | async as setting"
+              class="modal-header password-modal-header {{ setting.bodyTheme }}">
+
+              <div class="password-header-content">
+
+                <div class="password-header-icon">
+                  <i class="fas fa-shield-alt"></i>
+                </div>
+
+                <div>
+
+                  <h5
+                    class="modal-title {{ setting.textColor }}"
+                    id="checkPasswordModalLabel">
+
+                    Vérification de sécurité
+
+                  </h5>
+
+                  <small class="{{ setting.textColor }}">
+                    Confirmation requise
+                  </small>
+
+                </div>
+
+              </div>
+
+
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Fermer"
+                [disabled]="isVerifyingPassword">
+              </button>
+
+            </div>
+
+
+            <!-- BODY -->
+
+            <div class="modal-body password-modal-body">
+
+
+              <!-- MONTANT -->
+
+              <div class="withdrawal-summary">
+
+                <div class="withdrawal-summary-icon">
+                  <i class="fas fa-money-bill-wave"></i>
+                </div>
+
+                <div class="withdrawal-summary-content">
+
+                  <span>
+                    Montant du retrait
+                  </span>
+
+                  <strong>
+
+                    {{
+                      selectedCard
+                        ? (amountWithdrawnTotal(selectedCard) | number:'1.2-2')
+                        : '0.00'
+                    }}
+
+                    €
+
+                  </strong>
+
+                </div>
+
+              </div>
+
+
+              <!-- MESSAGE -->
+
+              <div class="password-introduction">
+
+                <i class="fas fa-lock"></i>
+
+                <p>
+
+                  Pour sécuriser cette opération, veuillez confirmer
+                  votre identité en saisissant votre mot de passe.
+
+                </p>
+
+              </div>
+
+
+              <!-- FORM -->
+
+              <form
+                [formGroup]="passwordForm"
+                (ngSubmit)="verifyPassword()">
+
+
+                <div class="password-field">
+
+                  <label
+                    for="password"
+                    class="form-label fw-semibold">
+
+                    Mot de passe
+                    <span class="text-danger">*</span>
+
+                  </label>
+
+
+                  <div class="password-input-wrapper">
+
+                    <input
+                      id="password"
+                      [type]="showPassword ? 'text' : 'password'"
+                      class="form-control"
+                      formControlName="password"
+                      placeholder="Saisissez votre mot de passe"
+                      autocomplete="current-password"
+                      [class.is-invalid]="
+                        passwordForm.get('password')?.invalid &&
+                        passwordForm.get('password')?.touched
+                      "
+                    />
+
+
+                    <button
+                      type="button"
+                      class="password-toggle"
+                      (click)="showPassword = !showPassword"
+                      tabindex="-1"
+                      aria-label="Afficher ou masquer le mot de passe">
+
+                      <i
+                        class="fas"
+                        [ngClass]="
+                          showPassword
+                            ? 'fa-eye-slash'
+                            : 'fa-eye'
+                        ">
+                      </i>
+
+                    </button>
+
+                  </div>
+
+
+                  <!-- VALIDATION -->
+
+                  <div
+                    class="password-validation-error"
+                    *ngIf="
+                      passwordForm.get('password')?.hasError('required') &&
+                      passwordForm.get('password')?.touched
+                    ">
+
+                    <i class="fas fa-exclamation-circle"></i>
+
+                    Le mot de passe est obligatoire.
+
+                  </div>
+
+                </div>
+
+
+                <!-- ERREUR -->
+
+                <div
+                  *ngIf="passwordError"
+                  class="password-message password-message-error"
+                  role="alert">
+
+                  <div class="message-icon">
+                    <i class="fas fa-times-circle"></i>
+                  </div>
+
+                  <div>
+
+                    <strong>
+                      Vérification échouée
+                    </strong>
+
+                    <p>
+                      {{ passwordError }}
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                <!-- SUCCES -->
+
+                <div
+                  *ngIf="passwordVerified"
+                  class="password-message password-message-success"
+                  role="alert">
+
+                  <div class="message-icon">
+                    <i class="fas fa-check-circle"></i>
+                  </div>
+
+                  <div>
+
+                    <strong>
+                      Mot de passe vérifié
+                    </strong>
+
+                    <p>
+                      Vous pouvez maintenant poursuivre la validation
+                      du retrait.
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                <!-- ACTION -->
+
+                <div class="password-action">
+
+                  <button
+                    type="submit"
+                    class="btn verify-password-btn"
+                    [disabled]="
+                      passwordForm.invalid ||
+                      isVerifyingPassword ||
+                      passwordVerified
+                    ">
+
+                    <span
+                      *ngIf="isVerifyingPassword"
+                      class="spinner-border spinner-border-sm me-2"
+                      role="status"
+                      aria-hidden="true">
+                    </span>
+
+
+                    <i
+                      *ngIf="!isVerifyingPassword && !passwordVerified"
+                      class="fas fa-shield-alt me-2">
+                    </i>
+
+
+                    <i
+                      *ngIf="passwordVerified"
+                      class="fas fa-check-circle me-2">
+                    </i>
+
+
+                    {{
+                      isVerifyingPassword
+                        ? 'Vérification en cours...'
+                        : passwordVerified
+                          ? 'Identité vérifiée'
+                          : 'Vérifier et continuer'
+                    }}
+
+                  </button>
+
+                </div>
+
+              </form>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="modal-footer password-modal-footer {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+
+              <div class="security-note">
+
+                <i class="fas fa-lock"></i>
+
+                <span>
+                  Vos informations restent confidentielles.
+                </span>
+
+              </div>
+
+
+              <button
+                type="button"
+                class="btn password-close-btn"
+                data-bs-dismiss="modal"
+                [disabled]="isVerifyingPassword">
+
+                Fermer
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ============================================================= -->
+      <!-- MODAL INFORMATION -->
+      <!-- ============================================================= -->
+
+      <div
+        class="modal fade"
+        id="infoModal"
+        tabindex="-1"
+        aria-labelledby="infoModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+
+          <div class="modal-content modern-modal">
+
+            <div class="modal-header border-0">
+
+              <div class="modal-title-wrapper">
+
+                <div class="modal-icon success-icon" *ngIf="statusInfo">
+
+                  <i class="fas fa-check"></i>
+
+                </div>
+                <div class="modal-icon danger-icon" *ngIf="!statusInfo">
+
+                  <i class="fas fa-remove"></i>
+
+                </div>
+
+                <h5
+                  class="modal-title fw-bold"
+                  id="infoModalLabel">
+
+                  Informations
+
+                </h5>
+
+              </div>
+
+
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Fermer">
+              </button>
+
+            </div>
+
+
+            <div class="modal-body text-center py-4">
+
+              <div class="success-state" *ngIf="statusInfo">
+
+
+                <div class="success-state-icon">
+
+                  <i class="fas fa-check-circle"></i>
+
+                </div>
+
+                <p class="text-success fw-semibold mb-0">
+
+                  <b>Validation effectuée avec succès.</b>
+
+                </p>
+
+              </div>
+
+              <div class="danger-state" *ngIf="!statusInfo">
+
+
+                <div class="danger-state-icon">
+
+                  <i class="fas fa-remove"></i>
+
+                </div>
+
+                <p class="text-danger fw-semibold mb-0">
+
+                  <b>Annulation effectuée avec succès.</b>
+
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <div class="modal-footer border-0">
+
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-bs-dismiss="modal">
+
+                <i class="fas fa-times me-1"></i>
+                Fermer
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="col-xl-2"></div>
+
+  </div>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- MODALE : INFORMATION / SUCCÈS -->
+<!-- ========================================================== -->
+
+<div
+  class="modal fade"
+  id="infoPassageModal"
+  tabindex="-1"
+  aria-labelledby="infoPassageModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <div class="d-flex align-items-center">
+
+          <div class="success-icon me-3">
+            <i class="fa fa-check"></i>
+          </div>
+
+          <h5
+            id="infoPassageModalLabel"
+            class="modal-title fw-semibold mb-0">
+
+            Information
+
+          </h5>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+
+      </div>
+
+
+      <div class="modal-body">
+
+        <!-- MODIFICATION -->
+
+        <div>
+
+          <div class="success-state text-center">
+
+            <div class="success-state-icon mb-3">
+              <i class="fa fa-check-circle"></i>
+            </div>
+
+            <h6 class="fw-semibold mb-2">
+              Date du retrait enregistrée avec succès
+            </h6>
+
+            <p class="text-muted small mb-0">
+              Vous pourrez passer dans l'intervalle de temps indiqué.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="modal-footer justify-content-center">
+
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          data-bs-dismiss="modal">
+
+          <i class="fa fa-check me-1"></i>
+
+          Fermer
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

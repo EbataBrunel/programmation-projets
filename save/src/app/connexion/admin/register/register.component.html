@@ -1,0 +1,261 @@
+<div class="register-page">
+
+  <!-- Décoration gauche -->
+
+  <div class="register-decoration">
+
+<div class="decoration-content">
+
+  <div class="brand-mark">
+    <span class="brand-dot"></span>
+    <span class="brand-dot"></span>
+    <span class="brand-dot"></span>
+  </div>
+
+  <h1>Rejoignez-nous 🚀</h1>
+
+  <p>
+    Créez votre compte et profitez de votre espace
+    personnel en quelques secondes.
+  </p>
+
+  <div class="register-features">
+
+    <div class="feature-item">
+      <div class="feature-icon">
+        <i class="bi bi-shield-check"></i>
+      </div>
+      <div>
+        <strong>Simple et sécurisé</strong>
+        <span>Vos informations restent protégées.</span>
+      </div>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-icon">
+        <i class="bi bi-lightning-charge"></i>
+      </div>
+      <div>
+        <strong>Rapide à configurer</strong>
+        <span>Créez votre compte en quelques étapes.</span>
+      </div>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-icon">
+        <i class="bi bi-person-check"></i>
+      </div>
+      <div>
+        <strong>Accès immédiat</strong>
+        <span>Connectez-vous dès la création du compte.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="decoration-shape register-shape-1"></div>
+  <div class="decoration-shape register-shape-2"></div>
+
+</div>
+
+  </div>
+
+  <!-- Contenu -->
+
+  <div class="register-content">
+
+<div class="register-card">
+
+  <!-- En-tête -->
+  <div class="register-header">
+
+    <div class="register-icon">
+      <i class="fa fa-user-plus"></i>
+    </div>
+
+    <h2>Créer un compte</h2>
+
+    <p>
+      Remplissez les informations ci-dessous pour commencer
+    </p>
+
+  </div>
+
+
+  <!-- Formulaire -->
+  <form #form="ngForm" (ngSubmit)="register(form)">
+
+    <!-- Nom utilisateur + Email -->
+    <div class="register-row">
+
+      <div class="input-group-modern">
+
+        <label for="username">
+          Nom utilisateur
+        </label>
+
+        <div class="input-wrapper">
+
+          <i class="bi bi-person"></i>
+
+          <input
+            id="username"
+            type="text"
+            name="username"
+            [(ngModel)]="registerData.username"
+            placeholder="Votre nom utilisateur"
+            autocomplete="username"
+            required>
+
+        </div>
+
+      </div>
+
+
+      <div class="input-group-modern">
+
+        <label for="email">
+          Adresse email
+        </label>
+
+        <div class="input-wrapper">
+
+          <i class="bi bi-envelope"></i>
+
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="registerData.email"
+            placeholder="exemple@email.com"
+            autocomplete="email"
+            required>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Mot de passe + confirmation -->
+    <div class="register-row">
+
+      <div class="input-group-modern">
+
+        <label for="password">
+          Mot de passe
+        </label>
+
+        <div class="input-wrapper">
+
+          <i class="bi bi-lock"></i>
+
+          <input
+            id="password"
+            type="password"
+            name="password"
+            [(ngModel)]="registerData.password"
+            placeholder="Votre mot de passe"
+            autocomplete="new-password"
+            required>
+
+        </div>
+
+      </div>
+
+
+      <div class="input-group-modern">
+
+        <label for="confirmPassword">
+          Confirmer le mot de passe
+        </label>
+
+        <div class="input-wrapper">
+
+          <i class="bi bi-lock-fill"></i>
+
+          <input
+            id="confirmPassword"
+            type="password"
+            name="confirmPassword"
+            [(ngModel)]="registerData.confirmPassword"
+            placeholder="Confirmez votre mot de passe"
+            autocomplete="new-password"
+            required>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Message erreur -->
+    <div
+      *ngIf="errorMessage"
+      class="register-message register-error">
+
+      <i class="bi bi-exclamation-circle"></i>
+
+      <span>{{ errorMessage }}</span>
+
+    </div>
+
+
+    <!-- Message succès -->
+    <div
+      *ngIf="successMessage"
+      class="register-message register-success">
+
+      <i class="bi bi-check-circle"></i>
+
+      <span>{{ successMessage }}</span>
+
+    </div>
+
+
+    <!-- Bouton -->
+    <button
+      type="submit"
+      class="register-button"
+      [disabled]="form.invalid">
+
+      <span>Créer mon compte</span>
+
+      <i class="bi bi-arrow-right"></i>
+
+    </button>
+
+  </form>
+
+
+  <!-- Connexion -->
+  <div class="login-section">
+
+    <span>Vous avez déjà un compte ?</span>
+
+    <a routerLink="/login">
+      Se connecter
+    </a>
+
+  </div>
+
+
+  <!-- Footer -->
+  <div class="register-footer">
+
+    <span>© 2026 Votre application</span>
+
+    <div>
+      <a href="#">Confidentialité</a>
+      <span>·</span>
+      <a href="#">Conditions</a>
+    </div>
+
+  </div>
+
+</div>
+  </div>
+
+</div>

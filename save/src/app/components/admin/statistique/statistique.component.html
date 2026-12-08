@@ -1,0 +1,278 @@
+<div class="container-fluid px-4">
+
+  <!-- =========================================================
+       EN-TÊTE
+  ========================================================== -->
+  <h2
+    class="mt-4 {{ setting.textColor }}"
+    *ngIf="setting$ | async as setting">
+
+    <span class="page-title-icon">
+      <i class="fa fa-bar-chart"></i>
+    </span>
+
+    Statistiques
+
+  </h2>
+
+  <ol class="breadcrumb mb-4">
+
+    <li class="breadcrumb-item">
+      <a routerLink="/dashboard" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <i class="fa fa-home me-1"></i>
+        Tableau de bord
+      </a>
+    </li>
+
+    <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+      Statistiques
+    </li>
+
+  </ol>
+
+
+  <!-- =========================================================
+       STATISTIQUES
+  ========================================================== -->
+  <div class="card border-0 shadow-sm mb-4">
+
+    <!-- HEADER -->
+    <div class="card-header">
+
+      <div>
+
+        <h5 class="mb-1 fw-semibold">
+          <i class="fa fa-bar-chart me-2"></i>
+          Statistiques
+        </h5>
+
+        <small class="text-muted">
+          Consultez les statistiques et les indicateurs de l'organisation.
+        </small>
+
+      </div>
+
+    </div>
+
+
+    <!-- BODY -->
+    <div class="card-body">
+
+      <div class="row g-4">
+
+        <!-- =====================================================
+             GRAPHIQUE 1
+        ====================================================== -->
+        <div class="col-12 col-xl-6">
+
+          <div class="card statistic-card border-0 shadow-sm h-100">
+
+            <div class="card-header statistic-header border-0">
+
+              <div class="d-flex align-items-center">
+
+                <div class="statistic-icon me-3">
+                  <i class="fa fa-pie-chart"></i>
+                </div>
+
+                <div>
+
+                  <h5 class="mb-1 fw-semibold">
+                    Répartition des utilisateurs
+                  </h5>
+
+                  <small class="text-muted">
+                    Vue globale des utilisateurs enregistrées
+                  </small>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="card-body">
+
+              <div class="chart-container">
+
+                <canvas id="pieChart"></canvas>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- =====================================================
+             GRAPHIQUE 2
+        ====================================================== -->
+        <div class="col-12 col-xl-6">
+
+          <div class="card statistic-card border-0 shadow-sm h-100">
+
+            <div class="card-header statistic-header border-0">
+
+              <div class="d-flex align-items-center">
+
+                <div class="statistic-icon me-3">
+                  <i class="fa fa-pie-chart"></i>
+                </div>
+
+                <div>
+
+                  <h5 class="mb-1 fw-semibold">
+                    Répartition des clients
+                  </h5>
+
+                  <small class="text-muted">
+                    Vue globale des clients enregistrées
+                  </small>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="card-body">
+
+              <div class="chart-container">
+
+                <canvas id="pieChartGenderCustomer"></canvas>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- =====================================================
+             GRAPHIQUE 3
+        ====================================================== -->
+        <div class="col-12 col-xl-6">
+
+          <div class="card statistic-card border-0 shadow-sm h-100">
+
+            <div class="card-header statistic-header border-0">
+
+              <div class="d-flex align-items-center">
+
+                <div class="statistic-icon me-3">
+                  <i class="fa fa-line-chart"></i>
+                </div>
+
+                <div>
+
+                  <h5 class="mb-1 fw-semibold">
+                    Statistiques des cartes clôturées
+                  </h5>
+
+                  <small class="text-muted">
+                    Évolution et suivi des cartes clôturées
+                  </small>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="card-body">
+
+              <div class="chart-container">
+
+                <canvas id="closedCardChart"></canvas>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- =====================================================
+            GRAPHIQUE 4 : STATISTIQUES MENSUELLES DES CARTES
+        ====================================================== -->
+        <div class="col-12" *ngIf="(isSupAdmin$ | async) || (isAdmin$ | async)">
+
+          <div class="card statistic-card border-0 shadow-sm h-100">
+
+            <div class="card-header statistic-header border-0">
+
+              <div class="d-flex flex-wrap justify-content-between
+                          align-items-center gap-3">
+
+                <div class="d-flex align-items-center">
+
+                  <div class="statistic-icon me-3">
+                    <i class="fa fa-line-chart"></i>
+                  </div>
+
+                  <div>
+                    <h5 class="mb-1 fw-semibold">
+                      Évolution mensuelle des montants
+                    </h5>
+
+                    <small class="text-muted">
+                      Comparaison des montants totaux et des retraits
+                    </small>
+                  </div>
+
+                </div>
+
+                <!-- Sélection de l'année -->
+                <div class="d-flex align-items-center gap-2">
+
+                  <label for="statisticsYear"
+                        class="form-label mb-0 fw-semibold">
+                    Année :
+                  </label>
+
+                  <select
+                    id="statisticsYear"
+                    class="form-select"
+                    style="width: 130px"
+                    [value]="selectedYear"
+                    (change)="onYearChange($event)">
+
+                    <option *ngFor="let year of years"
+                            [value]="year">
+                      {{ year }}
+                    </option>
+
+                  </select>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="card-body">
+
+              <div class="chart-container">
+                <canvas id="monthlyChart"></canvas>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

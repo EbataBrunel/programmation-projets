@@ -1,0 +1,1553 @@
+/* ============================================================= */
+/* DASHBOARD */
+/* ============================================================= */
+
+.dashboard-page {
+  padding-bottom: 30px;
+}
+
+
+/* ============================================================= */
+/* HEADER */
+/* ============================================================= */
+
+.page-header h1 {
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+}
+
+.page-header .breadcrumb {
+  font-size: 0.88rem;
+}
+
+.page-header .breadcrumb-item a {
+  text-decoration: none;
+}
+
+
+/* ============================================================= */
+/* MAIN CARD */
+/* ============================================================= */
+
+.dashboard-main-card {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.dashboard-card-header {
+  padding: 1.35rem 1.5rem;
+  border-bottom: 1px solid #f0f1f3 !important;
+}
+
+.dashboard-card-body {
+  padding: 1.5rem;
+}
+
+.section-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #f1f3f5;
+  color: #495057;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.dashboard-date {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  color: #495057;
+}
+
+
+/* ================================
+   MODAL ALERTE RETRAIT
+================================ */
+
+.withdrawal-modal {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+/* Icône */
+.withdrawal-icon {
+  width: 65px;
+  height: 65px;
+  margin: auto;
+  border-radius: 50%;
+  background: #fff1f1;
+  color: #dc3545;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 26px;
+
+  animation: bellAttention 1.5s ease-in-out infinite;
+}
+
+/* Petite animation de cloche */
+@keyframes bellAttention {
+
+  0% {
+    transform: rotate(0deg);
+  }
+
+  10% {
+    transform: rotate(-12deg);
+  }
+
+  20% {
+    transform: rotate(12deg);
+  }
+
+  30% {
+    transform: rotate(-8deg);
+  }
+
+  40% {
+    transform: rotate(8deg);
+  }
+
+  50% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Bouton */
+.withdrawal-modal .btn-danger {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+
+.withdrawal-reminder {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 1050;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 280px;
+  padding: 14px 16px;
+
+  background: #fff;
+  border-radius: 14px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+  border-left: 4px solid #dc3545;
+
+  cursor: pointer;
+
+  animation: reminderIn 0.5s ease-out;
+}
+
+.reminder-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #fff1f1;
+  color: #dc3545;
+
+  flex-shrink: 0;
+
+  animation: reminderBell 2s ease-in-out infinite;
+}
+
+.reminder-content {
+  flex: 1;
+}
+
+.reminder-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #212529;
+}
+
+.reminder-text {
+  font-size: 13px;
+  color: #6c757d;
+  margin-top: 2px;
+}
+
+.reminder-arrow {
+  color: #6c757d;
+  transition: transform 0.2s ease;
+}
+
+.withdrawal-reminder:hover .reminder-arrow {
+  transform: translateX(4px);
+}
+
+/* Apparition */
+@keyframes reminderIn {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Petite animation de la cloche */
+@keyframes reminderBell {
+
+  0%, 70%, 100% {
+    transform: rotate(0);
+  }
+
+  75% {
+    transform: rotate(-10deg);
+  }
+
+  80% {
+    transform: rotate(10deg);
+  }
+
+  85% {
+    transform: rotate(-7deg);
+  }
+
+  90% {
+    transform: rotate(7deg);
+  }
+
+  95% {
+    transform: rotate(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+
+  .withdrawal-reminder {
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    min-width: auto;
+  }
+
+}
+
+/* ============================================================= */
+/* SERVICE CARDS */
+/* ============================================================= */
+
+.dashboard-service-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  min-height: 225px;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+/* cartes */
+
+.cards-service {
+  background: linear-gradient(135deg, #343a40, #495057);
+}
+
+
+/* messages */
+
+.messages-service {
+  background: linear-gradient(135deg, #212529, #343a40);
+}
+
+
+/* règlements */
+
+.regulations-service {
+  background: linear-gradient(135deg, #8a6d1d, #b38b2e);
+}
+
+/* prêt */
+
+.loans-service {
+  background: linear-gradient(135deg, #33542c, #514322);
+}
+
+.service-card-body {
+  padding: 24px;
+}
+
+.service-card-top {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.service-icon {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 23px;
+}
+
+.service-card-title h5 {
+  font-weight: 700;
+}
+
+.service-card-title small {
+  opacity: 0.75;
+}
+
+.service-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  margin: 20px 0;
+}
+
+.service-stat-label {
+  font-size: 0.78rem;
+  opacity: 0.7;
+  margin-bottom: 5px;
+}
+
+.service-stat-value {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.unread-count {
+  color: #8ee5a4;
+  font-size: 1.3rem;
+}
+
+.service-card-footer {
+  padding: 14px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.service-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.service-card-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+
+/* ============================================================= */
+/* MODALS */
+/* ============================================================= */
+
+.modern-modal {
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+}
+
+.modal-header {
+  padding: 1rem 1.25rem;
+}
+
+.modal-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  padding: 0.85rem 1.25rem;
+  background: #fff;
+}
+
+.btn-close {
+  box-shadow: none !important;
+}
+
+
+/* ============================================================= */
+/* SUMMARY CARD */
+/* ============================================================= */
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  border-radius: 13px;
+  background: #fff;
+  border: 1px solid #edf0f2;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.summary-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 11px;
+  background: #f1f3f5;
+  color: #495057;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary-label {
+  display: block;
+  color: #6c757d;
+  font-size: 0.8rem;
+  margin-bottom: 3px;
+}
+
+.summary-value {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #212529;
+}
+
+
+/* ============================================================= */
+/* TABLE */
+/* ============================================================= */
+
+.table {
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background: #f8f9fa;
+  color: #495057;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.table tbody td,
+.table tbody th {
+  font-size: 0.88rem;
+  padding: 12px 10px;
+}
+
+.table-hover tbody tr:hover {
+  background: #f8f9fa;
+}
+
+
+/* ============================================================= */
+/* INFO ITEMS */
+/* ============================================================= */
+
+.info-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.info-item:last-child {
+  border-bottom: 0;
+}
+
+.info-label {
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+
+.info-value {
+  text-align: right;
+  color: #212529;
+  font-size: 0.9rem;
+}
+
+
+/* ============================================================= */
+/* DEPOTS */
+/* ============================================================= */
+
+.amount-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.amount-summary-label {
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+
+.amount-summary strong {
+  font-size: 1.4rem;
+  color: #212529;
+}
+
+
+/* ============================================================= */
+/* REGLEMENTATIONS */
+/* ============================================================= */
+
+.regulation-card {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.regulation-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f3f5;
+  color: #495057;
+  font-size: 18px;
+}
+
+.description-box {
+  padding: 15px;
+  border-radius: 11px;
+  background: #f8f9fa;
+  border: 1px solid #edf0f2;
+}
+
+.description-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #343a40;
+  margin-bottom: 8px;
+}
+
+.description-text {
+  color: #6c757d;
+  line-height: 1.6;
+}
+
+.date-item {
+  display: flex;
+  align-items: center;
+  color: #6c757d;
+  font-size: 0.82rem;
+}
+
+.date-item strong {
+  color: #343a40;
+  margin-left: 3px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-state-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto;
+  border-radius: 18px;
+  background: #f1f3f5;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+}
+
+
+/* ============================================================= */
+/* WITHDRAWAL MODAL */
+/* ============================================================= */
+
+.withdrawal-modal {
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.withdrawal-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+}
+
+.modal-header-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.modal-header-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.withdrawal-modal-header .modal-title {
+  font-weight: 700;
+}
+
+.withdrawal-modal-header small {
+  opacity: 0.7;
+}
+
+.withdrawal-modal-body {
+  background: #f7f8fa;
+  padding: 20px;
+}
+
+.validation-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #fffaf0;
+  border: 1px solid #ffe08a;
+  margin-bottom: 20px;
+}
+
+.validation-intro-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 10px;
+  background: #fff0c2;
+  color: #856404;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.validation-intro strong {
+  display: block;
+  color: #5f4b08;
+  margin-bottom: 4px;
+}
+
+.validation-intro p {
+  margin: 0;
+  color: #6c5c32;
+  font-size: 0.85rem;
+}
+
+
+/* ============================================================= */
+/* WITHDRAWAL CARD */
+/* ============================================================= */
+
+.withdrawal-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+}
+
+.withdrawal-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.card-number {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-number-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #f1f3f5;
+  color: #495057;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-number span {
+  display: block;
+  color: #6c757d;
+  font-size: 0.75rem;
+}
+
+.card-number strong {
+  display: block;
+  margin-top: 2px;
+}
+
+.status-badge {
+  padding: 7px 12px;
+  border-radius: 30px;
+  background: #fff3cd;
+  color: #856404;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.withdrawal-divider {
+  height: 1px;
+  background: #edf0f2;
+  margin: 17px 0;
+}
+
+.withdrawal-amount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.withdrawal-label {
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+
+.withdrawal-amount strong {
+  font-size: 1.35rem;
+  color: #212529;
+}
+
+
+/* ============================================================= */
+/* WARNING */
+/* ============================================================= */
+
+.warning-box {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  margin-top: 17px;
+  border-radius: 11px;
+  background: #fff8e6;
+  border: 1px solid #ffe08a;
+}
+
+.warning-box-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 9px;
+  background: #ffefb5;
+  color: #856404;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.warning-box-content strong {
+  display: block;
+  color: #5f4b08;
+  margin-bottom: 4px;
+}
+
+.warning-box-content p {
+  margin: 0;
+  color: #6c5c32;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.irreversible {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+  color: #6c757d;
+  font-size: 0.8rem;
+}
+
+.irreversible i {
+  margin-top: 2px;
+  color: #6c757d;
+}
+
+.withdrawal-card-action {
+  margin-top: 18px;
+  text-align: right;
+}
+
+.validate-withdrawal-btn {
+  border-radius: 9px;
+  font-weight: 600;
+  padding: 9px 16px;
+}
+
+
+/* ============================================================= */
+/* PASSWORD MODAL */
+/* ============================================================= */
+
+.password-modal {
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.password-modal-header {
+  padding: 16px;
+}
+
+.password-header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.password-header-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-modal-body {
+  padding: 20px;
+  background: #f8f9fa;
+}
+
+.withdrawal-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+}
+
+.withdrawal-summary-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #f1f3f5;
+  color: #495057;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.withdrawal-summary-content span {
+  display: block;
+  color: #6c757d;
+  font-size: 0.76rem;
+}
+
+.withdrawal-summary-content strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 1.15rem;
+}
+
+.password-introduction {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 17px 0;
+  color: #6c757d;
+  font-size: 0.84rem;
+}
+
+.password-introduction i {
+  margin-top: 3px;
+}
+
+.password-introduction p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.password-field {
+  margin-bottom: 15px;
+}
+
+.password-input-wrapper {
+  position: relative;
+}
+
+.password-input-wrapper .form-control {
+  padding-right: 45px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #6c757d;
+  cursor: pointer;
+  width: 35px;
+  height: 35px;
+}
+
+.password-toggle:hover {
+  color: #343a40;
+}
+
+.password-validation-error {
+  color: #dc3545;
+  font-size: 0.78rem;
+  margin-top: 6px;
+}
+
+.password-validation-error i {
+  margin-right: 4px;
+}
+
+.password-message {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.password-message .message-icon {
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-message strong {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.password-message p {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+}
+
+.password-message-error {
+  background: #fff0f1;
+  border: 1px solid #f5c2c7;
+  color: #842029;
+}
+
+.password-message-success {
+  background: #edf8f0;
+  border: 1px solid #badbcc;
+  color: #146c43;
+}
+
+.password-action {
+  margin-top: 18px;
+}
+
+.verify-password-btn {
+  width: 100%;
+  padding: 10px 15px;
+  border-radius: 9px;
+  background: #343a40;
+  color: #fff;
+  font-weight: 600;
+  border: 0;
+}
+
+.verify-password-btn:hover {
+  background: #212529;
+  color: #fff;
+}
+
+.verify-password-btn:disabled {
+  opacity: 0.65;
+}
+
+.password-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.security-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6c757d;
+  font-size: 0.75rem;
+}
+
+.password-close-btn {
+  background: #f1f3f5;
+  border: 0;
+  color: #495057;
+}
+
+
+/* ============================================================= */
+/* SUCCESS AND DANGER */
+/* ============================================================= */
+
+.success-icon {
+  background: #e8f5ed;
+  color: #198754;
+}
+
+.success-state-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #e8f5ed;
+  color: #198754;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+}
+
+.danger-icon {
+  background: #e8f5ed;
+  color: #901717;
+}
+
+.danger-state-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #e8f5ed;
+  color: #721015;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+}
+
+
+/* ============================================================= */
+/* RESPONSIVE */
+/* ============================================================= */
+
+@media (max-width: 991.98px) {
+
+  .dashboard-card-body {
+    padding: 1.2rem;
+  }
+
+  .dashboard-card-header {
+    padding: 1.2rem;
+  }
+
+  .dashboard-service-card {
+    min-height: 215px;
+  }
+
+}
+
+
+@media (max-width: 767.98px) {
+
+  .page-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .dashboard-date {
+    width: 100%;
+  }
+
+  .withdrawal-alert {
+    align-items: flex-start;
+  }
+
+  .withdrawal-alert-content {
+    display: block;
+  }
+
+  .withdrawal-alert-action {
+    display: inline-block;
+    margin: 8px 0 0;
+  }
+
+  .service-card-body {
+    padding: 20px;
+  }
+
+  .service-card-footer {
+    padding: 13px 20px;
+  }
+
+  .modal-body {
+    padding: 1rem;
+  }
+
+  .info-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .info-value {
+    text-align: left;
+  }
+
+  .withdrawal-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .withdrawal-amount {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .withdrawal-card-action {
+    text-align: left;
+  }
+
+  .validate-withdrawal-btn {
+    width: 100%;
+  }
+
+  .password-modal-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
+
+
+@media (max-width: 575.98px) {
+
+  .dashboard-page {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .dashboard-card-body {
+    padding: 1rem;
+  }
+
+  .dashboard-card-header {
+    padding: 1rem;
+  }
+
+  .service-card-top {
+    align-items: flex-start;
+  }
+
+  .service-icon {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+  }
+
+  .service-card-title h5 {
+    font-size: 1rem;
+  }
+
+  .service-stat-value {
+    font-size: 0.9rem;
+  }
+
+  .modal-title-wrapper {
+    max-width: calc(100% - 40px);
+  }
+
+  .modal-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .modal-title {
+    font-size: 0.95rem;
+  }
+
+  .table {
+    min-width: 650px;
+  }
+
+}
+
+
+
+
+/* ========================================================= */
+/* SÉLECTION DES CARTES / DATE DE RETRAIT */
+/* ========================================================= */
+
+.withdrawal-selection-section,
+.withdrawal-schedule-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px;
+  margin-top: 24px;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.section-title-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f3f5;
+  color: #212529;
+  font-size: 18px;
+}
+
+.section-title h5 {
+  font-weight: 700;
+  color: #212529;
+}
+
+
+/* ========================================================= */
+/* CARTE À SÉLECTIONNER */
+/* ========================================================= */
+
+.card-selection-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-selection-item {
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+
+.card-selection-item:hover {
+  border-color: #adb5bd;
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.card-selection-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.card-selection-label .form-check-input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.card-selection-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #212529;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-selection-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-selection-title {
+  font-weight: 700;
+  color: #212529;
+}
+
+.card-selection-subtitle {
+  font-size: 12px;
+  color: #6c757d;
+}
+
+
+/* ========================================================= */
+/* CHARGEMENT DES HORAIRES */
+/* ========================================================= */
+
+.schedule-loading {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6c757d;
+  font-size: 14px;
+}
+
+
+/* ========================================================= */
+/* LISTE DES HORAIRES */
+/* ========================================================= */
+
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.schedule-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 17px;
+  border: 1px solid #e9ecef;
+  border-radius: 13px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.schedule-option:hover {
+  border-color: #adb5bd;
+  background: #f8f9fa;
+}
+
+.schedule-option.selected {
+  border-color: #212529;
+  background: #f8f9fa;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.schedule-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.schedule-radio {
+  width: 21px;
+  height: 21px;
+  min-width: 21px;
+  border: 2px solid #adb5bd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.schedule-option.selected .schedule-radio {
+  border-color: #212529;
+}
+
+.schedule-radio span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.schedule-option.selected .schedule-radio span {
+  background: #212529;
+}
+
+.schedule-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.schedule-date {
+  font-weight: 700;
+  color: #212529;
+}
+
+.schedule-time {
+  font-size: 13px;
+  color: #6c757d;
+}
+
+.schedule-check {
+  color: #198754;
+  font-size: 18px;
+}
+
+
+/* ========================================================= */
+/* TOTAL À RETIRER */
+/* ========================================================= */
+
+.withdrawal-total {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 13px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+}
+
+.withdrawal-total-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #212529;
+  color: #fff;
+}
+
+.withdrawal-total-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.withdrawal-total-content span {
+  font-size: 12px;
+  color: #6c757d;
+}
+
+.withdrawal-total-content strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: #212529;
+}
+
+
+/* ========================================================= */
+/* BOUTON CONFIRMER */
+/* ========================================================= */
+
+.withdrawal-confirm-btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 18px;
+  border-radius: 11px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.withdrawal-confirm-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+}
+
+.withdrawal-confirm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+/* ========================================================= */
+/* RESPONSIVE */
+/* ========================================================= */
+
+@media (max-width: 576px) {
+
+  .withdrawal-selection-section,
+  .withdrawal-schedule-section {
+    padding: 16px;
+    border-radius: 13px;
+  }
+
+  .section-title-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .schedule-option {
+    padding: 13px;
+  }
+
+  .schedule-date {
+    font-size: 14px;
+  }
+
+  .schedule-time {
+    font-size: 12px;
+  }
+
+}

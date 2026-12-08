@@ -1,0 +1,1710 @@
+<div class="container-fluid px-4">
+
+  <!-- ========================================================= -->
+  <!-- PAGE HEADER -->
+  <!-- ========================================================= -->
+
+  <div
+    class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3 mt-4 mb-4">
+
+    <div *ngIf="setting$ | async as setting">
+      <h2 class="page-title {{ setting.textColor }}">
+        <span class="page-title-icon">
+          <i class="fas fa-money-bill-wave"></i>
+        </span>
+       Rémunérations
+      </h2>
+
+      <p class="page-subtitle mb-0 {{ setting.textColor}}">
+        Gestion, suivi et statistiques des mois impayés
+      </p>
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- BREADCRUMB -->
+  <!-- ========================================================= -->
+
+  <ol class="breadcrumb mb-4">
+
+    <li class="breadcrumb-item">
+      <a routerLink="/dashboard" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <i class="fa fa-home me-1"></i>
+        Tableau de bord
+      </a>
+    </li>
+
+    <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+      <i class="fas fa-money-bill-wave me-1"></i>
+      Mois non rémunéré
+    </li>
+
+  </ol>
+
+
+  <!-- ========================================================= -->
+  <!-- STATISTICS BUTTON -->
+  <!-- ========================================================= -->
+
+  <div class="card page-action-card border-0 shadow-sm mb-4">
+
+    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+      <div class="d-flex align-items-center gap-3">
+
+        <div class="action-icon action-icon-dark">
+          <i class="fa fa-bar-chart"></i>
+        </div>
+
+        <div>
+          <h6 class="mb-1 fw-bold">
+            Statistiques
+          </h6>
+
+          <small class="text-muted">
+            Consultez les données et l'évolution des mois non rémunéré.
+          </small>
+        </div>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="btn btn-dark btn-sm px-3"
+        (click)="openStatModal()">
+
+        <i class="fa fa-pie-chart me-2"></i>
+        Statistiques
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- CARD MANAGEMENT -->
+  <!-- ========================================================= -->
+
+  <div class="card border-0 shadow-sm mb-4">
+
+    <!-- HEADER -->
+    <div class="card-header bg-transparent border-0 p-4">
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+        <div class="d-flex align-items-center gap-3">
+
+          <div class="section-icon">
+            <i class="fa fa-credit-card"></i>
+          </div>
+
+          <div>
+
+            <h4 class="mb-1 fw-bold">
+              Gestion des mois non rémunéré
+            </h4>
+
+            <p class="text-muted mb-0 small">
+              Gérez les mois non rémunéré des administrateurs.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- ADD BUTTON -->
+
+        <button
+          type="button"
+          class="btn btn-primary btn-sm px-3"
+          data-bs-toggle="modal"
+          data-bs-target="#addPaymentModal"
+          (click)="openAddModal()">
+
+          <i class="fa fa-plus-circle me-2"></i>
+          Ajouter un mois non rémunéré
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- BODY -->
+
+    <div class="card-body px-4 pb-4">
+
+      <div class="table-card">
+
+        <div class="table-responsive">
+
+          <table
+            id="datatablesSimple"
+            class="table table-hover align-middle mb-0">
+
+            <thead>
+
+              <tr>
+
+                <th>
+                  <i class="fa fa-users me-1"></i>
+                  UTILISTEUR
+                </th>
+
+                <th>
+                  <i class="fa fa-database me-1"></i>
+                  NB MOIS NON-REMUNERES
+                </th>
+
+                <th class="text-center">
+                  <i class="fa fa-cogs me-1"></i>
+                  ACTION
+                </th>
+
+              </tr>
+
+            </thead>
+
+            <tbody></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- CARD LIST MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="unpaidsModal"
+    tabindex="-1"
+    aria-labelledby="cardsModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-credit-card"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="cardsModalLabel">
+
+                Liste des mois non rémunéré
+
+              </h4>
+
+              <small class="modal-header-subtitle">
+                Mois non rémunéré associées à l'utilisateur sélectionné
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <!-- CUSTOMER SUMMARY -->
+
+          <div class="customer-summary-card mb-4">
+
+            <div class="customer-summary-icon">
+              <i class="fa fa-user"></i>
+            </div>
+
+            <div class="customer-summary-content">
+
+              <span class="summary-label">
+                Utilisateur
+              </span>
+
+              <h5 class="mb-1 fw-bold">
+                {{ userName }}
+              </h5>
+
+              <small class="text-muted">
+                <i class="fa fa-credit-card me-1"></i>
+                Liste des mois non rémunéré enregistrées
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <!-- TABLE -->
+
+          <div class="table-card">
+
+            <div class="table-responsive">
+
+              <table
+                id="unpaidsTable"
+                class="table table-hover align-middle mb-0">
+
+                <thead>
+
+                  <tr>
+
+                    <th class="text-center">
+                      <i class="fas fa-calendar me-1"></i>
+                     MOIS
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fa fa-cog me-1"></i>
+                      RAISON
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fa fa-user me-1"></i>
+                      UTILISATEUR
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fa fa-calendar me-1"></i>
+                      DATE
+                    </th>
+                    <th class="text-center">
+                      <i class="fa fa-cogs me-1"></i>
+                      ACTIONS
+                    </th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody></tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-light border btn-sm px-3"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- ADD CARD MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="addUnpaidMonthModal"
+    tabindex="-1"
+    aria-labelledby="addContractModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-plus"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="addCardModalLabel">
+
+                Ajouter un mois non rémunéré
+              </h4>
+
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Associez un nouveau mois non rémunéré à un utilisateur
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <form
+            #f="ngForm"
+            (ngSubmit)="addUnpaidMonth(f)"
+            novalidate>
+
+            <!-- USER -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="customerId"
+                class="form-label-modern">
+
+                <i class="fa fa-user"></i>
+                Utilisateur
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-user input-icon"></i>
+
+                <select
+                  id="userId"
+                  name="userId"
+                  (change)="onContractChange($event)"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="unpaidMonth.userId"
+                  #userModel="ngModel"
+                  required
+                  [class.is-invalid]="
+                    userModel.invalid &&
+                    userModel.touched
+                  ">
+
+                  <option
+                    [ngValue]="0"
+                    disabled>
+
+                    -- Sélectionnez un utilisateur --
+
+                  </option>
+
+                  <option
+                    *ngFor="let user of users"
+                    [value]="user.id">
+
+                    {{ user.userProfile.lastName| uppercase }}
+                    {{ user.userProfile.firstName | titlecase }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  userModel.invalid &&
+                  userModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="userModel.hasError('required')">
+                  L'utilisateur est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- CONTRACT -->
+
+            <div class="form-group-modern mb-4" *ngIf="userId">
+
+              <label
+                for="customerId"
+                class="form-label-modern">
+
+                <i class="fa fa-calculator"></i>
+                Contrat
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-calculator input-icon"></i>
+
+                <select
+                  [value]="contractPublicId"
+                  id="contractPublicId"
+                  name="contractPublicId"
+                  (change)="onUnpaidMonthChange($event)"
+                  class="form-control form-control-modern input-with-icon"
+                  required>
+
+                  <option
+                    value="null"
+                    selected
+                    disabled>
+
+                    -- Sélectionnez un contrat --
+
+                  </option>
+
+                  <option
+                    *ngFor="let contract of contracts"
+                    [value]="contract.publicId">
+
+                    {{ contract.startDate | date:'dd/MM/yyyy' }} - {{ contract.endDate | date:'dd/MM/yyyy' }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+            </div>
+
+            <!-- MONTH -->
+
+            <div class="form-group-modern mb-4" *ngIf="userId && contractPublicId">
+
+              <label
+                for="month"
+                class="form-label-modern">
+
+                <i class="fa fa-calendar"></i>
+                Mois
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+                <i class="fa fa-calendar input-icon"></i>
+
+                <select
+                  id="month"
+                  name="month"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="unpaidMonth.month"
+                  #monthModel="ngModel"
+                  required
+                  [class.is-invalid]="
+                    monthModel.invalid &&
+                    monthModel.touched
+                  ">
+
+                  <option
+                    [ngValue]="null"
+                    disabled
+                    required>
+
+                    -- Sélectionnez un mois --
+
+                  </option>
+
+                  <option
+                    *ngFor="let month of yearMonths"
+                    [value]="month">
+
+                    {{ month }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  monthModel.invalid &&
+                  monthModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="monthModel.hasError('required')">
+                  Le mois est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+            <!-- REASON -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="raison"
+                class="form-label-modern">
+
+                <i class="fa fa-pencil"></i>
+                Raison
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-pencil input-icon"></i>
+
+                <textarea
+                  id="endDate"
+                  name="raison"
+                  rows="5"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="unpaidMonth.reason"
+                  #reasonModel="ngModel"
+                  [class.is-invalid]="
+                  reasonModel.invalid &&
+                  reasonModel.touched
+                  "
+                  required ></textarea>
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  reasonModel.invalid &&
+                  reasonModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="reasonModel.hasError('required')">
+                  La raison est obligatoire.
+                </span>
+
+              </div>
+
+              <div
+                *ngIf="errorMessage"
+                class="form-error-message">
+
+                <i class="fa fa-exclamation-triangle me-2"></i>
+
+                {{ errorMessage }}
+
+              </div>
+
+            </div>
+
+            <!-- INFO -->
+
+            <div class="form-info-box">
+
+              <i class="fa fa-info-circle"></i>
+
+              <span>
+                Vérifiez les informations avant d'enregistrer
+                le paiement.
+              </span>
+
+            </div>
+
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                type="button"
+                class="btn btn-light border btn-sm px-3"
+                data-bs-dismiss="modal">
+
+                <i class="fa fa-times me-1"></i>
+                Annuler
+
+              </button>
+
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-sm px-3"
+                [disabled]="f.invalid">
+
+                <i class="fa fa-check me-2"></i>
+                Enregistrer
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- STATISTICS MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="statModal"
+    tabindex="-1"
+    aria-labelledby="statModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-bar-chart"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="statModalLabel">
+
+                Statistiques
+
+              </h4>
+
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Analyse des contrats par période
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+
+          <!-- =================================================== -->
+          <!-- CARDS STATISTICS -->
+          <!-- =================================================== -->
+
+          <div class="cards-statistics-container">
+
+            <!-- HEADER -->
+
+            <div class="statistics-header">
+
+              <div class="statistics-title">
+
+                <div class="statistics-title-icon">
+                  <i class="fa fa-bar-chart"></i>
+                </div>
+
+                <div>
+
+                  <h3>
+                    Statistiques des non rémunérés
+                  </h3>
+
+                  <p>
+                    Consultez les mois non rémunérés.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- FILTER -->
+
+            <div class="statistics-filter-card">
+
+              <div class="filter-header">
+
+                <div class="filter-header-icon">
+                  <i class="fa fa-filter"></i>
+                </div>
+
+                <div>
+
+                  <strong>
+                    Filtrer les résultats
+                  </strong>
+
+                  <span>
+                    Sélectionnez une période pour afficher les mois non rémunérés.
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <div class="row g-4">
+
+                <!-- YEAR -->
+
+                <div class="col-md-6">
+
+                  <label class="statistics-form-label">
+
+                    <i class="fa fa-calendar"></i>
+                    Mois de l'année
+
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="statistics-select-wrapper">
+
+                    <i class="fa fa-calendar statistics-select-icon"></i>
+
+                    <select
+                      class="form-control statistics-select"
+                      (change)="onMonthChange($event)"
+                      required>
+
+                      <option
+                        value=""
+                        selected>
+
+                        -- Sélectionnez un mois --
+
+                      </option>
+
+                      <option
+                        *ngFor="let mc of monthsCount"
+                        [value]="mc.month">
+
+                        {{ mc.month }}
+
+                        ({{ mc.count }}
+                        non-rémunéré{{ mc.count > 1 ? 's' : '' }})
+                      </option>
+
+                    </select>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- RESULTS -->
+
+            <div
+              *ngIf="month"
+              class="statistics-results">
+
+              <!-- RESULT HEADER -->
+
+              <div class="results-header">
+
+                <div class="results-title">
+
+                  <div class="results-title-icon">
+                    <i class="fa fa-list-alt"></i>
+                  </div>
+
+                  <div>
+
+                    <h4 *ngIf="month">
+                      Liste des utilisateurs non rémunérés du mois de  {{ month }}
+                    </h4>
+
+                    <span>
+                      Détail des mois non rémunérés enregistrées pour la période sélectionnée.
+                    </span>
+
+                  </div>
+
+                </div>
+
+
+                <div class="results-count">
+
+                  <i class="fas fa-money-bill-wave"></i>
+
+                  <strong>
+                    {{ unpaidMonthsStat?.length || 0 }}
+                  </strong>
+
+                  <span>
+                    contrat{{ (unpaidMonthsStat?.length || 0) > 1 ? 's' : '' }}
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <!-- TABLE -->
+
+              <div class="statistics-table-wrapper">
+
+                <div class="table-responsive">
+
+                  <table id="statTable" class="table statistics-table">
+
+                    <thead>
+
+                      <tr>
+                        <th>
+                          <i class="fa fa-user"></i>
+                          UTILISATEUR
+                        </th>
+
+                        <th>
+                          <i class="fa fa-calendar"></i>
+                          MOIS
+                        </th>
+
+                         <th>
+                          <i class="fa fa-pencil"></i>
+                          RAISON
+                        </th>
+
+                        <th>
+                          <i class="fa fa-calendar"></i>
+                          DATE
+                        </th>
+
+                      </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                      <tr *ngFor="let unpaid of unpaidMonthsStat">
+
+                        <td>
+                          <span class="amount-cell">
+                            {{ unpaid.userLastName|titlecase }} {{ unpaid.userFirstName|titlecase }}
+                          </span>
+
+                        </td>
+
+                        <!-- AMOUNT -->
+
+                        <td>
+                          <span class="amount-cell">
+                            <i class="fa fa-calendar"></i>
+
+                            {{ unpaid.month| date:'dd/MM/yyyy' }}
+                          </span>
+
+                        </td>
+
+
+                        <td>
+
+                          <div class="date-cell">
+
+                            {{ unpaid.reason }}
+
+                          </div>
+
+                        </td>
+
+                         <td>
+
+                          <div class="date-cell">
+
+                            {{unpaid.createdAt| date:'dd/MM/yyyy' }}
+
+                          </div>
+
+                        </td>
+
+                      </tr>
+
+
+                      <tr
+                        *ngIf="
+                          !unpaidMonthsStat ||
+                          unpaidMonthsStat.length === 0
+                        ">
+
+                        <td
+                          colspan="6"
+                          class="empty-results">
+
+                          <div class="empty-results-content">
+
+                            <div class="empty-results-icon">
+                              <i class="fa fa-inbox"></i>
+                            </div>
+
+                            <strong>
+                              Aucun paiement trouvé
+                            </strong>
+
+                            <span>
+                              Aucun contrat ne correspond à la période sélectionnée.
+                            </span>
+
+                          </div>
+
+                        </td>
+
+                      </tr>
+
+                    </tbody>
+
+                  </table>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-light border btn-sm px-3"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ========================================================= -->
+  <!-- EDIT CARD MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="updateUnpaidMonthModal"
+    tabindex="-1"
+    aria-labelledby="updateContractModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-plus"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="updateContractModalLabel">
+
+                Modifier un mois non rémunéré
+              </h4>
+
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Modifier les informations du mois non rémunéré
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <form
+            #f="ngForm"
+            (ngSubmit)="updUnpaidMonth(f)"
+            novalidate>
+
+            <!-- USER -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="customerId"
+                class="form-label-modern">
+
+                <i class="fa fa-user"></i>
+                Utilisateur
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-user input-icon"></i>
+
+                <select
+                  id="userId"
+                  name="userId"
+                  (change)="onContractChange($event)"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="unpaidMonth.userId"
+                  #userModel="ngModel"
+                  required
+                  [class.is-invalid]="
+                    userModel.invalid &&
+                    userModel.touched
+                  ">
+
+                  <option
+                    [ngValue]="0"
+                    disabled>
+
+                    -- Sélectionnez un utilisateur --
+
+                  </option>
+
+                  <option
+                    *ngFor="let user of users"
+                    [value]="user.id">
+
+                    {{ user.userProfile.lastName| uppercase }}
+                    {{ user.userProfile.firstName | titlecase }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  userModel.invalid &&
+                  userModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="userModel.hasError('required')">
+                  L'utilisateur est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- CONTRACT -->
+
+            <div class="form-group-modern mb-4" *ngIf="unpaidMonth.userId">
+
+              <label
+                for="contratPublicId"
+                class="form-label-modern">
+
+                <i class="fa fa-calculator"></i>
+                Contrat
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-calculator input-icon"></i>
+
+                <select
+                  [value]="contractPublicId"
+                  id="contractPublicId"
+                  name="contractPublicId"
+                  (change)="onUnpaidMonthChange($event)"
+                  class="form-control form-control-modern input-with-icon"
+                  required>
+
+                  <option
+                    value="null"
+                    selected
+                    disabled>
+
+                    -- Sélectionnez un contrat --
+
+                  </option>
+
+                  <option
+                    *ngFor="let contract of contracts"
+                    [value]="contract.publicId">
+
+                    {{ contract.startDate | date:'dd/MM/yyyy' }} - {{ contract.endDate | date:'dd/MM/yyyy' }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+            </div>
+
+            <!-- MONTH -->
+
+            <div class="form-group-modern mb-4" *ngIf="unpaidMonth.userId && contractPublicId">
+
+              <label
+                for="customerId"
+                class="form-label-modern">
+
+                <i class="fa fa-calendar"></i>
+                Mois
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+                <i class="fa fa-calendar input-icon"></i>
+
+                <select
+                  id="month"
+                  name="month"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="unpaidMonth.month"
+                  #monthModel="ngModel"
+                  required
+                  [class.is-invalid]="
+                    monthModel.invalid &&
+                    monthModel.touched
+                  ">
+
+                  <option
+                    [ngValue]="null"
+                    disabled
+                    required>
+
+                    -- Sélectionnez un mois --
+
+                  </option>
+
+                  <option
+                    *ngFor="let month of yearMonths"
+                    [value]="month">
+
+                    {{ month }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  monthModel.invalid &&
+                  monthModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="monthModel.hasError('required')">
+                  Le mois est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+            <!-- REASON -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="raison"
+                class="form-label-modern">
+
+                <i class="fa fa-pencil"></i>
+                Raison
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-pencil input-icon"></i>
+
+                <textarea
+                  id="endDate"
+                  name="raison"
+                  rows="5"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="unpaidMonth.reason"
+                  #reasonModel="ngModel"
+                  [class.is-invalid]="
+                  reasonModel.invalid &&
+                  reasonModel.touched
+                  "
+                  required ></textarea>
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  reasonModel.invalid &&
+                  reasonModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="reasonModel.hasError('required')">
+                  La raison est obligatoire.
+                </span>
+
+              </div>
+
+              <div
+                *ngIf="errorMessage"
+                class="form-error-message">
+
+                <i class="fa fa-exclamation-triangle me-2"></i>
+
+                {{ errorMessage }}
+
+              </div>
+
+            </div>
+
+            <!-- INFO -->
+
+            <div class="form-info-box">
+
+              <i class="fa fa-info-circle"></i>
+
+              <span>
+                Vérifiez les informations avant d'enregistrer
+                le paiement.
+              </span>
+
+            </div>
+
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                type="button"
+                class="btn btn-light border btn-sm px-3"
+                data-bs-dismiss="modal">
+
+                <i class="fa fa-times me-1"></i>
+                Annuler
+
+              </button>
+
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-sm px-3"
+                [disabled]="f.invalid">
+
+                <i class="fa fa-check me-2"></i>
+                Enregistrer
+
+              </button>
+
+            </div>
+
+          </form>
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+<!-- ========================================================= -->
+  <!-- SUCCESS / INFORMATION MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="infoModal"
+    tabindex="-1"
+    aria-labelledby="infoModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content modern-modal">
+
+        <div class="modal-header border-0">
+
+          <h5
+            class="modal-title fw-bold"
+            id="infoModalLabel">
+
+            <i class="fa fa-info-circle text-primary me-2"></i>
+            Information
+
+          </h5>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body text-center px-4 pb-4">
+
+          <div class="success-icon mb-3">
+
+            <i class="fa fa-check"></i>
+
+          </div>
+
+
+          <div *ngIf="statusInfo">
+
+            <h5 class="fw-bold text-success">
+              Paiement enregistré !
+            </h5>
+
+            <p class="text-muted mb-0">
+              Le paiement a été enregistré avec succès.
+            </p>
+
+          </div>
+
+
+          <div *ngIf="!statusInfo">
+
+            <h5 class="fw-bold text-success">
+              Paiement modifié !
+            </h5>
+
+            <p class="text-muted mb-0">
+              Les informations de la carte ont été modifiées avec succès.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer border-0 justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-primary btn-sm px-4"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-check me-1"></i>
+            Compris
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+<!-- ============================================================= -->
+<!-- DELETE CARD MODAL -->
+<!-- ============================================================= -->
+
+<div
+  class="modal fade"
+  id="deleteModal"
+  tabindex="-1"
+  aria-labelledby="deleteModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+
+    <div class="modal-content modern-modal">
+
+      <!-- HEADER -->
+
+      <div class="modal-header border-0">
+
+        <div class="modal-title-wrapper">
+
+          <div class="modal-danger-icon">
+            <i class="fa fa-trash"></i>
+          </div>
+
+          <div>
+
+            <h5
+              class="modal-title fw-bold"
+              id="deleteModalLabel">
+
+              Supprimer le paiement
+
+            </h5>
+
+            <small class="text-muted">
+              Action définitive
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+
+      </div>
+
+
+      <!-- BODY -->
+
+      <div class="modal-body text-center px-4">
+
+        <div class="confirmation-icon confirmation-icon-danger">
+
+          <i class="fa fa-trash"></i>
+
+        </div>
+
+
+        <h5 class="fw-bold mb-2">
+          Confirmer la suppression
+        </h5>
+
+
+        <p class="text-muted mb-3">
+
+          Voulez-vous vraiment supprimer ce contrat ?
+
+        </p>
+
+
+        <div
+          class="selected-card compact"
+          *ngIf="selectedUnpaidMonth">
+
+          <div class="selected-card-icon">
+            <i class="fa fa-credit-card"></i>
+          </div>
+
+          <div class="selected-card-content text-start">
+
+            <span class="selected-card-label">
+              Contrat
+            </span>
+
+            <strong>
+              {{ selectedUnpaidMonth?.month }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <div class="danger-info-box mt-3">
+
+          <i class="fa fa-exclamation-triangle"></i>
+
+          <span>
+            Cette action est irréversible.
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- FOOTER -->
+
+      <div class="modal-footer border-0">
+
+        <button
+          type="button"
+          class="btn btn-light border btn-sm"
+          data-bs-dismiss="modal">
+
+          <i class="fa fa-times me-1"></i>
+          Annuler
+
+        </button>
+
+
+        <button
+          type="button"
+          class="btn btn-danger btn-sm"
+          *ngIf="selectedUnpaidMonth"
+          (click)="deleteUnpaidMonth(selectedUnpaidMonth.publicId!)">
+
+          <i class="fa fa-trash me-1"></i>
+          Supprimer
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+

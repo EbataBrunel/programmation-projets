@@ -1,0 +1,156 @@
+<div class="login-page">
+
+  <!-- Décor gauche -->
+  <div class="login-decoration {{ setting.headTheme }}" *ngIf="setting$ | async as setting">
+    <div class="decoration-content">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span class="brand-dot"></span>
+        <span class="brand-dot"></span>
+      </div>
+
+      <h1>Bienvenue 👋</h1>
+      <p>
+        Connectez-vous à votre espace pour accéder
+        à toutes vos fonctionnalités.
+      </p>
+
+      <div class="decoration-shape shape-1"></div>
+      <div class="decoration-shape shape-2"></div>
+    </div>
+  </div>
+
+  <!-- Formulaire -->
+  <div class="login-content">
+
+    <div class="login-card">
+
+      <!-- Logo -->
+      <div class="login-logo" *ngIf="setting$ | async as setting">
+
+        <a routerLink="/home" class="logo-link">
+
+          <span *ngIf="setting.logo; else another" class="logo-container">
+            <img
+              [src]="'http://127.0.0.1:8080/uploads/' + setting.logo"
+              [alt]="setting.nameApp"
+              class="app-logo"
+              [style.width.px]="setting.width"
+              [style.height.px]="setting.height">
+          </span>
+
+          <ng-template #another>
+            <span class="app-name">
+              {{ setting.nameApp }}
+            </span>
+          </ng-template>
+
+        </a>
+
+      </div>
+
+      <!-- Titre -->
+      <div class="login-header">
+        <h2>S'authentifier</h2>
+        <p>Entrez vos identifiants pour continuer</p>
+      </div>
+
+      <!-- Formulaire -->
+      <form [formGroup]="form" (ngSubmit)="login()">
+
+        <!-- Username -->
+        <div class="input-group-modern">
+          <label for="username">Nom utilisateur</label>
+
+          <div class="input-wrapper">
+            <i class="bi bi-person"></i>
+
+            <input
+              id="username"
+              name="username"
+              type="text"
+              formControlName="username"
+              placeholder="Votre nom utilisateur"
+              autocomplete="username">
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="input-group-modern">
+          <label for="password">Mot de passe</label>
+
+          <div class="input-wrapper">
+            <i class="bi bi-lock"></i>
+
+            <input
+              id="password"
+              name="password"
+              type="password"
+              formControlName="password"
+              placeholder="Votre mot de passe"
+              autocomplete="current-password">
+          </div>
+        </div>
+
+        <!-- Error -->
+        <div *ngIf="errorMessage" class="login-error">
+          <i class="bi bi-exclamation-circle"></i>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+        <!-- Options -->
+        <div class="login-options">
+
+          <label class="remember">
+            <input
+              id="inputRememberPassword"
+              type="checkbox">
+
+            <span class="checkmark"></span>
+
+            Se souvenir de moi
+          </label>
+
+          <a routerLink="/forgot-password" class="forgot-password">
+            Mot de passe oublié ?
+          </a>
+
+        </div>
+
+        <!-- Submit -->
+        <button
+          class="login-button"
+          [disabled]="form.invalid"
+          type="submit">
+
+          <span>Se connecter</span>
+          <i class="bi bi-arrow-right"></i>
+
+        </button>
+
+      </form>
+
+      <!-- Register -->
+      <div class="register-section">
+        <span>Vous n'avez pas encore de compte ?</span>
+
+        <a routerLink="/register">
+          Créer un compte
+        </a>
+      </div>
+
+      <!-- Footer -->
+      <div class="login-footer">
+        <span>© 2026 Votre application</span>
+        <div>
+          <a href="#">Confidentialité</a>
+          <span>·</span>
+          <a href="#">Conditions</a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,1283 @@
+<div class="container-fluid px-4">
+
+  <!-- =========================
+       EN-TÊTE DU DASHBOARD
+  ========================== -->
+  <div class="dashboard-heading d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+    <div>
+      <h2 class="mt-4 mb-2" class="{{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <span class="page-title-icon">
+          <i class="fa fa-tachometer-alt me-2"></i>
+        </span>
+        Tableau de bord
+      </h2>
+
+      <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+          <i class="fa fa-home me-1"></i>
+          Tableau de bord
+        </li>
+      </ol>
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       STATISTIQUES
+  ========================== -->
+  <div class="row g-4 mb-4">
+
+    <!-- ADMINISTRATEURS -->
+    <div class="col-12 col-sm-6 col-xl-3">
+
+      <div class="card dashboard-stat-card h-100 border-0 shadow-sm">
+
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-start">
+
+            <div>
+              <span class="stat-label">
+                Administrateurs
+              </span>
+
+              <h2 class="stat-value">
+                {{ users.length }}
+              </h2>
+
+              <span class="stat-description">
+                Gestionnaires de la plateforme
+              </span>
+            </div>
+
+            <div class="stat-icon stat-icon-primary">
+              <i class="fa fa-user-shield"></i>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card-footer stat-footer stat-footer-primary">
+
+          <a
+            routerLink="/users"
+            class="text-decoration-none stretched-link">
+
+            Voir les administrateurs
+            <i class="fa fa-arrow-right ms-2"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- CLIENTS -->
+    <div class="col-12 col-sm-6 col-xl-3">
+
+      <div class="card dashboard-stat-card h-100 border-0 shadow-sm">
+
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-start">
+
+            <div>
+              <span class="stat-label">
+                Clients
+              </span>
+
+              <h2 class="stat-value">
+                {{ customers.length }}
+              </h2>
+
+              <span class="stat-description">
+                Clients enregistrés
+              </span>
+            </div>
+
+            <div class="stat-icon stat-icon-warning">
+              <i class="fa fa-users"></i>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card-footer stat-footer stat-footer-warning">
+
+          <a
+            routerLink="/customers"
+            class="text-decoration-none stretched-link">
+
+            Voir les clients
+            <i class="fa fa-arrow-right ms-2"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- CARTES -->
+    <div class="col-12 col-sm-6 col-xl-3">
+
+      <div class="card dashboard-stat-card h-100 border-0 shadow-sm">
+
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-start">
+
+            <div>
+              <span class="stat-label">
+                Cartes
+              </span>
+
+              <h2 class="stat-value">
+                {{ cards.length }}
+              </h2>
+
+              <span class="stat-description">
+                Cartes enregistrées
+              </span>
+            </div>
+
+            <div class="stat-icon stat-icon-info">
+              <i class="fa fa-id-card"></i>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card-footer stat-footer stat-footer-info">
+
+          <a
+            routerLink="/cards"
+            class="text-decoration-none stretched-link">
+
+            Voir les cartes
+            <i class="fa fa-arrow-right ms-2"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- DÉPÔTS -->
+    <div class="col-12 col-sm-6 col-xl-3">
+
+      <div class="card dashboard-stat-card h-100 border-0 shadow-sm">
+
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-start">
+
+            <div>
+              <span class="stat-label">
+                Dépôts
+              </span>
+
+              <h2 class="stat-value">
+                {{ deposits.length }}
+              </h2>
+
+              <span class="stat-description">
+                Dépôts enregistrés
+              </span>
+            </div>
+
+            <div class="stat-icon stat-icon-danger">
+              <i class="fa fa-money-bill-wave"></i>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card-footer stat-footer stat-footer-danger">
+
+          <a
+            routerLink="/deposits"
+            class="text-decoration-none stretched-link">
+
+            Voir les dépôts
+            <i class="fa fa-arrow-right ms-2"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- RÈGLEMENTS -->
+    <div class="col-12 col-sm-6 col-xl-3">
+
+      <div class="card dashboard-stat-card h-100 border-0 shadow-sm">
+
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-start">
+
+            <div>
+              <span class="stat-label">
+                Règlements
+              </span>
+
+              <h2 class="stat-value">
+                {{ regulations.length }}
+              </h2>
+
+              <span class="stat-description">
+                Règlements disponibles
+              </span>
+            </div>
+
+            <div class="stat-icon stat-icon-success">
+              <i class="fa fa-book"></i>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card-footer stat-footer stat-footer-success">
+
+          <a
+            routerLink="/regulations"
+            class="text-decoration-none stretched-link">
+
+            Voir les règlements
+            <i class="fa fa-arrow-right ms-2"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- CONTACTS -->
+    <div class="col-12 col-sm-6 col-xl-3">
+
+      <div class="card dashboard-stat-card h-100 border-0 shadow-sm">
+
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-start">
+
+            <div>
+              <span class="stat-label">
+                Contacts
+              </span>
+
+              <h2
+                class="stat-value"
+                [class.text-success]="totalContactStatus > 0">
+
+                {{ totalContactStatus }}
+
+              </h2>
+
+              <span class="stat-description">
+                Demandes de contact
+              </span>
+            </div>
+
+            <div class="stat-icon stat-icon-dark">
+              <i class="fa fa-address-book"></i>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card-footer stat-footer stat-footer-dark">
+
+          <a
+            routerLink="/contacts"
+            class="text-decoration-none stretched-link">
+
+            Voir les contacts
+            <i class="fa fa-arrow-right ms-2"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- MESSAGES -->
+    <div class="col-12 col-sm-6 col-xl-3">
+
+      <div class="card dashboard-stat-card h-100 border-0 shadow-sm">
+
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-start">
+
+            <div>
+              <span class="stat-label">
+                Messages
+              </span>
+
+              <h2
+                class="stat-value"
+                [class.text-success]="countMessageUnread > 0">
+
+                {{ countMessageUnread }}
+
+              </h2>
+
+              <span class="stat-description">
+                Messages disponibles
+              </span>
+            </div>
+
+            <div class="stat-icon stat-icon-secondary">
+              <i class="fa fa-envelope"></i>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card-footer stat-footer stat-footer-secondary">
+
+          <a
+            routerLink="/messages"
+            class="text-decoration-none stretched-link">
+
+            Voir les messages
+            <i class="fa fa-arrow-right ms-2"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- CHATS -->
+    <div class="col-12 col-sm-6 col-xl-3">
+
+      <div class="card dashboard-stat-card h-100 border-0 shadow-sm">
+
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-start">
+
+            <div>
+              <span class="stat-label">
+                Chats
+              </span>
+
+              <h2
+                class="stat-value"
+                [class.text-success]="countChatUnread > 0">
+
+                {{ countChatUnread }}
+
+              </h2>
+
+              <span class="stat-description">
+                Discussions non lues
+              </span>
+            </div>
+
+            <div class="stat-icon stat-icon-black">
+              <i class="fa fa-comments"></i>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card-footer stat-footer stat-footer-black">
+
+          <a
+            routerLink="/chats"
+            class="text-decoration-none stretched-link">
+
+            Voir les chats
+            <i class="fa fa-arrow-right ms-2"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- PAYMENT -->
+    <div class="col-12 col-sm-6 col-xl-3" *ngIf="isSupAdmin$ | async">
+
+      <div class="card dashboard-stat-card h-100 border-0 shadow-sm">
+
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-start">
+
+            <div>
+              <span class="stat-label">
+                Rémunérations
+              </span>
+
+              <h2
+                class="stat-value"
+                [class.text-success]="countPaymentPending > 0">
+
+                {{ countPaymentPending }}
+
+              </h2>
+
+              <span class="stat-description">
+                Rémunérations à valider
+              </span>
+            </div>
+
+            <div class="stat-icon stat-icon-success">
+              <i class="fa fa-money-bill-wave"></i>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card-footer stat-footer stat-footer-success">
+
+          <a
+            routerLink="/payments"
+            class="text-decoration-none stretched-link">
+
+            Voir les rémunérations
+            <i class="fa fa-arrow-right ms-2"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- LOAN REQUEST -->
+    <div class="col-12 col-sm-6 col-xl-3" *ngIf="isSupAdmin$ | async">
+
+      <div class="card dashboard-stat-card h-100 border-0 shadow-sm">
+
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-start">
+
+            <div>
+              <span class="stat-label">
+                Demandes de prêt
+              </span>
+
+              <h2
+                class="stat-value"
+                [class.text-success]="(countLoanPending + countLoanProcess) > 0">
+
+                {{ (countLoanPending + countLoanProcess) }}
+
+              </h2>
+
+              <span class="stat-description">
+                Demandes de prêt en cours de traitement
+              </span>
+            </div>
+
+            <div class="stat-icon stat-icon-success">
+              <i class="fa fa-money-bill-wave"></i>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card-footer stat-footer stat-footer-success">
+
+          <a
+            routerLink="/loan-requests"
+            class="text-decoration-none stretched-link">
+
+            Voir les rémunérations
+            <i class="fa fa-arrow-right ms-2"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+
+  <!-- =========================
+       GRAPHIQUES
+  ========================== -->
+  <div class="row g-4 mb-4">
+
+    <!-- GRAPHIQUE AREA -->
+    <div class="col-12 col-xl-6">
+
+      <div class="card dashboard-content-card border-0 shadow-sm h-100">
+
+        <div class="card-header dashboard-section-header border-0">
+
+          <div class="d-flex align-items-center">
+
+            <div class="section-icon section-icon-primary me-3">
+              <i class="fa fa-chart-area"></i>
+            </div>
+
+            <div>
+
+              <h5 class="mb-1 fw-bold">
+                Évolution de l'activité
+              </h5>
+
+              <p class="text-muted mb-0 small">
+                Vue graphique de l'activité
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card-body chart-container">
+
+          <canvas
+            id="myAreaChart"
+            width="100%"
+            height="40">
+          </canvas>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- GRAPHIQUE BARRES -->
+    <div class="col-12 col-xl-6">
+
+      <div class="card dashboard-content-card border-0 shadow-sm h-100">
+
+        <div class="card-header dashboard-section-header border-0">
+
+          <div class="d-flex align-items-center">
+
+            <div class="section-icon section-icon-info me-3">
+              <i class="fa fa-chart-bar"></i>
+            </div>
+
+            <div>
+
+              <h5 class="mb-1 fw-bold">
+                Statistiques
+              </h5>
+
+              <p class="text-muted mb-0 small">
+                Répartition des données
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card-body chart-container">
+
+          <canvas
+            id="myBarChart"
+            width="100%"
+            height="40">
+          </canvas>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       TABLEAU
+  ========================== -->
+  <div
+    class="card dashboard-content-card border-0 shadow-sm mb-4"
+    style="padding:20px"
+    *ngIf="paymensPending.length > 0 || dailyWithdrawals.length > 0">
+
+    <div class="card-header dashboard-section-header border-0">
+
+      <div class="d-flex align-items-center">
+
+        <div class="section-icon section-icon-success me-3">
+          <i class="fa fa-table"></i>
+        </div>
+
+        <div>
+
+          <h5 class="mb-1 fw-bold">
+            Données récentes
+          </h5>
+
+          <p class="text-muted mb-0 small">
+            Consultez les dernières informations disponibles.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="card-body p-0">
+
+      <div class="row">
+
+        <div class="col-md-8" *ngIf="isSupAdmin$ | async">
+
+          <div class="d-flex align-items-center">
+
+            <div class="section-icon section-icon-success me-3">
+              <i class="fa fa-list"></i>
+            </div>
+
+            <div>
+
+              <h5 class="mb-1 fw-bold">
+                Liste des administrateurs
+              </h5>
+
+              <p class="text-muted mb-0 small">
+                Liste des administrateurs
+              </p>
+
+            </div>
+          </div>
+          <br>
+          <div class="text-start">
+            <a class="btn btn-sm btn-outline-dark btn-sm" routerLink="/payments">
+              <i class="fa fa-eye"></i>
+              Procéder au paiement
+              <b>({{ paymensPending.length }})</b>
+            </a>
+          </div>
+          <br>
+          <div class="table-responsive">
+
+            <table
+              id="datatablesSimple"
+              class="table dashboard-table align-middle mb-0">
+
+              <thead>
+
+                <tr>
+
+                  <th class="text-center">
+                    <i class="fa fa-hashtag me-1"></i>
+                    REFERENCE
+                  </th>
+                  <th class="text-center">
+                    <i class="fa fa-calendar me-1"></i>
+                    MOIS
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fas fa-money-bill-wave me-1"></i>
+                    NET
+                    <span *ngIf="setting$ | async as setting">
+                      ({{ setting.currency }})
+                    </span>
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fa fa-calendar me-1"></i>
+                    DATE
+                  </th>
+                  <th class="text-center">
+                    <i class="fa fa-user me-1"></i>
+                    UTILISATEUR
+                  </th>
+                </tr>
+
+              </thead>
+
+
+              <tbody>
+                  <tr *ngFor="let payment of paymensPending">
+                      <td>{{ payment.reference }}</td>
+                      <td>{{ payment.salaryMonth | date:'MM/yyyy' }}</td>
+                      <td>{{ payment.netAmount | number:'1.2-2'}}</td>
+                      <td>{{ payment.paymentDate | date:'dd/MM/yyyy' }}</td>
+                      <td>{{ payment.userName | titlecase }}</td>
+                  </tr>
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+        <div class="col-md-4" *ngIf="dailyWithdrawals.length > 0">
+          <div class="d-flex align-items-center">
+
+            <div class="section-icon section-icon-success me-3">
+              <i class="fa fa-list"></i>
+            </div>
+
+            <div>
+
+              <h5 class="mb-1 fw-bold">
+                Liste des dates de rétraits
+              </h5>
+
+              <p class="text-muted mb-0 small">
+                Liste des dates auxquelles les clients passeront faire leurs rétraits
+              </p>
+
+            </div>
+
+          </div>
+          <div class="table-responsive">
+
+            <table
+              id="datatablesSimple"
+              class="table dashboard-table align-middle mb-0">
+
+              <thead>
+
+                <tr>
+
+                  <th class="text-center">
+                    <i class="fa fa-calendar"></i> Date
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fas fa-money-bill-wave"></i>
+                     Montant
+                    <span *ngIf="setting$ | async as setting">
+                      ({{ setting.currency }})
+                    </span>
+                  </th>
+
+                  <th class="text-center">
+                    <i class="fas fa-cogs me-1 text-muted"></i> Action
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody *ngIf="dailyWithdrawals">
+
+                <tr *ngFor="let d of dailyWithdrawals">
+
+                  <td class="text-center">
+                    <b>{{ getWithdrawalDateLabel(d.date) }}</b>
+                  </td>
+
+                  <td class="text-center">
+                    {{ d.totalAmount | number:'1.2-2' }}
+                  </td>
+
+                  <td class="text-center">
+                    <a class="btn btn-sm btn-outline-dark btn-sm" (click)="openPassageDateModal(d.date)">
+                    <i class="fa fa-eye"></i>
+                    </a>
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+              <tbody *ngIf="!dailyWithdrawals">
+
+                <tr>
+
+                  <td colspan="2">Aucune date enregistrée</td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+
+
+<!-- ========================================================= -->
+  <!-- MODALE DETAIL CLIENT                                     -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="datePassageModal"
+    tabindex="-1"
+    aria-labelledby="detailModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <!-- HEADER -->
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <h5
+            class="modal-title {{ setting.textColor }} fw-bold"
+            id="detailModalLabel">
+
+            <i class="fas fa-users me-2"></i>
+            Liste des clients concernées aux rétraits du <b><i class="fas fa-calendar me-2"></i> {{ datePassage | date:'dd/MM/yyyy' }}</b>
+
+          </h5>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+        <div class="modal-body bg-light">
+
+          <!-- PROFIL -->
+          <div class="text-center mb-4">
+            <div class="customer-withdrawals">
+
+              <div
+                *ngFor="let customer of customerWithdrawals"
+                class="customer-withdrawal-card">
+
+                <!-- Header client -->
+                <div class="customer-header">
+
+                  <div class="customer-info">
+
+                    <div class="customer-avatar">
+                      <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="customer-details">
+                      <span class="customer-label">
+                        Client
+                      </span>
+
+                      <h5>
+                        {{ customer.customerName }}
+                      </h5>
+                    </div>
+
+                  </div>
+
+                  <div class="customer-total">
+
+                    <span class="total-label">
+                      Total à retirer
+                    </span>
+
+                    <strong>
+                      {{ customer.totalAmount | number:'1.2-2' }}
+                      <small>DH</small>
+                    </strong>
+
+                  </div>
+
+                </div>
+
+
+                <!-- Liste des cartes -->
+                <div class="cards-section">
+
+                  <div class="cards-section-header">
+
+                    <div>
+                      <i class="fas fa-credit-card me-2"></i>
+                      Cartes concernées
+                    </div>
+
+                    <span class="cards-count">
+                      {{ customer.cards.length }}
+                    </span>
+
+                  </div>
+
+
+                  <div class="cards-list">
+
+                    <div
+                      *ngFor="let card of customer.cards"
+                      class="card-item">
+
+                      <div class="card-left">
+
+                        <div class="card-icon">
+                          <i class="fas fa-credit-card"></i>
+                        </div>
+
+                        <div class="card-info">
+
+                          <span class="card-label">
+                            Carte
+                          </span>
+
+                          <strong>
+                            {{ card.number }}
+                          </strong>
+
+                        </div>
+
+                      </div>
+
+
+                      <div class="card-right">
+
+                        <span class="passage-label">
+                          Passage
+                        </span>
+
+                        <span class="passage-time">
+                          <i class="fas fa-clock me-1"></i>
+                          {{ card.passageDate | date:'HH:mm' }}
+                        </span>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+          </div>
+
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal">
+
+            <i class="fas fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+
+
+  <!-- ============================================================= -->
+          <!-- ALERTE RETRAIT EN ATTENTE -->
+          <!-- ============================================================= -->
+
+          <div
+            class="modal fade"
+            id="withdrawalAlertModal"
+            tabindex="-1"
+            aria-labelledby="withdrawalAlertModalLabel"
+            aria-hidden="true"
+            *ngIf="isSupAdmin$ | async">
+
+            <div class="modal-dialog modal-dialog-centered modal-sm">
+
+              <div class="modal-content border-0 shadow-lg withdrawal-modal">
+
+                <div class="modal-body text-center p-4">
+
+                  <div class="withdrawal-icon mb-3">
+                    <i class="fas fa-bell"></i>
+                  </div>
+
+                  <h5
+                    class="fw-bold mb-2"
+                    id="withdrawalAlertModalLabel">
+
+                   Paiements en attente
+
+                  </h5>
+
+                  <p class="text-muted mb-3">
+                    Vous avez
+                    <strong class="text-danger">
+                      {{ countPaymentPending }}
+                    </strong>
+                    paiments(s) qui attendent encore votre validation.
+                  </p>
+
+                  <button
+                    type="button"
+                    class="btn btn-danger w-100"
+                    data-bs-dismiss="modal"
+                    (click)="openValidatePaymentModal()">
+
+                    <i class="fas fa-credit-card me-2"></i>
+                    Vérifier maintenant
+
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn btn-light w-100 mt-2"
+                    data-bs-dismiss="modal"
+                    (click)="showWithdrawalReminder = true">
+
+                    <i class="fas fa-clock me-2"></i>
+                    Plus tard
+
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- ============================================================= -->
+          <!-- ALERTE FLOTTANTE -->
+          <!-- ============================================================= -->
+
+          <div
+            *ngIf="showWithdrawalReminder && countPaymentPending > 0"
+            class="withdrawal-reminder"
+            (click)="showModal('withdrawalAlertModal')">
+
+            <div class="reminder-icon">
+              <i class="fas fa-bell"></i>
+            </div>
+
+            <div class="reminder-content">
+
+              <div class="reminder-title">
+                Paiement(s) en attente
+              </div>
+
+              <div class="reminder-text">
+                {{ countPaymentPending }}
+                carte(s) à retirer
+              </div>
+
+            </div>
+
+            <div class="reminder-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+
+          </div>
+
+<!-- ========================================================= -->
+  <!-- MODALE DETAIL CLIENT                                     -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="paymentsModal"
+    tabindex="-1"
+    aria-labelledby="detailModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <!-- HEADER -->
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <h5
+            class="modal-title {{ setting.textColor }} fw-bold"
+            id="detailModalLabel">
+
+            <i class="fa fa-money-bill-wave me-2"></i>
+            Liste des paiements en attente de validation
+
+          </h5>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+        <div class="modal-body bg-light">
+
+          <!-- PROFIL -->
+          <div class="text-center mb-4">
+            <div class="customer-withdrawals">
+
+              <div class="table-responsive">
+
+                <table
+                  id="paymentsTable"
+                  class="table table-hover align-middle mb-0">
+
+                  <thead>
+
+                    <tr>
+
+                      <th class="text-center">
+                        <i class="fa fa-hashtag me-1"></i>
+                        REFERENCE
+                      </th>
+                      <th class="text-center">
+                        <i class="fa fa-calendar me-1"></i>
+                        MOIS
+                      </th>
+
+                      <th class="text-center">
+                        <i class="fas fa-money-bill-wave me-1"></i>
+                        NET
+                        <span *ngIf="setting$ | async as setting">
+                          ({{ setting.currency }})
+                        </span>
+                      </th>
+
+                      <th class="text-center">
+                        <i class="fa fa-calendar me-1"></i>
+                        DATE
+                      </th>
+                      <th class="text-center">
+                        <i class="fa fa-user me-1"></i>
+                        UTILISATEUR
+                      </th>
+                    </tr>
+
+                  </thead>
+
+                  <tbody>
+                    <tr *ngFor="let payment of paymensPending">
+                      <td>{{ payment.reference }}</td>
+                      <td>{{ payment.salaryMonth | date:'MM/yyyy' }}</td>
+                      <td>{{ payment.netAmount | number:'1.2-2'}}</td>
+                      <td>{{ payment.paymentDate | date:'dd/MM/yyyy' }}</td>
+                      <td>{{ payment.userName | titlecase }}</td>
+                    </tr>
+                  </tbody>
+
+                </table>
+
+              </div>
+
+            </div>
+
+
+          </div>
+
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-bs-dismiss="modal"
+            (click)="paymentsAccess()">
+            <i class="fas fa-check-circle me-1"></i>
+            Proceder à la validation
+          </button>
+          &nbsp;
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal">
+
+            <i class="fas fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>

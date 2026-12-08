@@ -1,0 +1,1483 @@
+<div class="container-fluid px-4">
+
+  <!-- ========================= -->
+  <!-- EN-TÊTE -->
+  <!-- ========================= -->
+
+  <div class="page-heading">
+    <h2
+      class="mt-4 mb-2 fw-bold {{ setting.textColor }}"
+      *ngIf="setting$ | async as setting">
+      <span class="page-title-icon">
+          <i class="fas fa-user-circle me-2"></i>
+      </span>
+      Mon profil
+    </h2>
+
+    <ol class="breadcrumb mb-4">
+      <li class="breadcrumb-item">
+        <a
+          routerLink="/dashboard"
+          class="text-decoration-none {{ setting.textColor }}" *ngIf="setting$ | async as setting"
+        >
+          <i class="fas fa-home me-1"></i>
+          Tableau de bord
+        </a>
+      </li>
+
+      <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <i class="fas fa-user-circle me-2"></i>
+        Profil
+      </li>
+    </ol>
+  </div>
+
+
+  <!-- ========================= -->
+  <!-- CARTE PROFIL -->
+  <!-- ========================= -->
+
+  <div class="card profile-main-card border-0 shadow-sm mb-4">
+
+    <div class="card-header profile-header border-0">
+
+      <div class="d-flex align-items-center gap-3">
+
+        <div class="header-icon">
+          <i class="fas fa-user"></i>
+        </div>
+
+        <div>
+          <h4 class="mb-1 fw-semibold">
+            Mon profil
+          </h4>
+
+          <p class="mb-0 text-muted">
+            Consultez et gérez vos informations personnelles.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+      <!-- ========================= -->
+      <!-- IDENTITÉ -->
+      <!-- ========================= -->
+
+      <div class="profile-identity text-center">
+
+        <div
+          class="profile-avatar-wrapper mb-3"
+          (click)="openPhotoModal()"
+          role="button"
+          title="Modifier la photo de profil"
+        >
+
+          <img
+            *ngIf="profile.photo"
+            [src]="'http://127.0.0.1:8080/uploads/' + profile.photo"
+            alt="Photo de profil"
+            class="profile-avatar"
+          >
+
+          <div
+            *ngIf="!profile.photo"
+            class="profile-avatar avatar-placeholder"
+          >
+            <i class="fas fa-user"></i>
+          </div>
+
+          <div class="avatar-edit">
+            <i class="fas fa-camera"></i>
+          </div>
+
+        </div>
+
+
+        <h3 class="fw-bold mb-1">
+          {{ profile.firstName | titlecase }}
+          {{ profile.lastName | uppercase }}
+        </h3>
+
+        <div class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
+
+          <span class="badge profile-gender-badge">
+            <i class="fas fa-user me-1"></i>
+            {{ profile.gender | titlecase }}
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- ========================= -->
+      <!-- INFORMATIONS -->
+      <!-- ========================= -->
+
+      <div class="row g-4 mt-2">
+
+        <!-- INFORMATIONS PERSONNELLES -->
+
+        <div class="col-12 col-xl-6">
+
+          <div class="profile-info-card h-100">
+
+            <div class="profile-card-header">
+
+              <div class="section-icon">
+                <i class="fas fa-user"></i>
+              </div>
+
+              <div>
+                <h5 class="mb-1 fw-bold">
+                  Informations personnelles
+                </h5>
+
+                <p class="mb-0 text-muted small">
+                  Vos informations personnelles et professionnelles.
+                </p>
+              </div>
+
+            </div>
+
+
+            <div class="profile-card-body">
+
+              <div class="info-item">
+
+                <div class="info-icon">
+                  <i class="fas fa-id-card"></i>
+                </div>
+
+                <div>
+                  <span class="info-label">Nom</span>
+                  <span class="info-value">
+                    {{ profile.lastName | uppercase }}
+                  </span>
+                </div>
+
+              </div>
+
+
+              <div class="info-item">
+
+                <div class="info-icon">
+                  <i class="fas fa-user"></i>
+                </div>
+
+                <div>
+                  <span class="info-label">Prénom</span>
+                  <span class="info-value">
+                    {{ profile.firstName | titlecase }}
+                  </span>
+                </div>
+
+              </div>
+
+
+              <div class="info-item">
+
+                <div class="info-icon">
+                  <i class="fas fa-calendar-alt"></i>
+                </div>
+
+                <div>
+                  <span class="info-label">Date de naissance</span>
+                  <span class="info-value">
+                    {{ profile.dateBirth | date:"dd/MM/yyyy" }}
+                  </span>
+                </div>
+
+              </div>
+
+
+              <div class="info-item">
+
+                <div class="info-icon">
+                  <i class="fas fa-venus-mars"></i>
+                </div>
+
+                <div>
+                  <span class="info-label">Sexe</span>
+                  <span class="info-value">
+                    {{ profile.gender | titlecase }}
+                  </span>
+                </div>
+
+              </div>
+
+
+              <div class="info-item">
+
+                <div class="info-icon">
+                  <i class="fas fa-briefcase"></i>
+                </div>
+
+                <div>
+                  <span class="info-label">Profession</span>
+                  <span class="info-value">
+                    {{ profile.profession }}
+                  </span>
+                </div>
+
+              </div>
+
+
+              <div class="info-item">
+
+                <div class="info-icon">
+                  <i class="fas fa-phone"></i>
+                </div>
+
+                <div>
+                  <span class="info-label">Téléphone</span>
+                  <span class="info-value">
+                    {{ profile.phone }}
+                  </span>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- RÉSIDENCE -->
+
+        <div class="col-12 col-xl-6">
+
+          <div class="profile-info-card h-100">
+
+            <div class="profile-card-header">
+
+              <div class="section-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+
+              <div>
+                <h5 class="mb-1 fw-bold">
+                  Résidence
+                </h5>
+
+                <p class="mb-0 text-muted small">
+                  Votre adresse et vos informations de résidence.
+                </p>
+              </div>
+
+            </div>
+
+
+            <div class="profile-card-body">
+
+              <div class="info-item">
+
+                <div class="info-icon">
+                  <i class="fas fa-globe"></i>
+                </div>
+
+                <div>
+                  <span class="info-label">Pays</span>
+                  <span class="info-value">
+                    {{ profile.country }}
+                  </span>
+                </div>
+
+              </div>
+
+
+              <div class="info-item">
+
+                <div class="info-icon">
+                  <i class="fas fa-city"></i>
+                </div>
+
+                <div>
+                  <span class="info-label">Ville</span>
+                  <span class="info-value">
+                    {{ profile.city }}
+                  </span>
+                </div>
+
+              </div>
+
+
+              <div class="info-item">
+
+                <div class="info-icon">
+                  <i class="fas fa-map"></i>
+                </div>
+
+                <div>
+                  <span class="info-label">Arrondissement / Zone</span>
+                  <span class="info-value">
+                    {{ profile.borough }}
+                  </span>
+                </div>
+
+              </div>
+
+
+              <div class="info-item">
+
+                <div class="info-icon">
+                  <i class="fas fa-home"></i>
+                </div>
+
+                <div>
+                  <span class="info-label">Adresse</span>
+                  <span class="info-value">
+                    {{ profile.address }}
+                  </span>
+                </div>
+
+              </div>
+
+
+              <div class="info-item">
+
+                <div class="info-icon">
+                  <i class="fas fa-calendar-check"></i>
+                </div>
+
+                <div>
+                  <span class="info-label">Date d'inscription</span>
+                  <span class="info-value">
+                    {{ profile.registrationDate | date:'dd/MM/yyyy' }}
+                  </span>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ROLE -->
+              <div class="col-12 col-xs-6">
+
+                <div class="card border-0 shadow-sm info-card h-100">
+
+                  <div class="card-header bg-light border-0">
+
+                    <h6 class="mb-0 fw-bold">
+
+                      <i class="fa fa-shield-alt me-2 text-primary"></i>
+
+                      Rôles
+
+                    </h6>
+
+                  </div>
+
+
+                  <div class="card-body">
+
+                    <div class="info-item">
+
+                      <ul>
+                        <li *ngFor="let role of user?.roles">
+                          <i class="fa fa-shield-alt me-2"></i>
+                          {{ role.name }}
+                        </li>
+                      </ul>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+      </div>
+
+
+      <!-- ========================= -->
+      <!-- ACTIONS -->
+      <!-- ========================= -->
+
+      <div class="profile-actions mt-4">
+
+        <div class="actions-info">
+          <i class="fas fa-cog me-2"></i>
+
+          <span>
+            Gérez votre compte et vos informations personnelles.
+          </span>
+        </div>
+
+
+        <div class="actions-buttons">
+
+          <button
+            type="button"
+            (click)="openChangePasswordModal()"
+            class="btn btn-primary"
+          >
+            <i class="fas fa-key me-2"></i>
+            Modifier mon mot de passe
+          </button>
+
+
+          <span *ngIf="isSupAdmin$ || isAdmin$">
+
+            <button
+              *ngIf="!profile.reasonRemoval || profile.reasonRemoval === reason.JE_SUIS_INTERESSE"
+              type="button"
+              (click)="openReasonRemovalModal(profile.publicId!)"
+              class="btn btn-outline-danger"
+            >
+              <i class="fas fa-user-times me-2"></i>
+              Supprimer le compte
+            </button>
+            &nbsp;
+            <button
+              type="button"
+              (click)="openProfileModal()"
+              class="btn btn-warning"
+            >
+              <i class="fas fa-user-edit me-2"></i>
+              Modifier mon profil
+            </button>
+
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- MODALE PHOTO -->
+  <!-- ===================================================== -->
+
+  <div
+    class="modal fade"
+    id="photo-modal"
+    tabindex="-1"
+    aria-labelledby="photoModalLabel"
+    aria-hidden="true"
+  >
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div
+          class="modal-header {{ setting.bodyTheme }}"
+          *ngIf="setting$ | async as setting"
+        >
+
+          <h5
+            class="modal-title {{ setting.textColor }}"
+            id="photoModalLabel"
+          >
+            <i class="fas fa-camera me-2"></i>
+            Photo du profil
+          </h5>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer"
+          ></button>
+
+        </div>
+
+
+        <div class="modal-body p-4">
+
+          <div class="profile-photo-modal text-center">
+
+            <div class="large-profile-photo mb-4">
+
+              <img
+                *ngIf="profile.photo"
+                [src]="'http://127.0.0.1:8080/uploads/' + profile.photo"
+                alt="Photo de profil"
+              >
+
+              <img
+                *ngIf="!profile.photo"
+                src="assets/static/dist/img/avatar.png"
+                alt="Photo de profil par défaut"
+              >
+
+            </div>
+
+
+            <p class="text-muted small mb-3">
+              Cliquez sur le bouton ci-dessous pour modifier votre photo de profil.
+            </p>
+
+
+            <input
+              type="file"
+              #fileInput
+              class="d-none"
+              accept="image/*"
+              (change)="replaceImage($event)"
+            >
+
+
+            <button
+              type="button"
+              class="btn btn-primary"
+              (click)="fileInput.click()"
+            >
+              <i class="fas fa-camera me-2"></i>
+              Modifier la photo
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer border-0">
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Fermer
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- MODALE MODIFICATION PROFIL -->
+  <!-- ===================================================== -->
+
+  <div
+    class="modal fade"
+    id="openProfileModal"
+    tabindex="-1"
+    aria-labelledby="profileModalLabel"
+    aria-hidden="true"
+  >
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div
+          class="modal-header {{ setting.bodyTheme }}"
+          *ngIf="setting$ | async as setting"
+        >
+
+          <div>
+
+            <h5
+              class="modal-title {{ setting.textColor }}"
+              id="profileModalLabel"
+            >
+              <i class="fas fa-user-edit me-2"></i>
+              Modifier mon profil
+            </h5>
+
+            <small class="{{ setting.textColor }} opacity-75">
+              Mettez à jour vos informations personnelles.
+            </small>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer"
+          ></button>
+
+        </div>
+
+
+        <div class="modal-body p-4">
+
+          <form (ngSubmit)="updateUserProfile()">
+
+            <!-- INFORMATIONS PERSONNELLES -->
+
+            <div class="modal-form-section">
+
+              <div class="modal-section-title">
+
+                <div class="modal-section-icon">
+                  <i class="fas fa-user"></i>
+                </div>
+
+                <div>
+                  <h6 class="fw-bold mb-1">
+                    Informations personnelles
+                  </h6>
+
+                  <small class="text-muted">
+                    Identité et informations générales.
+                  </small>
+                </div>
+
+              </div>
+
+
+              <div class="row g-4">
+
+                <!-- Nom -->
+                <div class="col-12 col-md-6">
+
+                  <label for="lastname" class="form-label fw-semibold">
+                    Nom <span class="text-danger">*</span>
+                  </label>
+
+                  <div class="input-group profile-input-group">
+
+                    <span class="input-group-text">
+                      <i class="fas fa-user"></i>
+                    </span>
+
+                    <input
+                      type="text"
+                      [(ngModel)]="profile.lastName"
+                      name="lastName"
+                      class="form-control"
+                      id="lastname"
+                      required
+                    >
+
+                  </div>
+
+                </div>
+
+
+                <!-- Prénom -->
+                <div class="col-12 col-md-6">
+
+                  <label for="firstname" class="form-label fw-semibold">
+                    Prénom <span class="text-danger">*</span>
+                  </label>
+
+                  <div class="input-group profile-input-group">
+
+                    <span class="input-group-text">
+                      <i class="fas fa-user"></i>
+                    </span>
+
+                    <input
+                      type="text"
+                      [(ngModel)]="profile.firstName"
+                      name="firstName"
+                      class="form-control"
+                      id="firstname"
+                      required
+                    >
+
+                  </div>
+
+                </div>
+
+
+                <!-- Date naissance -->
+                <div class="col-12 col-md-6">
+
+                  <label for="dateBirth" class="form-label fw-semibold">
+                    Date de naissance
+                  </label>
+
+                  <div class="input-group profile-input-group">
+
+                    <span class="input-group-text">
+                      <i class="fas fa-calendar-alt"></i>
+                    </span>
+
+                    <input
+                      type="date"
+                      [(ngModel)]="profile.dateBirth"
+                      name="dateBirth"
+                      class="form-control"
+                      id="dateBirth"
+                      required
+                    >
+
+                  </div>
+
+                </div>
+
+                <ng-container *ngIf="user as currentUser">
+                  <!-- Nom utilisateur -->
+                  <div class="col-12 col-md-6">
+
+                    <label for="username" class="form-label fw-semibold">
+                      Nom d'utilisateur
+                    </label>
+
+                    <div class="input-group profile-input-group">
+
+                      <span class="input-group-text">
+                        <i class="fas fa-at"></i>
+                      </span>
+
+                      <input
+                        type="text"
+                        [(ngModel)]="user.username"
+                        name="username"
+                        class="form-control"
+                        id="username"
+                        required
+                      >
+
+                    </div>
+
+                  </div>
+                </ng-container>
+
+                <!-- Sexe -->
+                <div class="col-12 col-md-6">
+
+                  <label for="gender" class="form-label fw-semibold">
+                    Sexe <span class="text-danger">*</span>
+                  </label>
+
+                  <div class="input-group profile-input-group">
+
+                    <span class="input-group-text">
+                      <i class="fas fa-venus-mars"></i>
+                    </span>
+
+                    <select
+                      class="form-select"
+                      [(ngModel)]="profile.gender"
+                      name="gender"
+                      id="gender"
+                      required
+                    >
+
+                      <option
+                        *ngFor="let gender of genders"
+                        [value]="gender"
+                      >
+                        {{ gender | titlecase }}
+                      </option>
+
+                    </select>
+
+                  </div>
+
+                </div>
+
+
+                <!-- Pays -->
+                <div class="col-12 col-md-6">
+
+                  <label for="country" class="form-label fw-semibold">
+                    Pays <span class="text-danger">*</span>
+                  </label>
+
+                  <div class="input-group profile-input-group">
+
+                    <span class="input-group-text">
+                      <i class="fas fa-globe"></i>
+                    </span>
+
+                    <select
+                      class="form-select"
+                      [(ngModel)]="profile.country"
+                      name="country"
+                      id="country"
+                      required
+                    >
+
+                      <option
+                        *ngFor="let country of countries"
+                        [value]="country"
+                      >
+                        {{ country }}
+                      </option>
+
+                    </select>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- RÉSIDENCE ET CONTACT -->
+
+            <div class="modal-form-section">
+
+              <div class="modal-section-title">
+
+                <div class="modal-section-icon">
+                  <i class="fas fa-address-card"></i>
+                </div>
+
+                <div>
+                  <h6 class="fw-bold mb-1">
+                    Résidence et contact
+                  </h6>
+
+                  <small class="text-muted">
+                    Vos coordonnées et informations professionnelles.
+                  </small>
+                </div>
+
+              </div>
+
+
+              <div class="row g-4">
+
+                <!-- Ville -->
+                <div class="col-12 col-md-6">
+
+                  <label for="city" class="form-label fw-semibold">
+                    Ville <span class="text-danger">*</span>
+                  </label>
+
+                  <div class="input-group profile-input-group">
+
+                    <span class="input-group-text">
+                      <i class="fas fa-city"></i>
+                    </span>
+
+                    <input
+                      type="text"
+                      [(ngModel)]="profile.city"
+                      name="city"
+                      class="form-control"
+                      id="city"
+                      required
+                    >
+
+                  </div>
+
+                </div>
+
+
+                <!-- Arrondissement -->
+                <div class="col-12 col-md-6">
+
+                  <label for="borough" class="form-label fw-semibold">
+                    Arrondissement / Zone <span class="text-danger">*</span>
+                  </label>
+
+                  <div class="input-group profile-input-group">
+
+                    <span class="input-group-text">
+                      <i class="fas fa-map"></i>
+                    </span>
+
+                    <input
+                      type="text"
+                      [(ngModel)]="profile.borough"
+                      name="borough"
+                      class="form-control"
+                      id="borough"
+                      required
+                    >
+
+                  </div>
+
+                </div>
+
+
+                <!-- Adresse -->
+                <div class="col-12">
+
+                  <label for="address" class="form-label fw-semibold">
+                    Adresse
+                  </label>
+
+                  <div class="input-group profile-input-group">
+
+                    <span class="input-group-text">
+                      <i class="fas fa-map-marker-alt"></i>
+                    </span>
+
+                    <input
+                      type="text"
+                      [(ngModel)]="profile.address"
+                      name="address"
+                      class="form-control"
+                      id="address"
+                      required
+                    >
+
+                  </div>
+
+                </div>
+
+
+                <!-- Téléphone -->
+                <div class="col-12 col-md-6">
+
+                  <label for="phone" class="form-label fw-semibold">
+                    Téléphone <span class="text-danger">*</span>
+                  </label>
+
+                  <div class="input-group profile-input-group">
+
+                    <span class="input-group-text">
+                      <i class="fas fa-phone"></i>
+                    </span>
+
+                    <input
+                      type="text"
+                      [(ngModel)]="profile.phone"
+                      name="phone"
+                      class="form-control"
+                      id="phone"
+                      required
+                    >
+
+                  </div>
+
+                </div>
+
+                <ng-container *ngIf="user as currentUser">
+                  <!-- Email -->
+                  <div class="col-12 col-md-6">
+
+                    <label for="email" class="form-label fw-semibold">
+                      E-mail <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group profile-input-group">
+
+                      <span class="input-group-text">
+                        <i class="fas fa-envelope"></i>
+                      </span>
+
+                      <input
+                        type="email"
+                        [(ngModel)]="user.email"
+                        name="email"
+                        class="form-control"
+                        id="email"
+                        required
+                      >
+
+                    </div>
+
+                  </div>
+                </ng-container>
+
+                <!-- Profession -->
+                <div class="col-12">
+
+                  <label for="profession" class="form-label fw-semibold">
+                    Profession <span class="text-danger">*</span>
+                  </label>
+
+                  <div class="input-group profile-input-group">
+
+                    <span class="input-group-text">
+                      <i class="fas fa-briefcase"></i>
+                    </span>
+
+                    <input
+                      type="text"
+                      [(ngModel)]="profile.profession"
+                      name="profession"
+                      class="form-control"
+                      id="profession"
+                      required
+                    >
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="modal-form-actions">
+
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Annuler
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-primary"
+              >
+                <i class="fas fa-save me-2"></i>
+                Modifier le profil
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- MODALE CHANGEMENT MOT DE PASSE -->
+  <!-- ===================================================== -->
+
+  <div
+    class="modal fade"
+    id="openChangePasswordModal"
+    tabindex="-1"
+    aria-labelledby="changePasswordModalLabel"
+    aria-hidden="true"
+  >
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div
+          class="modal-header {{ setting.bodyTheme }}"
+          *ngIf="setting$ | async as setting"
+        >
+
+          <h5
+            class="modal-title {{ setting.textColor }}"
+            id="changePasswordModalLabel"
+          >
+            <i class="fas fa-key me-2"></i>
+            Changer le mot de passe
+          </h5>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer"
+          ></button>
+
+        </div>
+
+
+        <div class="modal-body p-4">
+
+          <div class="password-info mb-4">
+
+            <div class="password-info-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+
+            <div>
+              <h6 class="fw-semibold mb-1">
+                Sécurisez votre compte
+              </h6>
+
+              <p class="small text-muted mb-0">
+                Utilisez un mot de passe suffisamment sécurisé et différent de vos anciens mots de passe.
+              </p>
+            </div>
+
+          </div>
+
+
+          <form
+            [formGroup]="passwordForm"
+            (ngSubmit)="changePassword()"
+          >
+
+            <!-- Ancien mot de passe -->
+
+            <div class="mb-4">
+
+              <label
+                for="oldPassword"
+                class="form-label fw-semibold"
+              >
+                Ancien mot de passe <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group profile-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-lock"></i>
+                </span>
+
+                <input
+                  type="password"
+                  formControlName="oldPassword"
+                  id="oldPassword"
+                  class="form-control"
+                  placeholder="Votre ancien mot de passe"
+                  [class.is-invalid]="passwordForm.get('oldPassword')?.invalid && passwordForm.get('oldPassword')?.touched"
+                >
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="passwordForm.get('oldPassword')?.invalid && passwordForm.get('oldPassword')?.touched"
+              >
+                L'ancien mot de passe est obligatoire.
+              </div>
+
+            </div>
+
+
+            <!-- Nouveau mot de passe -->
+
+            <div class="mb-4">
+
+              <label
+                for="newPassword"
+                class="form-label fw-semibold"
+              >
+                Nouveau mot de passe <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group profile-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-lock"></i>
+                </span>
+
+                <input
+                  type="password"
+                  formControlName="newPassword"
+                  id="newPassword"
+                  class="form-control"
+                  placeholder="Votre nouveau mot de passe"
+                  [class.is-invalid]="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched"
+                >
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched"
+              >
+                Le nouveau mot de passe est obligatoire.
+              </div>
+
+            </div>
+
+
+            <!-- Confirmation -->
+
+            <div class="mb-3">
+
+              <label
+                for="confirmPassword"
+                class="form-label fw-semibold"
+              >
+                Confirmer le mot de passe <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group profile-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-check-double"></i>
+                </span>
+
+                <input
+                  type="password"
+                  formControlName="confirmPassword"
+                  id="confirmPassword"
+                  class="form-control"
+                  placeholder="Confirmez le nouveau mot de passe"
+                  [class.is-invalid]="passwordForm.get('confirmPassword')?.invalid && passwordForm.get('confirmPassword')?.touched"
+                >
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="passwordForm.get('confirmPassword')?.invalid && passwordForm.get('confirmPassword')?.touched"
+              >
+                La confirmation du mot de passe est obligatoire.
+              </div>
+
+            </div>
+
+
+            <!-- Erreur -->
+
+            <div
+              class="alert alert-danger d-flex align-items-center gap-2 mt-3"
+              *ngIf="errorMessage"
+            >
+              <i class="fas fa-exclamation-circle"></i>
+
+              <span>
+                {{ errorMessage }}
+              </span>
+            </div>
+
+
+            <div class="modal-form-actions mt-4">
+
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Annuler
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="passwordForm.invalid"
+              >
+                <i class="fas fa-save me-2"></i>
+                Valider
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- MODALE SUPPRESSION COMPTE -->
+  <!-- ===================================================== -->
+
+  <div
+    class="modal fade"
+    id="openReasonRemovalModal"
+    tabindex="-1"
+    aria-labelledby="reasonRemovalModalLabel"
+    aria-hidden="true"
+  >
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div class="modal-header bg-danger text-white border-0">
+
+          <h5
+            class="modal-title fw-semibold"
+            id="reasonRemovalModalLabel"
+          >
+            <i class="fas fa-user-times me-2"></i>
+            Supprimer mon compte
+          </h5>
+
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="modal"
+            aria-label="Fermer"
+          ></button>
+
+        </div>
+
+
+        <div class="modal-body p-4">
+
+          <div class="danger-warning mb-4">
+
+            <div class="danger-warning-icon">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+
+            <div>
+
+              <h6 class="fw-bold mb-1">
+                Attention
+              </h6>
+
+              <p class="small text-muted mb-0">
+                Cette action concerne la suppression de votre compte.
+                Veuillez sélectionner une raison avant de continuer.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <form
+            #f="ngForm"
+            (ngSubmit)="updateReasonRemoval(f)"
+          >
+
+            <label
+              for="reasonRemoval"
+              class="form-label fw-semibold"
+            >
+              Raison de la suppression
+              <span class="text-danger">*</span>
+            </label>
+
+
+            <div class="input-group profile-input-group">
+
+              <span class="input-group-text">
+                <i class="fas fa-comment-alt"></i>
+              </span>
+
+              <select
+                id="reasonRemoval"
+                class="form-select"
+                [(ngModel)]="userProfileReasonRemoval.reasonRemoval"
+                name="reasonRemoval"
+                required
+              >
+
+                <option
+                  [ngValue]="null"
+                  disabled
+                >
+                  -- Sélectionnez une raison --
+                </option>
+
+                <option
+                  *ngFor="let reason of reasons"
+                  [value]="reason"
+                >
+                  {{ reasonLabels[reason] }}
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <div class="modal-form-actions mt-4">
+
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Annuler
+              </button>
+
+              <button
+                class="btn btn-danger"
+                [disabled]="f.invalid"
+                type="submit"
+              >
+                <i class="fas fa-user-times me-2"></i>
+                Confirmer
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- MODALE INFORMATION -->
+  <!-- ===================================================== -->
+
+  <div
+    class="modal fade"
+    id="infoModal"
+    tabindex="-1"
+    aria-labelledby="infoModalLabel"
+    aria-hidden="true"
+  >
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div class="modal-header border-0">
+
+          <h5
+            class="modal-title fw-semibold"
+            id="infoModalLabel"
+          >
+            <i class="fas fa-info-circle text-primary me-2"></i>
+            Information
+          </h5>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer"
+          ></button>
+
+        </div>
+
+
+        <div class="modal-body text-center py-4">
+
+          <div class="success-icon mb-3">
+            <i class="fas fa-check"></i>
+          </div>
+
+          <p class="fw-semibold mb-0">
+            {{ info }}
+          </p>
+
+        </div>
+
+
+        <div class="modal-footer border-0 justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-primary px-4"
+            data-bs-dismiss="modal"
+          >
+            <i class="fas fa-check me-2"></i>
+            Fermer
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

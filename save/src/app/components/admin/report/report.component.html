@@ -1,0 +1,1695 @@
+<div class="container-fluid px-4">
+
+  <!-- ========================================================= -->
+  <!-- PAGE HEADER -->
+  <!-- ========================================================= -->
+
+  <div
+    class="page-header d-flex flex-wrap align-items-center justify-content-between gap-3 mt-4 mb-4">
+
+    <div *ngIf="setting$ | async as setting">
+      <h2 class="page-title {{ setting.textColor }}">
+        <span class="page-title-icon">
+          <i class="fa fa-file"></i>
+        </span>
+        Rapports
+      </h2>
+
+      <p class="page-subtitle mb-0 {{ setting.textColor }}">
+        Gestion, suivi et statistiques des rapports
+      </p>
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- BREADCRUMB -->
+  <!-- ========================================================= -->
+
+  <ol class="breadcrumb mb-4">
+
+    <li class="breadcrumb-item">
+      <a routerLink="/dashboard" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <i class="fa fa-home me-1"></i>
+        Tableau de bord
+      </a>
+    </li>
+
+    <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+      <i class="fa fa-file me-1"></i>
+      Rapports
+    </li>
+
+  </ol>
+
+
+  <!-- ========================================================= -->
+  <!-- STATISTICS BUTTON -->
+  <!-- ========================================================= -->
+
+  <div class="card page-action-card border-0 shadow-sm mb-4">
+
+    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+      <div class="d-flex align-items-center gap-3">
+
+        <div class="action-icon action-icon-dark">
+          <i class="fa fa-bar-chart"></i>
+        </div>
+
+        <div>
+          <h6 class="mb-1 fw-bold">
+            Statistiques
+          </h6>
+
+          <small class="text-muted">
+            Consultez les données des  rapports.
+          </small>
+        </div>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="btn btn-dark btn-sm px-3"
+        (click)="openStatModal()">
+
+        <i class="fa fa-pie-chart me-2"></i>
+        Statistiques
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- CARD MANAGEMENT -->
+  <!-- ========================================================= -->
+
+  <div class="card border-0 shadow-sm mb-4">
+
+    <!-- HEADER -->
+    <div class="card-header bg-transparent border-0 p-4">
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+        <div class="d-flex align-items-center gap-3">
+
+          <div class="section-icon">
+            <i class="fa fa-credit-card"></i>
+          </div>
+
+          <div>
+
+            <h4 class="mb-1 fw-bold">
+              Gestion des rapports
+            </h4>
+
+            <p class="text-muted mb-0 small">
+              Gérez les rapports des administrateurs.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- ADD BUTTON -->
+
+        <button
+          type="button"
+          class="btn btn-primary btn-sm px-3"
+          data-bs-toggle="modal"
+          data-bs-target="#addPaymentModal"
+          (click)="openAddModal()">
+
+          <i class="fa fa-plus-circle me-2"></i>
+          Ajouter un rapport
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- BODY -->
+
+    <div class="card-body px-4 pb-4">
+
+      <div class="table-card">
+
+        <div class="table-responsive">
+
+          <table
+            id="datatablesSimple"
+            class="table table-hover align-middle mb-0">
+
+            <thead>
+
+              <tr>
+
+                <th>
+                  <i class="fa fa-users me-1"></i>
+                  Utilisateurs
+                </th>
+
+                <th>
+                  <i class="fa fa-credit-card me-1"></i>
+                  Nombre des rapports
+                </th>
+
+                <th class="text-center">
+                  <i class="fa fa-cogs me-1"></i>
+                  Action
+                </th>
+
+              </tr>
+
+            </thead>
+
+            <tbody></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- CARD LIST MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="reportsModal"
+    tabindex="-1"
+    aria-labelledby="reportsModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-credit-card"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="cardsModalLabel">
+
+                Liste des rapports
+
+              </h4>
+
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Rapports associées à utilisateur sélectionné
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <!-- CUSTOMER SUMMARY -->
+
+          <div class="customer-summary-card mb-4">
+
+            <div class="customer-summary-icon">
+              <i class="fa fa-user"></i>
+            </div>
+
+            <div class="customer-summary-content">
+
+              <span class="summary-label">
+                Utilisateur
+              </span>
+
+              <h5 class="mb-1 fw-bold">
+                {{ userName }}
+              </h5>
+
+              <small class="text-muted">
+                <i class="fa fa-credit-card me-1"></i>
+                Liste des rapports enregistrées
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <!-- TABLE -->
+
+          <div class="table-card">
+
+            <div class="table-responsive">
+
+              <table
+                id="reportsTable"
+                class="table table-hover align-middle mb-0">
+
+                <thead>
+
+                  <tr>
+
+                    <th class="text-center">
+                      <i class="fa fa-hashtag me-1"></i>
+                      TYPE
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fa fa-calendar me-1"></i>
+                      DATE RAPPORT
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fa fa-calendar me-1"></i>
+                      DATE ENREGISTREMENT
+                    </th>
+
+                    <th class="text-center">
+                      ACTIONS
+                    </th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody></tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-light border btn-sm px-3"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- CARD DETAIL MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="detailModal"
+    tabindex="-1"
+    aria-labelledby="detailModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-info-circle"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="detailModalLabel">
+
+                Détail du rapport
+              </h4>
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Informations détaillées du rapport
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <div class="row g-4">
+
+            <!-- ================================================= -->
+            <!-- CARD INFORMATION -->
+            <!-- ================================================= -->
+
+            <div class="col-md-6">
+
+              <div class="detail-panel h-100">
+
+                <div class="detail-panel-header">
+
+                  <div class="detail-panel-icon">
+                    <i class="fa fa-credit-card"></i>
+                  </div>
+
+                  <div>
+
+                    <h6 class="mb-0 fw-bold">
+                      Informations du rapport
+                    </h6>
+
+                    <small>
+                      Données principales
+                    </small>
+
+                  </div>
+
+                </div>
+
+
+                <div class="detail-panel-body">
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-hashtag"></i>
+                      Type
+                    </span>
+
+                    <span class="detail-value">
+                      <b>{{ selectedReport?.reportType }}</b>
+                    </span>
+
+                  </div>
+
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-calendar"></i>
+                     Date du rapport
+                    </span>
+
+                    <span class="detail-value">
+                      {{ selectedReport?.date }}
+                    </span>
+
+                  </div>
+
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-calendar"></i>
+                     Date d'enregistrement
+                    </span>
+
+                    <span class="detail-value">
+                      {{ selectedReport?.createdAt }}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- CUSTOMER / ADMIN -->
+            <!-- ================================================= -->
+
+            <div class="col-md-6">
+
+              <div class="detail-panel h-100">
+
+                <div class="detail-panel-header">
+
+                  <div class="detail-panel-icon">
+                    <i class="fa fa-users"></i>
+                  </div>
+
+                  <div>
+
+                    <h6 class="mb-0 fw-bold">
+                      Résumé
+                    </h6>
+
+                    <small>
+                      Résumé du rapport
+                    </small>
+
+                  </div>
+
+                </div>
+
+
+                <div class="detail-panel-body">
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-user"></i>
+                      Résumé
+                    </span>
+
+                    <span class="detail-value">
+                      {{ selectedReport?.summary }}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-light border btn-sm px-3"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- ADD CARD MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="addReportModal"
+    tabindex="-1"
+    aria-labelledby="addReportModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-plus"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="addCardModalLabel">
+
+                Ajouter un rapport
+              </h4>
+
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Associez un rapport à un utilisateur
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <form
+            #f="ngForm"
+            (ngSubmit)="addReport(f)"
+            novalidate>
+
+            <!-- USER -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="customerId"
+                class="form-label-modern">
+
+                <i class="fa fa-user"></i>
+                Type de rapport
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-users input-icon"></i>
+
+                <select
+                  id="reportType"
+                  name="reportType"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="report.reportType"
+                  #reportTypeModel="ngModel"
+                  required
+                  [class.is-invalid]="
+                    reportTypeModel.invalid &&
+                    reportTypeModel.touched
+                  ">
+
+                  <option
+                    [ngValue]="null"
+                    disabled>
+
+                    -- Sélectionnez un type --
+
+                  </option>
+
+                  <option
+                    *ngFor="let type of types"
+                    [value]="type">
+
+                    {{ type }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  reportTypeModel.invalid &&
+                  reportTypeModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="reportTypeModel.hasError('required')">
+                  Le type de rapport est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+
+
+
+            <!-- DATE -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="date"
+                class="form-label-modern">
+
+                <i class="fas fa-money-bill-wave"></i>
+                Date du rapport
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-calculator input-icon"></i>
+
+                <input
+                  id="date"
+                  type="date"
+                  name="date"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="report.date"
+                  #dateModel="ngModel"
+                  [class.is-invalid]="
+                  dateModel.invalid &&
+                  dateModel.touched
+                  "
+                  required />
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  dateModel.invalid &&
+                  dateModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf=" dateModel.hasError('required')">
+                  La date est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- SUMMARY -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="salaryMonth"
+                class="form-label-modern">
+
+                <i class="fa fa-calendar"></i>
+                Résumé
+
+                <span class="required-star">*</span>
+
+              </label>
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-calendar input-icon"></i>
+
+                <textarea
+                  id="summary"
+                  type="text"
+                  name="summary"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="report.summary"
+                  #summaryModel="ngModel"
+                  [class.is-invalid]="
+                    summaryModel.invalid &&
+                    summaryModel.touched
+                  "
+                  required></textarea>
+
+              </div>
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  summaryModel.invalid &&
+                  summaryModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="summaryModel.hasError('required')">
+                  Le résumé est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- INFO -->
+
+            <div class="form-info-box">
+
+              <i class="fa fa-info-circle"></i>
+
+              <span>
+                Vérifiez les informations avant d'enregistrer
+                le rapport.
+              </span>
+
+            </div>
+
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                type="button"
+                class="btn btn-light border btn-sm px-3"
+                data-bs-dismiss="modal">
+
+                <i class="fa fa-times me-1"></i>
+                Annuler
+
+              </button>
+
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-sm px-3"
+                [disabled]="f.invalid">
+
+                <i class="fa fa-check me-2"></i>
+                Enregistrer
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- STATISTICS MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="statModal"
+    tabindex="-1"
+    aria-labelledby="statModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-bar-chart"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="statModalLabel">
+
+                Statistiques
+
+              </h4>
+
+              <small class="modal-header-subtitle">
+                Analyse des cartes par période
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <!-- =================================================== -->
+          <!-- CARDS STATISTICS -->
+          <!-- =================================================== -->
+
+          <div class="cards-statistics-container">
+
+
+          <!-- =================================================== -->
+          <!-- CARDS STATISTICS -->
+          <!-- =================================================== -->
+
+          <div class="cards-statistics-container">
+
+            <!-- HEADER -->
+
+            <div class="statistics-header">
+
+              <div class="statistics-title">
+
+                <div class="statistics-title-icon">
+                  <i class="fa fa-bar-chart"></i>
+                </div>
+
+                <div>
+
+                  <h3>
+                    Statistiques des rapports
+                  </h3>
+
+                  <p>
+                    Consultez les rapports par date.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- FILTER -->
+
+            <div class="statistics-filter-card">
+
+              <div class="filter-header">
+
+                <div class="filter-header-icon">
+                  <i class="fa fa-filter"></i>
+                </div>
+
+                <div>
+
+                  <strong>
+                    Filtrer les résultats
+                  </strong>
+
+                  <span>
+                    Sélectionnez une période pour afficher les rapports.
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <div class="row g-4">
+
+                <!-- YEAR -->
+
+                <div class="col-md-6">
+
+                  <label class="statistics-form-label">
+
+                    <i class="fa fa-calendar"></i>
+                    Date
+
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="statistics-select-wrapper">
+
+                    <i class="fa fa-calendar statistics-select-icon"></i>
+
+                    <input
+                      type = "date"
+                      class="form-control statistics-select"
+                      (change)="onDateChange($event)"
+                      required>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- RESULTS -->
+
+            <div
+              *ngIf="date"
+              class="statistics-results">
+
+              <!-- RESULT HEADER -->
+
+              <div class="results-header">
+
+                <div class="results-title">
+
+                  <div class="results-title-icon">
+                    <i class="fa fa-list-alt"></i>
+                  </div>
+
+                  <div>
+
+                    <h4 *ngIf="date">
+                      Liste des  rapport du {{ date | date:'dd/MM' }}
+                    </h4>
+
+                    <span>
+                      Détail des rapport enregistrées pour la période sélectionnée.
+                    </span>
+
+                  </div>
+
+                </div>
+
+
+                <div class="results-count">
+
+                  <i class="fas fa-money-bill-wave"></i>
+
+                  <strong>
+                    {{ reportsDate?.length || 0 }}
+                  </strong>
+
+                  <span>
+                    carte{{ (reportsDate?.length || 0) > 1 ? 's' : '' }}
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <!-- TABLE -->
+
+              <div class="statistics-table-wrapper">
+
+                <div class="reports-container">
+
+                  <div class="report-card" *ngFor="let reportDate of reportsDate">
+
+                    <!-- PARTIE GAUCHE -->
+                    <div class="report-info">
+
+                      <div class="info-row">
+                        <span class="label">Type du rapport</span>
+                        <span class="value type">
+                          {{ reportDate.reportType }}
+                        </span>
+                      </div>
+
+                      <div class="info-row">
+                        <span class="label">Date du rapport</span>
+                        <span class="value">
+                          {{ reportDate.date | date:'dd/MM/yyyy' }}
+                        </span>
+                      </div>
+
+                      <div class="info-row">
+                        <span class="label">Date d'enregistrement</span>
+                        <span class="value">
+                          {{ reportDate.createdAt | date:'dd/MM/yyyy HH:mm' }}
+                        </span>
+                      </div>
+
+                      <div class="info-row">
+                        <span class="label">Utilisateur</span>
+                        <span class="value">
+                          {{ reportDate.userLastName }} {{ reportDate.userFirstName }}
+                        </span>
+                      </div>
+
+                    </div>
+
+
+                    <!-- PARTIE DROITE -->
+                    <div class="report-summary">
+
+                      <h4>Résumé</h4>
+
+                      <p>
+                        {{ reportDate.summary }}
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-light border btn-sm px-3"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ========================================================= -->
+  <!-- EDIT CARD MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="updateReportModal"
+    tabindex="-1"
+    aria-labelledby="updateReportModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-plus"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="updatePaymentModalLabel">
+
+                Modifier un rapport
+              </h4>
+
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Modifier les informations du rapport
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <form
+            #f="ngForm"
+            (ngSubmit)="updReport(f)"
+            novalidate>
+
+            <!-- USER -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="customerId"
+                class="form-label-modern">
+
+                <i class="fa fa-user"></i>
+                Type de rapport
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-users input-icon"></i>
+
+                <select
+                  id="reportType"
+                  name="reportType"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="report.reportType"
+                  #reportTypeModel="ngModel"
+                  required
+                  [class.is-invalid]="
+                    reportTypeModel.invalid &&
+                    reportTypeModel.touched
+                  ">
+
+                  <option
+                    [ngValue]="null"
+                    disabled>
+
+                    -- Sélectionnez un type --
+
+                  </option>
+
+                  <option
+                    *ngFor="let type of types"
+                    [value]="type">
+
+                    {{ type }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  reportTypeModel.invalid &&
+                  reportTypeModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="reportTypeModel.hasError('required')">
+                  Le type de rapport est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+            <!-- DATE -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="date"
+                class="form-label-modern">
+
+                <i class="fas fa-money-bill-wave"></i>
+                Date du rapport
+
+                <span class="required-star">*</span>
+
+              </label>
+
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-calculator input-icon"></i>
+
+                <input
+                  id="date"
+                  type="date"
+                  name="date"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="report.date"
+                  #dateModel="ngModel"
+                  [class.is-invalid]="
+                  dateModel.invalid &&
+                  dateModel.touched
+                  "
+                  required />
+
+              </div>
+
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  dateModel.invalid &&
+                  dateModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf=" dateModel.hasError('required')">
+                  La date est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- SUMMARY -->
+
+            <div class="form-group-modern mb-4">
+
+              <label
+                for="salaryMonth"
+                class="form-label-modern">
+
+                <i class="fa fa-calendar"></i>
+                Résumé
+
+                <span class="required-star">*</span>
+
+              </label>
+
+              <div class="input-icon-wrapper">
+
+                <i class="fa fa-calendar input-icon"></i>
+
+                <textarea
+                  id="summary"
+                  type="text"
+                  name="summary"
+                  class="form-control form-control-modern input-with-icon"
+                  [(ngModel)]="report.summary"
+                  #summaryModel="ngModel"
+                  [class.is-invalid]="
+                    summaryModel.invalid &&
+                    summaryModel.touched
+                  "
+                  required></textarea>
+
+              </div>
+
+              <div
+                class="invalid-feedback-custom"
+                *ngIf="
+                  summaryModel.invalid &&
+                  summaryModel.touched
+                ">
+
+                <i class="fa fa-exclamation-circle"></i>
+
+                <span *ngIf="summaryModel.hasError('required')">
+                  Le résumé est obligatoire.
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- INFO -->
+
+            <div class="form-info-box">
+
+              <i class="fa fa-info-circle"></i>
+
+              <span>
+                Vérifiez les informations avant de valider l'opération.
+              </span>
+
+            </div>
+
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                type="button"
+                class="btn btn-light border btn-sm px-3"
+                data-bs-dismiss="modal">
+
+                <i class="fa fa-times me-1"></i>
+                Annuler
+
+              </button>
+
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-sm px-3"
+                [disabled]="f.invalid">
+
+                <i class="fa fa-check me-2"></i>
+                Modifier
+
+              </button>
+
+            </div>
+
+          </form>
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+<!-- ========================================================= -->
+  <!-- SUCCESS / INFORMATION MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="infoModal"
+    tabindex="-1"
+    aria-labelledby="infoModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content modern-modal">
+
+        <div class="modal-header border-0">
+
+          <h5
+            class="modal-title fw-bold"
+            id="infoModalLabel">
+
+            <i class="fa fa-info-circle text-primary me-2"></i>
+            Information
+
+          </h5>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body text-center px-4 pb-4">
+
+          <div class="success-icon mb-3">
+
+            <i class="fa fa-check"></i>
+
+          </div>
+
+
+          <div *ngIf="statusInfo">
+
+            <h5 class="fw-bold text-success">
+              Paiement enregistré !
+            </h5>
+
+            <p class="text-muted mb-0">
+              Le paiement a été enregistré avec succès.
+            </p>
+
+          </div>
+
+
+          <div *ngIf="!statusInfo">
+
+            <h5 class="fw-bold text-success">
+              Paiement modifié !
+            </h5>
+
+            <p class="text-muted mb-0">
+              Les informations de la carte ont été modifiées avec succès.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer border-0 justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-primary btn-sm px-4"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-check me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+<!-- ============================================================= -->
+<!-- DELETE CARD MODAL -->
+<!-- ============================================================= -->
+
+<div
+  class="modal fade"
+  id="deleteModal"
+  tabindex="-1"
+  aria-labelledby="deleteModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+
+    <div class="modal-content modern-modal">
+
+      <!-- HEADER -->
+
+      <div class="modal-header border-0">
+
+        <div class="modal-title-wrapper">
+
+          <div class="modal-danger-icon">
+            <i class="fa fa-trash"></i>
+          </div>
+
+          <div>
+
+            <h5
+              class="modal-title fw-bold"
+              id="deleteModalLabel">
+
+              Suppression
+
+            </h5>
+
+            <small class="text-muted">
+              Action définitive
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+
+      </div>
+
+
+      <!-- BODY -->
+
+      <div class="modal-body text-center px-4">
+
+        <div class="confirmation-icon confirmation-icon-danger">
+
+          <i class="fa fa-trash"></i>
+
+        </div>
+
+
+        <h5 class="fw-bold mb-2">
+          Confirmer la suppression
+        </h5>
+
+
+        <p class="text-muted mb-3">
+
+          Voulez-vous vraiment supprimer ce rapport?
+
+        </p>
+
+
+        <div
+          class="selected-card compact"
+          *ngIf="selectedReport">
+
+          <div class="selected-card-icon">
+            <i class="fa fa-credit-card"></i>
+          </div>
+
+          <div class="selected-card-content text-start">
+
+            <span class="selected-card-label">
+              Rapport
+            </span>
+
+            <strong>
+              {{ selectedReport?.date }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <div class="danger-info-box mt-3">
+
+          <i class="fa fa-exclamation-triangle"></i>
+
+          <span>
+            Cette action est irréversible.
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- FOOTER -->
+
+      <div class="modal-footer border-0">
+
+        <button
+          type="button"
+          class="btn btn-light border btn-sm"
+          data-bs-dismiss="modal">
+
+          <i class="fa fa-times me-1"></i>
+          Annuler
+
+        </button>
+
+
+        <button
+          type="button"
+          class="btn btn-danger btn-sm"
+          *ngIf="selectedReport"
+          (click)="deleteReport(selectedReport?.publicId!)">
+
+          <i class="fa fa-trash me-1"></i>
+          Supprimer
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+

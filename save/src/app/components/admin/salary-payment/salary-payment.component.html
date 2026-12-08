@@ -1,0 +1,3553 @@
+<div class="container-fluid px-4">
+
+  <!-- =========================================================
+       EN-TÊTE DE PAGE
+  ========================================================== -->
+  <h2
+    class="mt-4 {{ setting.textColor }}"
+    *ngIf="setting$ | async as setting">
+
+    <span class="page-title-icon">
+      <i class="fas fa-cash-register me-2"></i>
+    </span>
+
+    Rémunérations
+  </h2>
+
+  <ol class="breadcrumb mb-4">
+
+    <li class="breadcrumb-item">
+      <a routerLink="/dashboard" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <i class="fa fa-home me-1"></i>
+        Tableau de bord
+      </a>
+    </li>
+
+    <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+      <i class="fas fa-cash-register"></i>
+      Paiements
+    </li>
+
+  </ol>
+
+
+  <!-- =========================================================
+       ACTIONS RAPIDES
+  ========================================================== -->
+  <div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+        <div>
+
+          <div class="d-flex align-items-center mb-1">
+
+            <div class="section-icon me-3">
+              <i class="fa fa-dashboard"></i>
+            </div>
+
+            <h5 class="mb-0 fw-semibold">
+              Gestion des rémunérations
+            </h5>
+
+          </div>
+
+          <p class="text-muted mb-0 small">
+            Consultez, ajoutez et gérez les opérations de rémunération.
+          </p>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="btn btn-dark btn-sm"
+          (click)="openStatModal()">
+
+          <i class="fa fa-pie-chart me-2"></i>
+          Statistiques
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       LISTE DES CAISSES
+  ========================================================== -->
+  <div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+      <div>
+
+        <h5 class="mb-1 fw-semibold">
+
+          <i class="fas fa-table me-2"></i>
+
+          Liste des caisses
+
+        </h5>
+
+        <small class="text-muted">
+          Historique des opérations enregistrées
+        </small>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="btn btn-primary btn-sm"
+        (click)="openAddModal()">
+
+        <i class="fa fa-plus-circle me-2"></i>
+
+        Ajouter une rémunération
+
+      </button>
+
+    </div>
+
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table
+          id="datatablesSimple"
+          class="table table-hover align-middle mb-0">
+
+          <thead class="table-light">
+
+            <tr>
+
+              <th>
+                <i class="fa fa-user me-1 text-muted"></i>
+                UTILISATEUR
+              </th>
+
+              <th>
+                <i class="fa fa-database me-1 text-muted"></i>
+                NB PAIEMENTS
+              </th>
+
+              <th>
+                <i class="fa fa-database me-1 text-muted"></i>
+                NB PAIEMENTS ATTENTE
+              </th>
+
+              <th class="text-center">
+                <i class="fa fa-cogs me-1 text-muted"></i>
+                ACTION
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <tbody></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- CARD LIST MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="paymentsModal"
+    tabindex="-1"
+    aria-labelledby="cardsModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-credit-card"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="cardsModalLabel">
+
+                Liste des rémunérations
+
+              </h4>
+
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Rémunérations associées à l'utilisateur sélectionné
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <!-- CUSTOMER SUMMARY -->
+
+          <div class="customer-summary-card mb-4">
+
+            <div class="customer-summary-icon">
+              <i class="fa fa-user"></i>
+            </div>
+
+            <div class="customer-summary-content">
+
+              <span class="summary-label">
+                Utilisateur
+              </span>
+
+              <h5 class="mb-1 fw-bold">
+                {{ userName }}
+              </h5>
+
+              <small class="text-muted">
+                <i class="fa fa-credit-card me-1"></i>
+                Liste des paiements enregistrées
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <!-- TABLE -->
+
+          <div class="table-card">
+
+            <div class="table-responsive">
+
+              <table
+                id="paymentsTable"
+                class="table table-hover align-middle mb-0">
+
+                <thead>
+
+                  <tr>
+                    <th class="text-center">
+                      <i class="fa fa-calendar me-1"></i>
+                      MOIS
+                    </th>
+                    <th class="text-center">
+                      <i class="fas fa-money-bill-wave me-1"></i>
+                      BRUT
+                      <span *ngIf="setting$ | async as setting">
+                        ({{ setting.currency }})
+                      </span>
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fas fa-money-bill-wave me-1"></i>
+                      DEDUCTION
+                      <span *ngIf="setting$ | async as setting">
+                        ({{ setting.currency }})
+                      </span>
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fas fa-money-bill-wave me-1"></i>
+                      INDEMNITE
+                      <span *ngIf="setting$ | async as setting">
+                        ({{ setting.currency }})
+                      </span>
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fa fa-credit-card"></i>
+                      METHODE
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fas fa-money-bill-wave me-1"></i>
+                      NET
+                      <span *ngIf="setting$ | async as setting">
+                        ({{ setting.currency }})
+                      </span>
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fa fa-cogs me-1"></i>
+                      STATUT
+                    </th>
+
+                    <th class="text-center">
+                      <i class="fa fa-download me-1"></i>
+                      PDF
+                    </th>
+
+                    <th class="text-center">
+                      ACTIONS
+                    </th>
+
+                  </tr>
+
+                </thead>
+
+                <tbody></tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-light border btn-sm px-3"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- CARD DETAIL MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="detailModal"
+    tabindex="-1"
+    aria-labelledby="detailModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg ">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-info-circle"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="detailModalLabel">
+
+                Détail d'une rémunération
+              </h4>
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Informations détaillées d'une rémunération
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <div class="row g-4">
+
+            <!-- ================================================= -->
+            <!-- CARD INFORMATION -->
+            <!-- ================================================= -->
+
+            <div class="col-md-6">
+
+              <div class="detail-panel h-100">
+
+                <div class="detail-panel-header">
+
+                  <div class="detail-panel-icon">
+                    <i class="fa fa-credit-card"></i>
+                  </div>
+
+                  <div>
+
+                    <h6 class="mb-0 fw-bold">
+                      Informations d'une rémunération
+                    </h6>
+
+                    <small>
+                      Données principales
+                    </small>
+
+                  </div>
+
+                </div>
+
+
+                <div class="detail-panel-body">
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-hashtag"></i>
+                      Référence
+                    </span>
+
+                    <span class="detail-value">
+                      <b>{{ selectedSalaryPayment?.reference }}</b>
+                    </span>
+
+                  </div>
+
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fas fa-money-bill-wave"></i>
+                      Salaire brut
+                    </span>
+
+                    <span class="detail-value">
+                      <b>
+                        {{ selectedSalaryPayment?.grossAmount | number:'1.2-2' }}
+                        <span *ngIf="setting$ | async as setting">
+                          {{ setting.currency }}
+                        </span>
+                      </b>
+                    </span>
+
+                  </div>
+
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-arrow-circle-down text-danger"></i>
+                      Déduction
+                    </span>
+
+                    <span class="detail-value">
+                      <b>
+                        {{ selectedSalaryPayment?.deduction | number:'1.2-2' }}
+                        <span *ngIf="setting$ | async as setting">
+                          {{ setting.currency }}
+                        </span>
+                      </b>
+                    </span>
+
+                  </div>
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-arrow-circle-down text-success"></i>
+                      Indemnité
+                    </span>
+
+                    <span class="detail-value">
+                      <b>
+                        {{ selectedSalaryPayment?.indemnity | number:'1.2-2' }}
+                        <span *ngIf="setting$ | async as setting">
+                          {{ setting.currency }}
+                        </span>
+                      </b>
+                    </span>
+
+                  </div>
+
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-money-bill-wave"></i>
+                      Salaire net
+                    </span>
+
+                    <span class="detail-value">
+                      <b class="text-danger">
+                        {{ selectedSalaryPayment?.netAmount | number:'1.2-2' }}
+                        <span *ngIf="setting$ | async as setting">
+                          {{ setting.currency }}
+                        </span>
+                      </b>
+                    </span>
+
+                  </div>
+
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-calendar"></i>
+                     Date du paiement
+                    </span>
+
+                    <span class="detail-value">
+                      {{ selectedSalaryPayment?.paymentDate | date:'dd/MM/yyyy' }}
+                    </span>
+
+                  </div>
+
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-calculator"></i>
+                     Date d'enregistrement
+                    </span>
+
+                    <span class="detail-value">
+                      <b>
+                        {{ selectedSalaryPayment?.createdAt | date:'dd/MM/yyyy h:m' }}
+                      </b>
+                    </span>
+
+                  </div>
+
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-flag"></i>
+                      Statut
+                    </span>
+
+                    <span class="detail-value">
+
+                      <span
+                        class="card-status status-active">
+
+                        <i class="fa fa-hourglass-half me-1"></i>
+                        En attente
+
+                      </span>
+
+                    </span>
+
+                  </div>
+
+
+                  <div
+                    class="detail-item"
+                    *ngIf="selectedSalaryPayment?.paymentMethod">
+
+                    <span class="detail-label">
+                      <i class="fa fa-cogs"></i>
+                     Methode de paiement
+                    </span>
+
+                    <span class="detail-value">
+                      {{ selectedSalaryPayment?.paymentMethod | titlecase}}
+                    </span>
+
+                  </div>
+
+
+                  <div
+                    class="detail-item"
+                    *ngIf="selectedSalaryPayment?.notes">
+
+                    <span class="detail-label">
+                      <i class="fa fa-money"></i>
+                      Notes
+                    </span>
+
+                    <span class="detail-value">
+                      {{ selectedSalaryPayment?.notes }}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- CUSTOMER / ADMIN -->
+            <!-- ================================================= -->
+
+            <div class="col-md-6">
+
+              <div class="detail-panel h-100">
+
+                <div class="detail-panel-header">
+
+                  <div class="detail-panel-icon">
+                    <i class="fa fa-users"></i>
+                  </div>
+
+                  <div>
+
+                    <h6 class="mb-0 fw-bold">
+                      Utilisateur & administrateur
+                    </h6>
+
+                    <small>
+                      Informations des utilisateurs et admin
+                    </small>
+
+                  </div>
+
+                </div>
+
+
+                <div class="detail-panel-body">
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-user"></i>
+                      Utilisateur
+                    </span>
+
+                    <span class="detail-value">
+                      <b>
+                        {{ selectedSalaryPayment?.userName | uppercase }}
+                      </b>
+                    </span>
+
+                  </div>
+
+
+                  <div class="detail-divider">
+                    <span>Administrateur</span>
+                  </div>
+
+
+                  <div class="detail-item">
+
+                    <span class="detail-label">
+                      <i class="fa fa-user-circle"></i>
+                      Admin
+                    </span>
+
+                    <span class="detail-value">
+                      <b>
+                        {{ selectedSalaryPayment?.adminName| uppercase }}
+                      </b>
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-light border btn-sm px-3"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       MODALE : AJOUT D'UNE REMUNERATION
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="addPaymentModal"
+    tabindex="-1"
+    aria-labelledby="addPaymentModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+      <div class="modal-content">
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-plus"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="addCardModalLabel">
+
+                Ajouter une rémunération
+              </h4>
+
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Associez une nouvelle rémunération à un utilisateur
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+          <form
+            #f="ngForm"
+            (ngSubmit)="addPayment(f)"
+            novalidate>
+
+            <div class="row">
+              <div class="col-md-6">
+                <!-- CUSTOMER -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="customerId"
+                    class="form-label-modern">
+
+                    <i class="fa fa-user"></i>
+                    Utilisateur
+
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-user input-icon"></i>
+
+                    <select
+                      id="userId"
+                      name="userId"
+                      (change)="onContractChange($event)"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.userId"
+                      #userModel="ngModel"
+                      required
+                      [class.is-invalid]="
+                        userModel.invalid &&
+                        userModel.touched
+                      ">
+
+                      <option
+                        [ngValue]="0"
+                        disabled>
+
+                        -- Sélectionnez un utilisateur --
+
+                      </option>
+
+                      <option
+                        *ngFor="let user of users"
+                        [value]="user.id">
+
+                        {{ user.userProfile.lastName| uppercase }}
+                        {{ user.userProfile.firstName | titlecase }}
+
+                      </option>
+
+                    </select>
+
+                  </div>
+
+
+                  <div
+                    class="invalid-feedback-custom"
+                    *ngIf="
+                      userModel.invalid &&
+                      userModel.touched
+                    ">
+
+                    <i class="fa fa-exclamation-circle"></i>
+
+                    <span *ngIf="userModel.hasError('required')">
+                      L'utilisateur est obligatoire.
+                    </span>
+
+                  </div>
+
+                </div>
+
+                <!-- CONTRACT -->
+
+                <div class="form-group-modern mb-4" *ngIf="userId">
+
+                  <label
+                    for="customerId"
+                    class="form-label-modern">
+
+                    <i class="fa fa-calculator"></i>
+                    Contrat
+
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-calculator input-icon"></i>
+
+                    <select
+                      [value]="contractPublicId"
+                      id="contractPublicId"
+                      name="contractPublicId"
+                      (change)="onUnpaidMonthChange($event)"
+                      class="form-control form-control-modern input-with-icon"
+                      required>
+
+                      <option
+                        value="null"
+                        selected
+                        disabled>
+
+                        -- Sélectionnez un contrat --
+
+                      </option>
+
+                      <option
+                        *ngFor="let contract of contracts"
+                        [value]="contract.publicId">
+                          <span *ngIf="contract.endDate">
+                          {{ contract.startDate | date:'dd/MM/yyyy' }} - {{ contract.endDate | date:'dd/MM/yyyy' }} => {{ contract.monthlySalary| number: '1.2-2'}}
+                          </span>
+                          <span *ngIf="!contract.endDate">
+                          {{ contract.startDate | date:'dd/MM/yyyy' }} => {{ contract.monthlySalary| number: '1.2-2'}}
+                          </span>
+                      </option>
+
+                    </select>
+
+                  </div>
+
+                </div>
+
+                <!-- MONTH -->
+
+                <div class="form-group-modern mb-4" *ngIf="userId && contractPublicId">
+
+                  <label
+                    for="month"
+                    class="form-label-modern">
+
+                    <i class="fa fa-calendar"></i>
+                    Mois
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+                    <i class="fa fa-calendar input-icon"></i>
+
+                    <select
+                      id="salaryMonth"
+                      name="salaryMonth"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.salaryMonth"
+                      #monthModel="ngModel"
+                      required
+                      [class.is-invalid]="
+                        monthModel.invalid &&
+                        monthModel.touched
+                      ">
+
+                      <option
+                        value="null"
+                        disabled
+                        required>
+
+                        -- Sélectionnez un mois --
+
+                      </option>
+
+                      <option
+                        *ngFor="let month of yearMonths"
+                        [value]="month">
+
+                        {{ month }}
+
+                      </option>
+
+                    </select>
+
+                  </div>
+
+
+                  <div
+                    class="invalid-feedback-custom"
+                    *ngIf="
+                      monthModel.invalid &&
+                      monthModel.touched
+                    ">
+
+                    <i class="fa fa-exclamation-circle"></i>
+
+                    <span *ngIf="monthModel.hasError('required')">
+                      Le mois est obligatoire.
+                    </span>
+
+                  </div>
+
+                </div>
+
+
+                <!-- GROSS AMOUNT -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="grossAmount"
+                    class="form-label-modern">
+
+                    <i class="fas fa-money-bill-wave"></i>
+                    Salaire brut
+
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-money-bill-wave input-icon"></i>
+
+                    <input
+                      id="grossAmount"
+                      type="number"
+                      name="grossAmount"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.grossAmount"
+                      #grossAmountModel="ngModel"
+                      required
+                      min="0"
+                      step="0.01"
+                      placeholder="Ex. 10000"
+                      [class.is-invalid]="
+                      grossAmountModel.invalid &&
+                        grossAmountModel.touched
+                      " />
+
+                  </div>
+
+
+                  <div
+                    class="invalid-feedback-custom"
+                    *ngIf="
+                      grossAmountModel.invalid &&
+                      grossAmountModel.touched
+                    ">
+
+                    <i class="fa fa-exclamation-circle"></i>
+
+                    <span *ngIf="grossAmountModel.hasError('required')">
+                      Le salaire net est obligatoire.
+                    </span>
+
+                    <span *ngIf="grossAmountModel.hasError('min')">
+                      Le salairen net doit être supérieur ou égal à 0.
+                    </span>
+
+                  </div>
+
+                </div>
+
+                <!-- REDUCTION -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="deduction"
+                    class="form-label-modern">
+
+                    <i class="fas fa-money-bill-wave"></i>
+                    Deduction
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-money-bill-wave input-icon"></i>
+
+                    <input
+                      id="deduction"
+                      type="number"
+                      name="deduction"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.deduction"
+                      min="0"
+                      step="0.01"
+                      placeholder="Ex. 10000" />
+
+                  </div>
+
+                </div>
+
+                <!-- INDEMNITY AMOUNT -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="indemnity"
+                    class="form-label-modern">
+
+                    <i class="fas fa-money-bill-wave"></i>
+                    Indemnité
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-money-bill-wave input-icon"></i>
+
+                    <input
+                      id="indemnity"
+                      type="number"
+                      name="indemnity"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.indemnity"
+                      min="0"
+                      step="0.01"
+                      placeholder="Ex. 10000" />
+
+                  </div>
+
+                </div>
+
+
+                <!-- INDEMNITY AMOUNT -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="paymentDate"
+                    class="form-label-modern">
+
+                    <i class="fas fa-money-bill-wave"></i>
+                    Date de paiement
+
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-calculator input-icon"></i>
+
+                    <input
+                      id="paymentDate"
+                      type="datetime-local"
+                      name="paymentDate"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.paymentDate"
+                      #paymentDateModel="ngModel"
+                      [class.is-invalid]="
+                      paymentDateModel.invalid &&
+                      paymentDateModel.touched
+                      "
+                      required />
+
+                  </div>
+
+
+                  <div
+                    class="invalid-feedback-custom"
+                    *ngIf="
+                      paymentDateModel.invalid &&
+                      paymentDateModel.touched
+                    ">
+
+                    <i class="fa fa-exclamation-circle"></i>
+
+                    <span *ngIf=" paymentDateModel.hasError('required')">
+                      La date est obligatoire.
+                    </span>
+
+                  </div>
+
+                </div>
+              </div>
+              <div class="col-md-6">
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="description"
+                    class="form-label-modern">
+
+                    <i class="fas fa-pencil"></i>
+                    Description
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-pencil input-icon"></i>
+
+                    <textarea
+                      id="description"
+                      name="description"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.description"
+                      rows="5"
+                      placeholder="Tapez votre description ici..." ></textarea>
+
+                  </div>
+
+                </div>
+
+                <!-- NOTES -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="notes"
+                    class="form-label-modern">
+
+                    <i class="fas fa-pencil"></i>
+                    Note
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-pencil input-icon"></i>
+
+                    <textarea
+                      id="notes"
+                      name="notes"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.notes"
+                      rows="6"
+                      placeholder="Tapez votre note ici..." ></textarea>
+
+                  </div>
+
+                </div>
+
+                 <!-- METHODE -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="paymentMethod"
+                    class="form-label-modern">
+
+                    <i class="fa fa-cogs"></i>
+                    Methode de paiement
+
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-cogs input-icon"></i>
+
+                    <select
+                      id="paymentMethod"
+                      name="paymentMethod"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.paymentMethod"
+                      #paymentMethodModel="ngModel"
+                      required
+                      [class.is-invalid]="
+                        paymentMethodModel.invalid &&
+                        paymentMethodModel.touched
+                      ">
+
+                      <option
+                        [ngValue]="null"
+                        disabled>
+
+                        -- Sélectionnez un mode de paiement --
+
+                      </option>
+
+                      <option
+                        *ngFor="let methode of methodes"
+                        [value]="methode">
+
+                        {{ methode | titlecase}}
+
+                      </option>
+
+                    </select>
+
+                  </div>
+
+
+                  <div
+                    class="invalid-feedback-custom"
+                    *ngIf="
+                      paymentMethodModel.invalid &&
+                      paymentMethodModel.touched
+                    ">
+
+                    <i class="fa fa-exclamation-circle"></i>
+
+                    <span *ngIf="userModel.hasError('required')">
+                      La methode de paiement est obligatoire.
+                    </span>
+
+                  </div>
+
+                  <div
+                    *ngIf="errorMessage"
+                    class="form-error-message">
+
+                    <i class="fa fa-exclamation-triangle me-2"></i>
+
+                    {{ errorMessage }}
+
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+
+
+            <!-- INFO -->
+
+            <div class="form-info-box">
+
+              <i class="fa fa-info-circle"></i>
+
+              <span>
+                Vérifiez les informations avant d'enregistrer
+                le paiement.
+              </span>
+
+            </div>
+
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                type="button"
+                class="btn btn-light border btn-sm px-3"
+                data-bs-dismiss="modal">
+
+                <i class="fa fa-times me-1"></i>
+                Annuler
+
+              </button>
+
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-sm px-3"
+                [disabled]="f.invalid">
+
+                <i class="fa fa-check me-2"></i>
+                Enregistrer
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- EDIT REMUNERATION MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="updatePaymentModal"
+    tabindex="-1"
+    aria-labelledby="updatePaymentModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-plus"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="updatePaymentModalLabel">
+
+                Modifier une rémunértion
+              </h4>
+
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Modifier les informations d'une rémunértion
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <form
+            #f="ngForm"
+            (ngSubmit)="updSalaryPayment(f)"
+            novalidate>
+
+            <div class="row">
+              <div class="col-md-6">
+                <!-- CUSTOMER -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="customerId"
+                    class="form-label-modern">
+
+                    <i class="fa fa-user"></i>
+                    Utilisateur
+
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-user input-icon"></i>
+
+                    <select
+                      id="userId"
+                      name="userId"
+                      (change)="onContractChange($event)"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.userId"
+                      #userModel="ngModel"
+                      required
+                      [class.is-invalid]="
+                        userModel.invalid &&
+                        userModel.touched
+                      ">
+
+                      <option
+                        [ngValue]="0"
+                        disabled>
+
+                        -- Sélectionnez un utilisateur --
+
+                      </option>
+
+                      <option
+                        *ngFor="let user of users"
+                        [value]="user.id">
+
+                        {{ user.userProfile.lastName| uppercase }}
+                        {{ user.userProfile.firstName | titlecase }}
+
+                      </option>
+
+                    </select>
+
+                  </div>
+
+
+                  <div
+                    class="invalid-feedback-custom"
+                    *ngIf="
+                      userModel.invalid &&
+                      userModel.touched
+                    ">
+
+                    <i class="fa fa-exclamation-circle"></i>
+
+                    <span *ngIf="userModel.hasError('required')">
+                      L'utilisateur est obligatoire.
+                    </span>
+
+                  </div>
+
+                </div>
+
+                <!-- CONTRACT -->
+
+                <div class="form-group-modern mb-4" *ngIf="userId">
+
+                  <label
+                    for="customerId"
+                    class="form-label-modern">
+
+                    <i class="fa fa-calculator"></i>
+                    Contrat
+
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-calculator input-icon"></i>
+
+                    <select
+                      [value]="contractPublicId"
+                      id="contractPublicId"
+                      name="contractPublicId"
+                      (change)="onUnpaidMonthChange($event)"
+                      class="form-control form-control-modern input-with-icon"
+                      required>
+
+                      <option
+                        value="null"
+                        selected
+                        disabled>
+
+                        -- Sélectionnez un contrat --
+
+                      </option>
+
+                      <option
+                        *ngFor="let contract of contracts"
+                        [value]="contract.publicId">
+
+                        <span *ngIf="contract.endDate">
+                          {{ contract.startDate | date:'dd/MM/yyyy' }} - {{ contract.endDate | date:'dd/MM/yyyy' }} => {{ contract.monthlySalary| number: '1.2-2'}}
+                        </span>
+                        <span *ngIf="!contract.endDate">
+                          {{ contract.startDate | date:'dd/MM/yyyy' }} => {{ contract.monthlySalary| number: '1.2-2'}}
+                        </span>
+
+                      </option>
+
+                    </select>
+
+                  </div>
+
+                </div>
+
+                <!-- MONTH -->
+
+                <div class="form-group-modern mb-4" *ngIf="userId && contractPublicId">
+
+                  <label
+                    for="month"
+                    class="form-label-modern">
+
+                    <i class="fa fa-calendar"></i>
+                    Mois
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+                    <i class="fa fa-calendar input-icon"></i>
+
+                    <select
+                      id="salaryMonth"
+                      name="salaryMonth"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.salaryMonth"
+                      #monthModel="ngModel"
+                      required
+                      [class.is-invalid]="
+                        monthModel.invalid &&
+                        monthModel.touched
+                      ">
+
+                      <option
+                        [ngValue]="null"
+                        disabled
+                        required>
+
+                        -- Sélectionnez un mois --
+
+                      </option>
+
+                      <option
+                        *ngFor="let month of yearMonths"
+                        [value]="month">
+
+                        {{ month }}
+
+                      </option>
+
+                    </select>
+
+                  </div>
+
+
+                  <div
+                    class="invalid-feedback-custom"
+                    *ngIf="
+                      monthModel.invalid &&
+                      monthModel.touched
+                    ">
+
+                    <i class="fa fa-exclamation-circle"></i>
+
+                    <span *ngIf="monthModel.hasError('required')">
+                      Le mois est obligatoire.
+                    </span>
+
+                  </div>
+
+                </div>
+
+
+                <!-- GROSS AMOUNT -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="grossAmount"
+                    class="form-label-modern">
+
+                    <i class="fas fa-money-bill-wave"></i>
+                    Salaire brut
+
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-calculator input-icon"></i>
+
+                    <input
+                      id="grossAmount"
+                      type="number"
+                      name="grossAmount"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.grossAmount"
+                      #grossAmountModel="ngModel"
+                      required
+                      min="0"
+                      step="0.01"
+                      placeholder="Ex. 10000"
+                      [class.is-invalid]="
+                      grossAmountModel.invalid &&
+                        grossAmountModel.touched
+                      " />
+
+                  </div>
+
+
+                  <div
+                    class="invalid-feedback-custom"
+                    *ngIf="
+                      grossAmountModel.invalid &&
+                      grossAmountModel.touched
+                    ">
+
+                    <i class="fa fa-exclamation-circle"></i>
+
+                    <span *ngIf="grossAmountModel.hasError('required')">
+                      Le salaire net est obligatoire.
+                    </span>
+
+                    <span *ngIf="grossAmountModel.hasError('min')">
+                      Le salaire net doit être supérieur ou égal à 0.
+                    </span>
+
+                  </div>
+
+                </div>
+
+                <!-- REDUCTION -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="deduction"
+                    class="form-label-modern">
+
+                    <i class="fas fa-money-bill-wave"></i>
+                    Deduction
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-calculator input-icon"></i>
+
+                    <input
+                      id="deduction"
+                      type="number"
+                      name="deduction"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.deduction"
+                      min="0"
+                      step="0.01"
+                      placeholder="Ex. 10000"/>
+
+                  </div>
+
+                </div>
+
+                <!-- INDEMNITY AMOUNT -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="indemnity"
+                    class="form-label-modern">
+
+                    <i class="fas fa-money-bill-wave"></i>
+                    Indemnité
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-calculator input-icon"></i>
+
+                    <input
+                      id="indemnity"
+                      type="number"
+                      name="indemnity"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.indemnity"
+                      min="0"
+                      step="0.01"
+                      placeholder="Ex. 10000" />
+
+                  </div>
+
+                </div>
+
+                <!-- DATE -->
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="paymentDate"
+                    class="form-label-modern">
+
+                    <i class="fas fa-calendar"></i>
+                    Date de paiement
+
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-calculator input-icon"></i>
+
+                    <input
+                      id="paymentDate"
+                      type="datetime-local"
+                      name="paymentDate"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.paymentDate"
+                      #paymentDateModel="ngModel"
+                      [class.is-invalid]="
+                      paymentDateModel.invalid &&
+                      paymentDateModel.touched
+                      "
+                      required />
+
+                  </div>
+
+
+                  <div
+                    class="invalid-feedback-custom"
+                    *ngIf="
+                      paymentDateModel.invalid &&
+                      paymentDateModel.touched
+                    ">
+
+                    <i class="fa fa-exclamation-circle"></i>
+
+                    <span *ngIf=" paymentDateModel.hasError('required')">
+                      La date est obligatoire.
+                    </span>
+
+                  </div>
+
+                </div>
+              </div>
+              <div class="col-md-6">
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="description"
+                    class="form-label-modern">
+
+                    <i class="fas fa-pencil"></i>
+                    Description
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-pencil input-icon"></i>
+
+                    <textarea
+                      id="description"
+                      name="description"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.description"
+                      rows="5"
+                      placeholder="Tapez votre description ici..." ></textarea>
+
+                  </div>
+
+                </div>
+
+                <!-- NOTES -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="notes"
+                    class="form-label-modern">
+
+                    <i class="fas fa-pencil"></i>
+                    Note
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-pencil input-icon"></i>
+
+                    <textarea
+                      id="notes"
+                      name="notes"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.notes"
+                      rows="6"
+                      placeholder="Tapez votre note ici..." ></textarea>
+
+                  </div>
+
+                </div>
+
+                <!-- METHODE -->
+
+                <div class="form-group-modern mb-4">
+
+                  <label
+                    for="paymentMethod"
+                    class="form-label-modern">
+
+                    <i class="fa fa-cogs"></i>
+                    Methode de paiement
+
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="input-icon-wrapper">
+
+                    <i class="fa fa-cogs input-icon"></i>
+
+                    <select
+                      id="paymentMethod"
+                      name="paymentMethod"
+                      class="form-control form-control-modern input-with-icon"
+                      [(ngModel)]="payment.paymentMethod"
+                      #paymentMethodModel="ngModel"
+                      required
+                      [class.is-invalid]="
+                        paymentMethodModel.invalid &&
+                        paymentMethodModel.touched
+                      ">
+
+                      <option
+                        [ngValue]="null"
+                        disabled>
+
+                        -- Sélectionnez un mode de paiement --
+
+                      </option>
+
+                      <option
+                        *ngFor="let methode of methodes"
+                        [value]="methode">
+
+                        {{ methode | titlecase }}
+
+                      </option>
+
+                    </select>
+
+                  </div>
+
+
+                  <div
+                    class="invalid-feedback-custom"
+                    *ngIf="
+                      paymentMethodModel.invalid &&
+                      paymentMethodModel.touched
+                    ">
+
+                    <i class="fa fa-exclamation-circle"></i>
+
+                    <span *ngIf="userModel.hasError('required')">
+                      La methode de paiement est obligatoire.
+                    </span>
+
+                  </div>
+
+                  <div
+                    *ngIf="errorMessage"
+                    class="form-error-message">
+
+                    <i class="fa fa-exclamation-triangle me-2"></i>
+
+                    {{ errorMessage }}
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+
+
+            <!-- INFO -->
+
+            <div class="form-info-box">
+
+              <i class="fa fa-info-circle"></i>
+
+              <span>
+                Vérifiez les informations avant de valider l'opération.
+              </span>
+
+            </div>
+
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                type="button"
+                class="btn btn-light border btn-sm px-3"
+                data-bs-dismiss="modal">
+
+                <i class="fa fa-times me-1"></i>
+                Annuler
+
+              </button>
+
+
+              <button
+                type="submit"
+                class="btn btn-primary btn-sm px-3"
+                [disabled]="f.invalid">
+
+                <i class="fa fa-check me-2"></i>
+                Modifier
+
+              </button>
+
+            </div>
+
+          </form>
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ========================================================= -->
+  <!-- STATISTICS MODAL -->
+  <!-- ========================================================= -->
+
+  <div
+    class="modal fade"
+    id="statModal"
+    tabindex="-1"
+    aria-labelledby="statModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+
+      <div class="modal-content modern-modal">
+
+        <!-- HEADER -->
+
+        <div
+          *ngIf="setting$ | async as setting"
+          class="modal-header {{ setting.bodyTheme }}">
+
+          <div class="modal-title-wrapper">
+
+            <div class="modal-header-icon">
+              <i class="fa fa-bar-chart"></i>
+            </div>
+
+            <div>
+
+              <h4
+                class="modal-title {{ setting.textColor }}"
+                id="statModalLabel">
+
+                Statistiques
+
+              </h4>
+
+              <small class="modal-header-subtitle {{ setting.textColor }}">
+                Analyse des rémunérations par période
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body p-4">
+
+          <!-- =================================================== -->
+          <!-- CARDS STATISTICS -->
+          <!-- =================================================== -->
+
+          <div class="cards-statistics-container">
+
+            <!-- HEADER -->
+
+          <div class="customer-summary-card mb-4">
+
+            <div class="customer-summary-icon">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+
+            <div class="customer-summary-content">
+
+              <span class="summary-label">
+                Statistiques
+              </span>
+
+              <h5 class="mb-1 fw-bold">
+
+              </h5>
+
+              <small class="text-muted">
+                <i class="fa fa-credit-card me-1"></i>
+                Total net global
+              </small>
+
+            </div>
+
+
+            <div class="customer-total">
+
+              <span>
+                TOTAl NET
+                <span *ngIf="setting$ | async as setting">
+                  ({{ setting.currency }})
+                </span>
+              </span>
+
+              <strong>
+                {{ totalNet | number:'1.2-2'  }}
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <!-- =================================================== -->
+          <!-- CARDS STATISTICS -->
+          <!-- =================================================== -->
+
+          <div class="cards-statistics-container">
+
+            <!-- HEADER -->
+
+            <div class="statistics-header">
+
+              <div class="statistics-title">
+
+                <div class="statistics-title-icon">
+                  <i class="fa fa-bar-chart"></i>
+                </div>
+
+                <div>
+
+                  <h3>
+                    Statistiques des paiements
+                  </h3>
+
+                  <p>
+                    Consultez les paiements par année et par mois.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- FILTER -->
+
+            <div class="statistics-filter-card">
+
+              <div class="filter-header">
+
+                <div class="filter-header-icon">
+                  <i class="fa fa-filter"></i>
+                </div>
+
+                <div>
+
+                  <strong>
+                    Filtrer les résultats
+                  </strong>
+
+                  <span>
+                    Sélectionnez une période pour afficher les paiements.
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <div class="row g-4">
+
+                <!-- YEAR -->
+
+                <div class="col-md-6">
+
+                  <label class="statistics-form-label">
+
+                    <i class="fa fa-calendar"></i>
+                    Année
+
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="statistics-select-wrapper">
+
+                    <i class="fa fa-calendar statistics-select-icon"></i>
+
+                    <select
+                      class="form-control statistics-select"
+                      (change)="onYearChange($event)"
+                      required>
+
+                      <option
+                        value="null"
+                        selected>
+
+                        -- Sélectionnez une année --
+
+                      </option>
+
+                      <option
+                        *ngFor="let yearItem of paymentsByYearCount"
+                        [value]="yearItem.year">
+
+                        {{ yearItem.year }}
+
+                        ({{ yearItem.countPayment }}
+                        paiement{{ yearItem.countPayment > 1 ? 's' : '' }})
+
+                      </option>
+
+                    </select>
+
+                  </div>
+
+                </div>
+
+
+                <!-- MONTH -->
+
+                <div
+                  class="col-md-6"
+                  *ngIf="year">
+
+                  <label class="statistics-form-label">
+
+                    <i class="fa fa-calendar"></i>
+                    Mois
+
+                  </label>
+
+
+                  <div class="statistics-select-wrapper">
+
+                    <i class="fa fa-calendar statistics-select-icon"></i>
+
+                    <select
+                      class="form-control statistics-select"
+                      (change)="onMonthChange($event)">
+
+                      <option
+                        value="null"
+                        selected>
+
+                        -- Tous les mois --
+
+                      </option>
+
+                      <option
+                        *ngFor="let month of months"
+                        [value]="month.key">
+
+                        {{ month.value }}
+
+                      </option>
+
+                    </select>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- RESULTS -->
+
+            <div
+              *ngIf="year"
+              class="statistics-results">
+
+              <!-- RESULT HEADER -->
+
+              <div class="results-header">
+
+                <div class="results-title">
+
+                  <div class="results-title-icon">
+                    <i class="fa fa-list-alt"></i>
+                  </div>
+
+                  <div>
+
+                    <h4 *ngIf="year && !month">
+                      Liste des  paiements de {{ year }}
+                    </h4>
+
+                    <h4 *ngIf="year && month">
+                      Liste des paiements de
+                      {{ months[month - 1].value }}
+                      {{ year }}
+                    </h4>
+
+                    <span>
+                      Détail des paiements enregistrées pour la période sélectionnée.
+                    </span>
+
+                  </div>
+
+                </div>
+
+
+                <div class="results-count">
+
+                  <i class="fas fa-money-bill-wave"></i>
+
+                  <strong>
+                    {{ paymentsStat?.length || 0 }}
+                  </strong>
+
+                  <span>
+                    carte{{ (paymentsStat?.length || 0) > 1 ? 's' : '' }}
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <!-- TABLE -->
+
+              <div class="statistics-table-wrapper">
+
+                <div class="table-responsive">
+
+                  <table class="table statistics-table">
+
+                    <thead>
+
+                      <tr>
+
+                        <th>
+                          # Réference
+                        </th>
+
+                        <th>
+                          <i class="fas fa-money-bill-wave"></i>
+                          Salaire brut.
+                          <span *ngIf="setting$ | async as setting">
+                            ({{ setting.currency }})
+                          </span>
+                        </th>
+
+                        <th>
+                          <i class="fas fa-money-bill-wave"></i>
+                          Deduction.
+                          <span *ngIf="setting$ | async as setting">
+                            ({{ setting.currency }})
+                          </span>
+                        </th>
+
+                        <th>
+                          <i class="fas fa-money-bill-wave"></i>
+                          Indemnité.
+                          <span *ngIf="setting$ | async as setting">
+                            ({{ setting.currency }})
+                          </span>
+                        </th>
+
+                        <th>
+                          <i class="fas fa-money-bill-wave"></i>
+                          Salaire net.
+                          <span *ngIf="setting$ | async as setting">
+                            ({{ setting.currency }})
+                          </span>
+                        </th>
+
+                        <th>
+                          <i class="fa fa-calendar"></i>
+                          Date
+                        </th>
+
+                        <th>
+                          <i class="fa fa-user"></i>
+                          Utilisateur
+                        </th>
+
+
+                      </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                      <tr *ngFor="let payment of paymentsStat">
+
+                        <!-- CARD -->
+
+                        <td>
+
+                          <div class="card-number-cell">
+
+                            <strong>
+                              #{{ payment.reference }}
+                            </strong>
+
+                          </div>
+
+                        </td>
+
+
+                        <!-- AMOUNT -->
+
+                        <td>
+                          <span class="amount-cell">
+                            {{ payment.grossAmount | number:'1.2-2' }}
+                          </span>
+
+                        </td>
+
+                        <!-- DEDUCTION -->
+
+                        <td>
+                          <span class="amount-cell">
+                            {{ payment.deduction | number:'1.2-2' }}
+                          </span>
+
+                        </td>
+
+                        <!-- INDEMNITE -->
+
+                        <td>
+                          <span class="amount-cell">
+                            {{ payment.indemnity | number:'1.2-2' }}
+                          </span>
+
+                        </td>
+
+                        <!--NET -->
+
+                        <td>
+                          <span class="amount-cell">
+                            {{ payment.netAmount | number:'1.2-2' }}
+                          </span>
+
+                        </td>
+
+                        <td>
+
+                          <div class="date-cell">
+
+                            <i class="fa fa-calendar"></i>
+
+                            {{ payment.paymentDate | date:'dd/MM/yyyy' }}
+
+                          </div>
+
+                        </td>
+
+                        <!-- UTILISATEUR -->
+
+                        <td>
+
+                          <div class="member-cell">
+
+                            <div class="member-icon">
+                              <i class="fa fa-user"></i>
+                            </div>
+
+                            <span>
+                              {{ payment.userName | titlecase }}
+                            </span>
+
+                          </div>
+
+                        </td>
+
+                      </tr>
+
+
+                      <tr
+                        *ngIf="
+                          !paymentsStat ||
+                          paymentsStat.length === 0
+                        ">
+
+                        <td
+                          colspan="6"
+                          class="empty-results">
+
+                          <div class="empty-results-content">
+
+                            <div class="empty-results-icon">
+                              <i class="fa fa-inbox"></i>
+                            </div>
+
+                            <strong>
+                              Aucun paiement trouvé
+                            </strong>
+
+                            <span>
+                              Aucun paiement ne correspond à la période sélectionnée.
+                            </span>
+
+                          </div>
+
+                        </td>
+
+                      </tr>
+
+                    </tbody>
+
+                  </table>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- =================================================== -->
+          <!-- PAYMENT STATISTICS (USER NOT PAID) -->
+          <!-- =================================================== -->
+
+          <div class="cards-statistics-container">
+
+            <!-- HEADER -->
+
+            <div class="statistics-header">
+
+              <div class="statistics-title">
+
+                <div class="statistics-title-icon">
+                  <i class="fa fa-bar-chart"></i>
+                </div>
+
+                <div>
+
+                  <h3>
+                    Statistiques des utilisateurs non-payés
+                  </h3>
+
+                  <p>
+                    Consultez les utilisateurs nom payé par année et par mois.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- FILTER -->
+
+            <div class="statistics-filter-card">
+
+              <div class="filter-header">
+
+                <div class="filter-header-icon">
+                  <i class="fa fa-filter"></i>
+                </div>
+
+                <div>
+
+                  <strong>
+                    Filtrer les résultats
+                  </strong>
+
+                  <span>
+                    Sélectionnez une période pour afficher les utilisateurs non-payés.
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <div class="row g-4">
+
+                <!-- YEAR -->
+
+                <div class="col-md-6">
+
+                  <label for="salaryMonth" class="statistics-form-label">
+
+                    <i class="fa fa-calendar"></i>
+                    Mois de salaire
+
+                    <span class="required-star">*</span>
+
+                  </label>
+
+
+                  <div class="statistics-select-wrapper">
+
+                   <input
+                      id="salaryMonth"
+                      type="month"
+                      class="form-control"
+                      [(ngModel)]="selectedSalaryMonth"
+                      (ngModelChange)="loadUsersNotPaid()"
+                      name="salaryMonth"
+                      required
+                    />
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- RESULTS -->
+
+            <div
+              *ngIf="selectedSalaryMonth"
+              class="statistics-results">
+
+              <div class="results-header">
+
+                <div class="results-title">
+
+                  <div class="results-title-icon">
+                    <i class="fa fa-list-alt"></i>
+                  </div>
+
+                  <div>
+
+                    <h4>
+                      Utilisateurs impayés pour le mois de
+                      <b class="text-primary">{{ getFormattedSalaryMonth() }}</b>
+                    </h4>
+
+                    <span>
+                      Liste des utilisateurs qui n'ont pas encore reçu leur salaire.
+                    </span>
+
+                  </div>
+
+                </div>
+
+                <div class="results-count">
+
+                  <i class="fas fa-users"></i>
+
+                  <strong>
+                    {{ usersNotPaid?.length || 0 }}
+                  </strong>
+
+                  <span>
+                    utilisateur{{ (usersNotPaid?.length || 0) > 1 ? 's' : '' }}
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <!-- UTILISATEURS NON PAYÉS -->
+
+              <div
+                *ngIf="usersNotPaid && usersNotPaid.length > 0"
+                class="statistics-table-wrapper">
+
+                <div class="table-responsive">
+
+                  <table class="table statistics-table">
+
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Noms</th>
+                        <th>Prénoms</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+
+                      <tr
+                        *ngFor="let user of usersNotPaid; let i = index">
+
+                        <td>
+                          {{ i + 1 }}
+                        </td>
+
+                        <td>
+                          {{ user.userProfile.lastName | uppercase }}
+                        </td>
+
+                        <td>
+                          {{ user.userProfile.firstName | titlecase }}
+                        </td>
+
+                        <td>
+                          {{ user.email }}
+                        </td>
+
+                        <td>
+                          {{ user.userProfile.phone }}
+                        </td>
+
+                      </tr>
+
+                    </tbody>
+
+                  </table>
+
+                </div>
+
+              </div>
+
+
+              <!-- TOUS LES UTILISATEURS SONT PAYÉS -->
+
+              <div
+                *ngIf="usersNotPaid && usersNotPaid.length === 0"
+                class="empty-results">
+
+                <div class="empty-results-content">
+
+                  <div class="empty-results-icon">
+                    <i class="fa fa-check-circle"></i>
+                  </div>
+
+                  <strong>
+                    Tous les utilisateurs sont payés
+                  </strong>
+
+                  <span>
+                    Tous les utilisateurs ont reçu leur salaire
+                    pour le mois de {{ selectedSalaryMonth }}.
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+          </div>
+
+
+
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="btn btn-light border btn-sm px-3"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+  <!-- =========================================================
+       MODALE : INFORMATION / SUCCÈS
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="infoModal"
+    tabindex="-1"
+    aria-labelledby="infoModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content modern-modal">
+
+        <div class="modal-header border-0">
+
+          <h5
+            class="modal-title fw-bold"
+            id="infoModalLabel">
+
+            <i class="fa fa-info-circle text-primary me-2"></i>
+            Information
+
+          </h5>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body text-center px-4 pb-4">
+
+          <div class="success-icon mb-3">
+
+              <i class="fa fa-check"></i>
+
+          </div>
+
+          <!-- AJOUT -->
+          <div *ngIf="statusInfo">
+
+            <h5 class="fw-bold text-success">
+              Rémunération enregistrée !
+            </h5>
+
+            <p class="text-muted mb-0">
+              La Rémunération a été enregistrée avec succès.
+            </p>
+
+          </div>
+
+
+          <!-- MODIFICATION -->
+          <div *ngIf="!statusInfo">
+
+            <h5 class="fw-bold text-success">
+              Rémunération modifiée !
+            </h5>
+
+            <p class="text-muted mb-0">
+              Les informations de la rémunération ont été modifiées avec succès.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-check me-1"></i>
+
+            Fermer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       MODALE : SUPPRESSION
+  ========================================================== -->
+  <div
+    class="modal fade"
+    id="deleteModal"
+    tabindex="-1"
+    aria-labelledby="deleteModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content">
+
+        <div class="modal-header">
+
+          <div class="d-flex align-items-center">
+
+            <div class="warning-icon me-3">
+              <i class="fa fa-exclamation-triangle"></i>
+            </div>
+
+            <h5
+              id="deleteModalLabel"
+              class="modal-title fw-semibold mb-0">
+
+              Confirmation
+
+            </h5>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer">
+          </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+          <div class="danger-confirmation text-center">
+
+            <div class="danger-confirmation-icon mb-3">
+              <i class="fa fa-trash"></i>
+            </div>
+
+            <h6 class="fw-semibold mb-2">
+              Supprimer cette rémnunération ?
+            </h6>
+
+            <p class="text-muted small mb-0">
+
+              Voulez-vous vraiment supprimer cette rémunération ?
+
+            </p>
+
+            <div class="delete-warning-box mt-3">
+
+              <i class="fa fa-exclamation-triangle"></i>
+
+              <span>
+                Cette opération est irréversible.
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-bs-dismiss="modal">
+
+            <i class="fa fa-times me-1"></i>
+
+            Annuler
+
+          </button>
+
+
+          <button
+            type="button"
+            class="btn btn-danger btn-sm"
+            *ngIf="selectedSalaryPayment"
+            (click)="deleteSalaryPayment(selectedSalaryPayment.publicId!)">
+
+            <i class="fa fa-trash me-1"></i>
+
+            Supprimer
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+
+
+<!-- ============================================================= -->
+<!-- CHECK PASSWORD MODAL -->
+<!-- ============================================================= -->
+
+<div
+  class="modal fade"
+  id="checkPasswordModal"
+  tabindex="-1"
+  aria-labelledby="checkPasswordModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+
+    <div class="modal-content password-modal">
+
+      <!-- HEADER -->
+
+      <div
+        *ngIf="setting$ | async as setting"
+        class="modal-header password-modal-header {{ setting.bodyTheme }}">
+
+        <div class="password-header-content">
+
+          <div class="password-header-icon">
+            <i class="fa fa-shield"></i>
+          </div>
+
+          <div>
+
+            <h4
+              class="modal-title {{ setting.textColor }}"
+              id="checkPasswordModalLabel">
+
+              Vérification de sécurité
+
+            </h4>
+
+            <small class="password-header-subtitle {{ setting.textColor }}">
+              Confirmation requise
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer"
+          [disabled]="isVerifyingPassword">
+        </button>
+
+      </div>
+
+
+      <!-- BODY -->
+
+      <div class="modal-body password-modal-body p-4">
+
+        <!-- WITHDRAWAL SUMMARY -->
+
+        <div class="withdrawal-summary">
+
+          <div class="withdrawal-summary-icon">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+
+          <div class="withdrawal-summary-content">
+
+            <span>
+              Montant du paiment
+            </span>
+
+            <strong>
+              {{ selectedSalaryPayment?.netAmount | number:'1.2-2' }}
+              <span *ngIf="setting$ | async as setting">
+                {{ setting.currency }}
+              </span>
+
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- INTRODUCTION -->
+
+        <div class="password-introduction">
+
+          <div class="password-introduction-icon">
+            <i class="fa fa-lock"></i>
+          </div>
+
+          <div>
+
+            <strong>
+              Confirmez votre identité
+            </strong>
+
+            <p>
+              Pour valider ce retrait, veuillez saisir votre mot de passe actuel.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <form
+          [formGroup]="passwordForm"
+          (ngSubmit)="verifyPassword()"
+          autocomplete="off">
+
+          <div class="password-form-group">
+
+            <label
+              for="password"
+              class="password-label">
+
+              <i class="fa fa-key me-1"></i>
+              Mot de passe actuel
+
+              <span class="required-star">*</span>
+
+            </label>
+
+
+            <div class="password-input-wrapper">
+
+              <input
+                id="password"
+                [type]="showPassword ? 'text' : 'password'"
+                class="form-control password-input"
+                formControlName="password"
+                placeholder="Saisissez votre mot de passe"
+                autocomplete="current-password"
+                [class.is-invalid]="
+                  passwordForm.get('password')?.invalid &&
+                  passwordForm.get('password')?.touched
+                " />
+
+
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="showPassword = !showPassword"
+                [attr.aria-label]="
+                  showPassword
+                    ? 'Masquer le mot de passe'
+                    : 'Afficher le mot de passe'
+                "
+                [disabled]="isVerifyingPassword">
+
+                <i
+                  class="fa"
+                  [ngClass]="
+                    showPassword
+                      ? 'fa-eye-slash'
+                      : 'fa-eye'
+                  ">
+                </i>
+
+              </button>
+
+            </div>
+
+
+            <!-- VALIDATION -->
+
+            <div
+              class="password-validation-error"
+              *ngIf="
+                passwordForm.get('password')?.hasError('required') &&
+                passwordForm.get('password')?.touched
+              ">
+
+              <i class="fa fa-exclamation-circle"></i>
+
+              <span>
+                Le mot de passe est obligatoire.
+              </span>
+
+            </div>
+
+          </div>
+          <br>
+
+          <!-- SERVER ERROR -->
+
+          <div
+            *ngIf="passwordError"
+            class="password-message password-message-error"
+            role="alert">
+
+            <div class="password-message-icon">
+              <i class="fa fa-exclamation-triangle"></i>
+            </div>
+
+            <div>
+
+              <strong>
+                Vérification impossible
+              </strong>
+
+              <p>
+                {{ passwordError }}
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- SUCCESS -->
+
+          <div
+            *ngIf="passwordVerified"
+            class="password-message password-message-success"
+            role="alert">
+
+            <div class="password-message-icon">
+              <i class="fa fa-check-circle"></i>
+            </div>
+
+            <div>
+
+              <strong>
+                Mot de passe vérifié
+              </strong>
+
+              <p>
+                Votre identité a été confirmée avec succès.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <!-- SUBMIT -->
+
+          <button
+            type="submit"
+            class="btn verify-password-btn w-100"
+            [disabled]="
+              passwordForm.invalid ||
+              isVerifyingPassword ||
+              passwordVerified
+            ">
+
+            <span
+              *ngIf="isVerifyingPassword"
+              class="spinner-border spinner-border-sm me-2"
+              role="status"
+              aria-hidden="true">
+            </span>
+
+
+            <i
+              *ngIf="
+                !isVerifyingPassword &&
+                !passwordVerified
+              "
+              class="fa fa-lock me-2">
+            </i>
+
+
+            <i
+              *ngIf="passwordVerified"
+              class="fa fa-check-circle me-2">
+            </i>
+
+
+            {{
+              isVerifyingPassword
+                ? 'Vérification en cours...'
+                : passwordVerified
+                  ? 'Mot de passe vérifié'
+                  : 'Vérifier et continuer'
+            }}
+
+          </button>
+
+        </form>
+
+
+        <!-- SECURITY NOTE -->
+
+        <div class="security-note">
+
+          <i class="fa fa-shield"></i>
+
+          <span>
+            Votre mot de passe est utilisé uniquement pour confirmer
+            cette opération sécurisée.
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- FOOTER -->
+
+      <div class="modal-footer {{ setting.textColor }} {{ setting.bodyTheme }}" *ngIf="setting$ | async as setting">
+
+        <button
+          type="button"
+          class="btn password-close-btn"
+          data-bs-dismiss="modal"
+          [disabled]="isVerifyingPassword">
+
+          <i class="fa fa-times me-1"></i>
+          Annuler
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ============================================================= -->
+<!-- CLOSE CARD MODAL -->
+<!-- ============================================================= -->
+
+<div
+  class="modal fade"
+  id="statusModal"
+  tabindex="-1"
+  aria-labelledby="closedModalLabel"
+  aria-hidden="true">
+
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content modern-modal">
+
+      <!-- HEADER -->
+
+      <div class="modal-header border-0">
+
+        <div class="modal-title-wrapper">
+
+          <div class="modal-success-icon">
+            <i class="fa fa-check-circle"></i>
+          </div>
+
+          <div>
+
+            <h5
+              class="modal-title fw-bold"
+              id="closedModalLabel">
+
+              Valider le paiement
+
+            </h5>
+
+            <small class="text-muted">
+              Confirmation de l'opération
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer">
+        </button>
+
+      </div>
+
+
+      <!-- BODY -->
+
+      <div class="modal-body closure-modal p-4">
+
+        <div class="confirmation-icon confirmation-icon-warning">
+
+          <i class="fa fa-exclamation-triangle"></i>
+
+        </div>
+
+
+        <div class="text-center mb-4">
+
+          <h4 class="closure-title">
+            Confirmer le paiement
+          </h4>
+
+          <p class="closure-subtitle">
+            Vous êtes sur le point de valider le paiement de salaire de <b class="text-success">{{ selectedSalaryPayment?.userName |titlecase }}</b>.
+          </p>
+
+        </div>
+
+
+        <!-- SELECTED CARD -->
+
+        <div class="selected-card">
+
+          <div class="selected-card-icon">
+            <i class="fa fa-credit-card"></i>
+          </div>
+
+
+          <div class="selected-card-content">
+
+            <span class="selected-card-label">
+              Paiement sélectionné
+            </span>
+
+            <strong>
+              {{ selectedSalaryPayment?.reference }}
+            </strong>
+
+          </div>
+
+
+          <span class="status-badge status-badge-info">
+
+            <i class="fa fa-circle"></i>
+            En attente
+
+          </span>
+
+        </div>
+
+
+        <!-- MONTANT -->
+
+        <div class="withdrawal-summary">
+
+          <div class="withdrawal-summary-icon">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+
+          <div class="withdrawal-summary-content">
+
+            <span>
+              Montant du paiment
+            </span>
+
+            <strong>
+              {{ selectedSalaryPayment?.netAmount | number:'1.2-2' }}
+              <span *ngIf="setting$ | async as setting">
+                {{ setting.currency }}
+              </span>
+
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- WARNING -->
+
+        <div class="warning-box">
+
+          <div class="warning-box-icon">
+            <i class="fa fa-lock"></i>
+          </div>
+
+
+          <div>
+
+            <strong>
+              Attention
+            </strong>
+
+            <p>
+
+              La validation de ce paiement entraînera l'arrêt définitif
+              de toutes les opérations qui lui sont associées,
+              notamment l'ajout, la modification et toute autre
+              intervention sur cette carte.
+
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- IRREVERSIBLE -->
+
+        <div class="irreversible">
+
+          <i class="fa fa-info-circle"></i>
+
+          <span>
+
+            Cette opération est
+            <strong>irréversible</strong>.
+            Vérifiez les informations avant de continuer.
+
+          </span>
+
+        </div>
+
+
+        <div class="confirmation-question">
+
+          Voulez-vous vraiment valider ce paiement ?
+
+        </div>
+
+      </div>
+
+
+      <!-- FOOTER -->
+
+      <div class="modal-footer closure-footer">
+
+        <button
+          type="button"
+          class="btn btn-light border btn-sm"
+          data-bs-dismiss="modal">
+
+          <i class="fa fa-times me-1"></i>
+          Fermer
+
+        </button>
+        &nbsp;
+        <button
+          type="button"
+          class="btn btn-danger btn-sm"
+          *ngIf="selectedSalaryPayment"
+          (click)="updateValidatePayment(selectedSalaryPayment.publicId!, SalaryPaymentStatus.CANCELLED)">
+
+          <i class="fa fa-lock me-1"></i>
+          Annuler le paiement
+
+        </button>
+         &nbsp;
+        <button
+          type="button"
+          class="btn btn-success btn-sm"
+          *ngIf="selectedSalaryPayment"
+          (click)="updateValidatePayment(selectedSalaryPayment.publicId!, SalaryPaymentStatus.PAID)">
+
+          <i class="fa fa-lock me-1"></i>
+          Valider le paiement
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,1044 @@
+<div class="container-fluid px-4">
+
+  <!-- En-tête -->
+  <div class="page-heading d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+      <h2 class="mt-4 mb-2 fw-bold {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <span class="page-title-icon">
+          <i class="fas fa-cogs me-2"></i>
+        </span>
+        Paramètres
+      </h2>
+
+      <ol class="breadcrumb mb-4" *ngIf="setting$ | async as setting">
+        <li class="breadcrumb-item">
+          <a
+            routerLink="/dashboard"
+            class="{{ setting.textColor }}"
+            style="text-decoration: none;"
+          >
+            <i class="fas fa-home me-1"></i>
+            Tableau de bord
+          </a>
+        </li>
+
+        <li class="breadcrumb-item active {{ setting.textColor }}">
+          <i class="fas fa-cogs me-2"></i>
+          Paramètres
+        </li>
+      </ol>
+    </div>
+  </div>
+
+
+  <!-- Carte principale -->
+  <div class="card settings-card border-0 shadow-sm mb-4">
+
+    <div class="card-header settings-header border-0">
+      <div class="d-flex align-items-center gap-3">
+
+        <div class="header-icon">
+          <i class="fas fa-sliders-h"></i>
+        </div>
+
+        <div>
+          <h4 class="mb-1 fw-semibold">
+            Configuration de l'application
+          </h4>
+          <p class="mb-0 text-muted">
+            Gérez les informations générales et l'apparence de votre application.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+
+    <div class="card-body p-4">
+
+      <form [formGroup]="settingForm" (ngSubmit)="submit()">
+
+        <!-- ========================= -->
+        <!-- INFORMATIONS GÉNÉRALES -->
+        <!-- ========================= -->
+
+        <div class="form-section">
+
+          <div class="form-section-title">
+            <div class="section-icon">
+              <i class="fas fa-info-circle"></i>
+            </div>
+
+            <div>
+              <h5 class="mb-1">Informations générales</h5>
+              <p class="text-muted mb-0">
+                Informations principales de l'application.
+              </p>
+            </div>
+          </div>
+
+
+          <div class="row g-4">
+
+            <!-- Nom application -->
+            <div class="col-12 col-md-6">
+
+              <label for="nameApp" class="form-label fw-semibold">
+                Nom de l'application <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-building"></i>
+                </span>
+
+                <input
+                  id="nameApp"
+                  type="text"
+                  class="form-control"
+                  formControlName="nameApp"
+                  placeholder="Ex. Mon application"
+                  [class.is-invalid]="settingForm.get('nameApp')?.invalid && settingForm.get('nameApp')?.touched"
+                />
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('nameApp')?.invalid && settingForm.get('nameApp')?.touched"
+              >
+                Le nom de l'application est obligatoire.
+              </div>
+
+            </div>
+
+
+            <!-- Nom développeur -->
+            <div class="col-12 col-md-6">
+
+              <label for="nameDev" class="form-label fw-semibold">
+                Nom du développeur <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-user-tie"></i>
+                </span>
+
+                <input
+                  id="nameDev"
+                  type="text"
+                  class="form-control"
+                  formControlName="nameDev"
+                  placeholder="Nom du développeur"
+                  [class.is-invalid]="settingForm.get('nameDev')?.invalid && settingForm.get('nameDev')?.touched"
+                />
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('nameDev')?.invalid && settingForm.get('nameDev')?.touched"
+              >
+                Le nom du développeur est obligatoire.
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- APPARENCE -->
+        <!-- ========================= -->
+
+        <div class="form-section">
+
+          <div class="form-section-title">
+
+            <div class="section-icon">
+              <i class="fas fa-palette"></i>
+            </div>
+
+            <div>
+              <h5 class="mb-1">Apparence</h5>
+              <p class="text-muted mb-0">
+                Personnalisez le thème et les couleurs de l'application.
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="row g-4">
+
+            <!-- Thème -->
+            <div class="col-6 col-md-4">
+
+              <label for="theme" class="form-label fw-semibold">
+                Thème <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-paint-brush"></i>
+                </span>
+
+                <select
+                  id="theme"
+                  name="theme"
+                  class="form-select"
+                  formControlName="theme"
+                  [class.is-invalid]="settingForm.get('theme')?.invalid && settingForm.get('theme')?.touched"
+                >
+                  <option [ngValue]="null" disabled>
+                    -- Sélectionnez un thème --
+                  </option>
+
+                  <option
+                    *ngFor="let theme of themes"
+                    [value]="theme"
+                  >
+                    {{ theme }}
+                  </option>
+                </select>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('theme')?.invalid && settingForm.get('theme')?.touched"
+              >
+                Le thème est obligatoire.
+              </div>
+
+            </div>
+
+            <!-- Thème -->
+            <div class="col-6 col-md-4">
+
+              <label for="menuTheme" class="form-label fw-semibold">
+                Thème du menu <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-paint-brush"></i>
+                </span>
+
+                <select
+                  id="menuTheme"
+                  name="menuTheme"
+                  class="form-select"
+                  formControlName="menuTheme"
+                  [class.is-invalid]="settingForm.get('menuTheme')?.invalid && settingForm.get('menuTheme')?.touched"
+                >
+                  <option [ngValue]="null" disabled>
+                    -- Sélectionnez un thème --
+                  </option>
+
+                  <option
+                    *ngFor="let theme of menuThemes"
+                    [value]="theme"
+                  >
+                    {{ theme }}
+                  </option>
+                </select>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('menuTheme')?.invalid && settingForm.get('menuTheme')?.touched"
+              >
+                Le thème du menu est obligatoire.
+              </div>
+
+            </div>
+
+            <!-- Thème entête -->
+            <div class="col-6 col-md-4">
+
+              <label for="headTheme" class="form-label fw-semibold">
+                Thème de l'entête <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-paint-brush"></i>
+                </span>
+
+                <select
+                  id="headTheme"
+                  name="headTheme"
+                  class="form-select"
+                  formControlName="headTheme"
+                  [class.is-invalid]="settingForm.get('headTheme')?.invalid && settingForm.get('headTheme')?.touched"
+                >
+                  <option [ngValue]="null" disabled>
+                    -- Sélectionnez un thème --
+                  </option>
+
+                  <option
+                    *ngFor="let theme of headThemes"
+                    [value]="theme"
+                  >
+                    {{ theme }}
+                  </option>
+                </select>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('headTheme')?.invalid && settingForm.get('headTheme')?.touched"
+              >
+                Le thème de l'entête est obligatoire.
+              </div>
+
+            </div>
+
+            <!-- Thème du pied -->
+            <div class="col-6 col-md-4">
+
+              <label for="footTheme" class="form-label fw-semibold">
+                Thème du  pied <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-paint-brush"></i>
+                </span>
+
+                <select
+                  id="footTheme"
+                  name="footTheme"
+                  class="form-select"
+                  formControlName="footTheme"
+                  [class.is-invalid]="settingForm.get('footTheme')?.invalid && settingForm.get('footTheme')?.touched"
+                >
+                  <option [ngValue]="null" disabled>
+                    -- Sélectionnez un thème --
+                  </option>
+
+                  <option
+                    *ngFor="let theme of footThemes"
+                    [value]="theme"
+                  >
+                    {{ theme }}
+                  </option>
+                </select>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('footTheme')?.invalid && settingForm.get('footTheme')?.touched"
+              >
+                Le thème du pied est obligatoire.
+              </div>
+
+            </div>
+
+            <!-- Thème du corps -->
+            <div class="col-6 col-md-4">
+
+              <label for="bodyTheme" class="form-label fw-semibold">
+                Thème du corps <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-window-maximize"></i>
+                </span>
+
+                <select
+                  id="bodyTheme"
+                  name="bodyTheme"
+                  class="form-select"
+                  formControlName="bodyTheme"
+                  [class.is-invalid]="settingForm.get('bodyTheme')?.invalid && settingForm.get('bodyTheme')?.touched"
+                >
+                  <option [ngValue]="null" disabled>
+                    -- Sélectionnez un thème du corps --
+                  </option>
+
+                  <option
+                    *ngFor="let theme of bodyThemes"
+                    [value]="theme"
+                  >
+                    {{ theme }}
+                  </option>
+                </select>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('bodyTheme')?.invalid && settingForm.get('bodyTheme')?.touched"
+              >
+                Le thème du corps est obligatoire.
+              </div>
+
+            </div>
+
+
+            <!-- Couleur texte -->
+            <div class="col-6 col-md-4">
+
+              <label for="textColor" class="form-label fw-semibold">
+                Couleur du texte <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-font"></i>
+                </span>
+
+                <select
+                  id="textColor"
+                  name="textColor"
+                  class="form-select"
+                  formControlName="textColor"
+                  [class.is-invalid]="settingForm.get('textColor')?.invalid && settingForm.get('textColor')?.touched"
+                >
+                  <option [ngValue]="null" disabled>
+                    -- Sélectionnez une couleur --
+                  </option>
+
+                  <option
+                    *ngFor="let textColor of textColors"
+                    [value]="textColor"
+                  >
+                    {{ textColor }}
+                  </option>
+                </select>
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('textColor')?.invalid && settingForm.get('textColor')?.touched"
+              >
+                La couleur du texte est obligatoire.
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- INFORMATIONS CONTACT -->
+        <!-- ========================= -->
+
+        <div class="form-section">
+
+          <div class="form-section-title">
+
+            <div class="section-icon">
+              <i class="fas fa-address-card"></i>
+            </div>
+
+            <div>
+              <h5 class="mb-1">Informations de contact</h5>
+              <p class="text-muted mb-0">
+                Coordonnées utilisées par l'application.
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="row g-4">
+
+            <!-- Version -->
+            <div class="col-12 col-md-4">
+
+              <label for="version" class="form-label fw-semibold">
+                Version <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-code-branch"></i>
+                </span>
+
+                <input
+                  id="version"
+                  type="text"
+                  class="form-control"
+                  formControlName="version"
+                  placeholder="Ex. 1.0.0"
+                  [class.is-invalid]="settingForm.get('version')?.invalid && settingForm.get('version')?.touched"
+                />
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('version')?.invalid && settingForm.get('version')?.touched"
+              >
+                La version est obligatoire.
+              </div>
+
+            </div>
+
+
+            <!-- Email -->
+            <div class="col-12 col-md-4">
+
+              <label for="email" class="form-label fw-semibold">
+                Adresse e-mail <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-envelope"></i>
+                </span>
+
+                <input
+                  id="email"
+                  type="email"
+                  class="form-control"
+                  formControlName="email"
+                  placeholder="exemple@email.com"
+                  [class.is-invalid]="settingForm.get('email')?.invalid && settingForm.get('email')?.touched"
+                />
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('email')?.invalid && settingForm.get('email')?.touched"
+              >
+                L'adresse e-mail est invalide.
+              </div>
+
+            </div>
+
+
+            <!-- Téléphone -->
+            <div class="col-12 col-md-4">
+
+              <label for="phone" class="form-label fw-semibold">
+                Téléphone <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-phone"></i>
+                </span>
+
+                <input
+                  id="phone"
+                  type="text"
+                  class="form-control"
+                  formControlName="phone"
+                  placeholder="Ex. +33 6 00 00 00 00"
+                  [class.is-invalid]="settingForm.get('phone')?.invalid && settingForm.get('phone')?.touched"
+                />
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('phone')?.invalid && settingForm.get('phone')?.touched"
+              >
+                Le numéro de téléphone est obligatoire.
+              </div>
+
+            </div>
+
+
+            <!-- Devise -->
+            <div class="col-12 col-md-4">
+
+              <label for="currency" class="form-label fw-semibold">
+                Devise <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-coins"></i>
+                </span>
+
+                <input
+                  id="currency"
+                  type="text"
+                  class="form-control"
+                  formControlName="currency"
+                  placeholder="Ex. EUR"
+                  [class.is-invalid]="settingForm.get('currency')?.invalid && settingForm.get('currency')?.touched"
+                />
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('currency')?.invalid && settingForm.get('currency')?.touched"
+              >
+                La devise est obligatoire.
+              </div>
+
+            </div>
+
+
+            <!-- Adresse -->
+            <div class="col-12 col-md-8">
+
+              <label for="address" class="form-label fw-semibold">
+                Adresse <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fas fa-map-marker-alt"></i>
+                </span>
+
+                <input
+                  id="address"
+                  type="text"
+                  class="form-control"
+                  formControlName="address"
+                  placeholder="Adresse de l'entreprise"
+                  [class.is-invalid]="settingForm.get('address')?.invalid && settingForm.get('address')?.touched"
+                />
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('address')?.invalid && settingForm.get('address')?.touched"
+              >
+                L'adresse est obligatoire.
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- INFORMATIONS DES CARTES -->
+        <!-- ========================= -->
+
+        <div class="form-section">
+
+          <div class="form-section-title">
+            <div class="section-icon">
+              <i class="fa fa-credit-card"></i>
+            </div>
+
+            <div>
+              <h5 class="mb-1">Informations des cartes</h5>
+              <p class="text-muted mb-0">
+                Quellques infomations de la carte.
+              </p>
+            </div>
+          </div>
+
+
+          <div class="row g-4">
+
+            <!-- Max du dépôt -->
+            <div class="col-12 col-md-6">
+
+              <label for="nameApp" class="form-label fw-semibold">
+                Max du dépôt <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fa fa-calculator"></i>
+                </span>
+
+                <input
+                  id="maxDeposit"
+                  type="number"
+                  class="form-control"
+                  formControlName="maxDeposit"
+                  [class.is-invalid]="settingForm.get('maxDeposit')?.invalid && settingForm.get('maxDeposit')?.touched"
+                />
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('maxDeposit')?.invalid && settingForm.get('maxDeposit')?.touched"
+              >
+                Le maximum du dépot est obligatoire.
+              </div>
+
+            </div>
+
+
+            <!-- Nom développeur -->
+            <div class="col-12 col-md-6">
+
+              <label for="maxSpaceRemove" class="form-label fw-semibold">
+                Max du dépôt à rétenir <span class="text-danger">*</span>
+              </label>
+
+              <div class="input-group settings-input-group">
+
+                <span class="input-group-text">
+                  <i class="fa fa-calculator"></i>
+                </span>
+
+                <input
+                  id="maxSpaceRemove"
+                  type="number"
+                  class="form-control"
+                  formControlName="maxSpaceRemove"
+                  [class.is-invalid]="settingForm.get('maxSpaceRemove')?.invalid && settingForm.get('maxSpaceRemove')?.touched"
+                />
+
+              </div>
+
+              <div
+                class="invalid-feedback d-block"
+                *ngIf="settingForm.get('maxSpaceRemove')?.invalid && settingForm.get('maxSpaceRemove')?.touched"
+              >
+                Le maximun du dépôt à rétenir est obligatoire.
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- LOGO -->
+        <!-- ========================= -->
+
+        <div class="form-section">
+
+          <div class="form-section-title">
+
+            <div class="section-icon">
+              <i class="fas fa-image"></i>
+            </div>
+
+            <div>
+              <h5 class="mb-1">Logo de l'application</h5>
+              <p class="text-muted mb-0">
+                Importez et prévisualisez le logo de votre application.
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="row g-4 align-items-start">
+
+            <!-- Upload -->
+            <div class="col-12 col-lg-6">
+
+              <label for="logo" class="form-label fw-semibold">
+                Logo
+              </label>
+
+              <div class="upload-box">
+
+                <div class="upload-icon">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+
+                <div class="flex-grow-1">
+
+                  <label for="logo" class="upload-label">
+                    Sélectionner un fichier
+                  </label>
+
+                  <p class="text-muted small mb-2">
+                    Choisissez une image pour le logo de l'application.
+                  </p>
+
+                  <input
+                    id="logo"
+                    type="file"
+                    class="form-control"
+                    accept="image/*"
+                    (change)="onFileSelected($event)"
+                  />
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- Dimensions -->
+            <div class="col-12 col-lg-6">
+
+              <div class="logo-dimensions-card">
+
+                <div class="dimensions-header">
+                  <i class="fas fa-expand-arrows-alt me-2"></i>
+                  Dimensions du logo
+                </div>
+
+                <div class="row g-3">
+
+                  <!-- Largeur -->
+                  <div class="col-6">
+
+                    <label for="width" class="form-label fw-semibold">
+                      Largeur
+                    </label>
+
+                    <div class="input-group settings-input-group">
+
+                      <span class="input-group-text">
+                        <i class="fas fa-arrows-alt-h"></i>
+                      </span>
+
+                      <input
+                        id="width"
+                        type="number"
+                        class="form-control"
+                        formControlName="width"
+                        min="1"
+                        [class.is-invalid]="settingForm.get('width')?.invalid && settingForm.get('width')?.touched"
+                      />
+
+                    </div>
+
+                    <div
+                      class="invalid-feedback d-block"
+                      *ngIf="settingForm.get('width')?.invalid && settingForm.get('width')?.touched"
+                    >
+                      La largeur du logo est obligatoire.
+                    </div>
+
+                  </div>
+
+
+                  <!-- Hauteur -->
+                  <div class="col-6">
+
+                    <label for="height" class="form-label fw-semibold">
+                      Hauteur
+                    </label>
+
+                    <div class="input-group settings-input-group">
+
+                      <span class="input-group-text">
+                        <i class="fas fa-arrows-alt-v"></i>
+                      </span>
+
+                      <input
+                        id="height"
+                        type="number"
+                        class="form-control"
+                        formControlName="height"
+                        min="1"
+                        [class.is-invalid]="settingForm.get('height')?.invalid && settingForm.get('height')?.touched"
+                      />
+
+                    </div>
+
+                    <div
+                      class="invalid-feedback d-block"
+                      *ngIf="settingForm.get('height')?.invalid && settingForm.get('height')?.touched"
+                    >
+                      La hauteur du logo est obligatoire.
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- Prévisualisation -->
+          <div
+            class="logo-preview-wrapper mt-4"
+            *ngIf="logoPreview"
+          >
+
+            <div class="preview-header">
+
+              <div>
+                <h6 class="mb-1 fw-semibold">
+                  <i class="fas fa-eye me-2 text-primary"></i>
+                  Aperçu du logo
+                </h6>
+
+                <small class="text-muted">
+                  Prévisualisation selon les dimensions sélectionnées.
+                </small>
+              </div>
+
+            </div>
+
+            <div class="logo-preview">
+
+              <img
+                [src]="'http://127.0.0.1:8080/uploads/' + logoPreview"
+                [style.width.px]="settingForm.get('width')?.value"
+                [style.height.px]="settingForm.get('height')?.value"
+                alt="Aperçu du logo"
+              />
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- ACTIONS -->
+        <!-- ========================= -->
+
+        <div class="settings-footer">
+
+          <div class="footer-info">
+            <i class="fas fa-info-circle me-2"></i>
+            Les champs marqués d'un <span class="text-danger">*</span> sont obligatoires.
+          </div>
+
+          <button
+            class="btn btn-primary btn-lg px-4"
+            type="submit"
+            [disabled]="settingForm.invalid"
+          >
+            <i
+              class="fas me-2"
+              [class.fa-save]="currentSettingId"
+              [class.fa-plus]="!currentSettingId"
+            ></i>
+
+            {{ currentSettingId ? 'Mettre à jour' : 'Créer les paramètres' }}
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- ========================= -->
+  <!-- MODAL INFORMATION -->
+  <!-- ========================= -->
+
+  <div
+    class="modal fade"
+    id="infoModal"
+    tabindex="-1"
+    aria-labelledby="infoModalLabel"
+    aria-hidden="true"
+  >
+
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+      <div class="modal-content border-0 shadow-lg">
+
+        <div class="modal-header border-0">
+
+          <h5
+            class="modal-title fw-semibold"
+            id="infoModalLabel"
+          >
+            <i class="fas fa-check-circle text-success me-2"></i>
+            Information
+          </h5>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Fermer"
+          ></button>
+
+        </div>
+
+
+        <div class="modal-body text-center py-4">
+
+          <div class="success-icon mb-3">
+            <i class="fas fa-check"></i>
+          </div>
+
+
+          <div *ngIf="statusInfo">
+
+            <h5 class="fw-semibold mb-2">
+              Paramètres enregistrés
+            </h5>
+
+            <p class="text-muted mb-0">
+              Les paramètres de l'application ont été enregistrés avec succès.
+            </p>
+
+          </div>
+
+
+          <div *ngIf="!statusInfo">
+
+            <h5 class="fw-semibold mb-2">
+              Paramètres mis à jour
+            </h5>
+
+            <p class="text-muted mb-0">
+              Les paramètres de l'application ont été modifiés avec succès.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer border-0 justify-content-center">
+
+          <button
+            type="button"
+            class="btn btn-success px-4"
+            data-bs-dismiss="modal"
+          >
+            <i class="fas fa-check me-2"></i>
+            Fermer
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

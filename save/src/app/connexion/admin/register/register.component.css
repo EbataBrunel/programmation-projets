@@ -1,0 +1,608 @@
+/* ==============================
+REGISTER PAGE
+============================== */
+
+.register-page {
+min-height: 100vh;
+display: flex;
+
+background: #f5f7fb;
+
+font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* ==============================
+LEFT DECORATION
+============================== */
+
+.register-decoration {
+position: relative;
+
+width: 45%;
+min-height: 100vh;
+
+overflow: hidden;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+background:
+linear-gradient(
+135deg,
+#111827 0%,
+#1e293b 50%,
+#312e81 100%
+);
+}
+
+.decoration-content {
+position: relative;
+z-index: 2;
+
+max-width: 440px;
+
+padding: 40px;
+
+color: white;
+}
+
+/* ==============================
+BRAND
+============================== */
+
+.brand-mark {
+display: flex;
+gap: 7px;
+}
+
+.brand-dot {
+width: 12px;
+height: 12px;
+
+border-radius: 50%;
+
+background: white;
+}
+
+.brand-dot:nth-child(2) {
+opacity: .6;
+}
+
+.brand-dot:nth-child(3) {
+opacity: .3;
+}
+
+/* ==============================
+TEXT
+============================== */
+
+.decoration-content h1 {
+margin: 30px 0 15px;
+
+font-size: 46px;
+font-weight: 700;
+
+letter-spacing: -1px;
+}
+
+.decoration-content > p {
+margin: 0;
+
+color: rgba(255, 255, 255, .72);
+
+font-size: 17px;
+line-height: 1.7;
+}
+
+/* ==============================
+FEATURES
+============================== */
+
+.register-features {
+margin-top: 45px;
+
+display: flex;
+flex-direction: column;
+
+gap: 22px;
+}
+
+.feature-item {
+display: flex;
+align-items: center;
+
+gap: 15px;
+}
+
+.feature-icon {
+width: 42px;
+height: 42px;
+
+flex-shrink: 0;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+border-radius: 11px;
+
+background: rgba(255, 255, 255, .09);
+
+color: white;
+
+font-size: 18px;
+}
+
+.feature-item strong {
+display: block;
+
+margin-bottom: 3px;
+
+font-size: 14px;
+font-weight: 600;
+}
+
+.feature-item span {
+color: rgba(255, 255, 255, .55);
+
+font-size: 12px;
+}
+
+/* ==============================
+DECORATIVE CIRCLES
+============================== */
+
+.decoration-shape {
+position: absolute;
+
+border-radius: 50%;
+
+border: 1px solid rgba(255, 255, 255, .08);
+}
+
+.register-shape-1 {
+width: 450px;
+height: 450px;
+
+right: -280px;
+bottom: -200px;
+}
+
+.register-shape-2 {
+width: 300px;
+height: 300px;
+
+left: -200px;
+top: -160px;
+}
+
+/* ==============================
+RIGHT CONTENT
+============================== */
+
+.register-content {
+width: 55%;
+min-height: 100vh;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+padding: 40px 25px;
+}
+
+/* ==============================
+CARD
+============================== */
+
+.register-card {
+width: 100%;
+max-width: 650px;
+
+padding: 42px 45px 30px;
+
+background: #ffffff;
+
+border-radius: 22px;
+
+box-shadow:
+0 20px 60px rgba(15, 23, 42, .08);
+}
+
+/* ==============================
+HEADER
+============================== */
+
+.register-header {
+text-align: center;
+
+margin-bottom: 35px;
+}
+
+.register-icon {
+width: 55px;
+height: 55px;
+
+margin: 0 auto 17px;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+border-radius: 15px;
+
+background: #eef2ff;
+
+color: #4f46e5;
+
+font-size: 23px;
+}
+
+.register-header h2 {
+margin: 0 0 8px;
+
+color: #111827;
+
+font-size: 28px;
+font-weight: 700;
+}
+
+.register-header p {
+margin: 0;
+
+color: #94a3b8;
+
+font-size: 14px;
+}
+
+/* ==============================
+FORM ROW
+============================== */
+
+.register-row {
+display: grid;
+
+grid-template-columns: 1fr 1fr;
+
+gap: 18px;
+}
+
+/* ==============================
+INPUTS
+============================== */
+
+.input-group-modern {
+margin-bottom: 20px;
+}
+
+.input-group-modern label {
+display: block;
+
+margin-bottom: 8px;
+
+color: #334155;
+
+font-size: 13px;
+font-weight: 600;
+}
+
+.input-wrapper {
+position: relative;
+}
+
+.input-wrapper i {
+position: absolute;
+
+left: 16px;
+top: 50%;
+
+transform: translateY(-50%);
+
+color: #94a3b8;
+
+font-size: 17px;
+
+z-index: 2;
+
+pointer-events: none;
+}
+
+.input-wrapper input {
+width: 100%;
+height: 52px;
+
+box-sizing: border-box;
+
+padding: 0 15px 0 46px;
+
+border: 1px solid #e2e8f0;
+
+border-radius: 11px;
+
+outline: none;
+
+background: #f8fafc;
+
+color: #1e293b;
+
+font-size: 13px;
+
+transition: all .2s ease;
+}
+
+.input-wrapper input::placeholder {
+color: #a0aec0;
+}
+
+.input-wrapper input:focus {
+border-color: #6366f1;
+
+background: #ffffff;
+
+box-shadow:
+0 0 0 4px rgba(99, 102, 241, .10);
+}
+
+.input-wrapper input:focus ~ i {
+color: #6366f1;
+}
+
+/* ==============================
+MESSAGES
+============================== */
+
+.register-message {
+display: flex;
+align-items: center;
+
+gap: 10px;
+
+padding: 12px 14px;
+
+margin: 5px 0 20px;
+
+border-radius: 10px;
+
+font-size: 13px;
+}
+
+.register-error {
+background: #fef2f2;
+
+color: #dc2626;
+}
+
+.register-success {
+background: #f0fdf4;
+
+color: #16a34a;
+}
+
+.register-message i {
+font-size: 17px;
+}
+
+/* ==============================
+BUTTON
+============================== */
+
+.register-button {
+width: 100%;
+height: 54px;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+gap: 12px;
+
+margin-top: 5px;
+
+border: none;
+
+border-radius: 12px;
+
+background:
+linear-gradient(
+135deg,
+#6366f1,
+#4f46e5
+);
+
+color: white;
+
+font-size: 14px;
+font-weight: 600;
+
+cursor: pointer;
+
+box-shadow:
+0 8px 20px rgba(79, 70, 229, .22);
+
+transition: all .2s ease;
+}
+
+.register-button:hover:not(:disabled) {
+transform: translateY(-1px);
+
+box-shadow:
+0 12px 25px rgba(79, 70, 229, .30);
+}
+
+.register-button:disabled {
+opacity: .5;
+
+cursor: not-allowed;
+}
+
+.register-button i {
+font-size: 17px;
+}
+
+/* ==============================
+LOGIN LINK
+============================== */
+
+.login-section {
+text-align: center;
+
+margin-top: 28px;
+padding-top: 24px;
+
+border-top: 1px solid #eef2f7;
+
+color: #94a3b8;
+
+font-size: 13px;
+}
+
+.login-section a {
+display: block;
+
+margin-top: 7px;
+
+color: #4f46e5;
+
+font-weight: 600;
+
+text-decoration: none;
+}
+
+.login-section a:hover {
+text-decoration: underline;
+}
+
+/* ==============================
+FOOTER
+============================== */
+
+.register-footer {
+display: flex;
+
+justify-content: space-between;
+
+gap: 15px;
+
+margin-top: 28px;
+
+color: #a1a1aa;
+
+font-size: 11px;
+}
+
+.register-footer div {
+display: flex;
+
+gap: 7px;
+}
+
+.register-footer a {
+color: #94a3b8;
+
+text-decoration: none;
+}
+
+.register-footer a:hover {
+color: #6366f1;
+}
+
+/* ==============================
+TABLET
+============================== */
+
+@media (max-width: 1000px) {
+
+.register-decoration {
+width: 40%;
+}
+
+.register-content {
+width: 60%;
+}
+
+.register-card {
+padding: 35px 30px 25px;
+}
+
+.decoration-content h1 {
+font-size: 38px;
+}
+
+}
+
+/* ==============================
+MOBILE
+============================== */
+
+@media (max-width: 800px) {
+
+.register-decoration {
+display: none;
+}
+
+.register-content {
+width: 100%;
+min-height: 100vh;
+
+padding: 20px;
+
+}
+
+.register-card {
+max-width: 650px;
+
+padding: 35px 25px 25px;
+
+border-radius: 18px;
+
+box-shadow:
+  0 15px 40px rgba(15, 23, 42, .07);
+
+}
+
+}
+
+/* ==============================
+SMALL MOBILE
+============================== */
+
+@media (max-width: 550px) {
+
+.register-content {
+padding: 10px;
+}
+
+.register-card {
+padding: 30px 20px 20px;
+
+box-shadow: none;
+
+}
+
+.register-header h2 {
+font-size: 24px;
+}
+
+.register-row {
+grid-template-columns: 1fr;
+
+gap: 0;
+
+
+}
+
+.input-group-modern {
+margin-bottom: 17px;
+}
+
+.register-footer {
+flex-direction: column;
+
+align-items: center;
+
+text-align: center;
+
+}
+
+}

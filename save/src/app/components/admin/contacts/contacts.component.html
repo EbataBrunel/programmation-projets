@@ -1,0 +1,301 @@
+
+    <div class="container-fluid px-4">
+      <h2 class="mt-4 {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+        <span class="page-title-icon">
+          <i class="fas fa-address-book me-2"></i>
+        </span>
+        Discussion
+      </h2>
+      <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item">
+          <a routerLink="/dashboard" class="text-decoration {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+            Tableau de bord
+          </a>
+          </li>
+        <li class="breadcrumb-item active {{ setting.textColor }}" *ngIf="setting$ | async as setting">
+          Contacts
+        </li>
+      </ol>
+      <div class="card mb-4">
+        <div class="card-header">
+          <h4 class="mb-1 fw-semibold">
+            <i class="fas fa-table me-1"></i>
+            Contacts
+          </h4>
+        </div>
+        <div class="card-body">
+
+          <div class="card border-0 shadow-sm">
+
+            <div class="container-fluid py-4">
+              <!-- En-tête -->
+              <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <!-- row -->
+                <div class="container-fluid py-4">
+
+                  <!-- Résumé -->
+                  <div
+                    *ngIf="totalContactStatus > 0"
+                    class="alert alert-success d-flex align-items-center justify-content-between shadow-sm border-0 rounded-3 mb-4">
+
+                    <div class="d-flex align-items-center">
+                      <div class="notification-icon me-3">
+                        <i class="fa fa-envelope"></i>
+                      </div>
+
+                      <div>
+                        <h6 class="mb-0 fw-bold">
+                          Nouveaux messages
+                        </h6>
+
+                        <small class="text-muted">
+                          Vous avez reçu
+                          <span class="badge bg-success rounded-pill">
+                            {{ totalContactStatus }}
+                          </span>
+                          message(s) non lu(s).
+                        </small>
+                      </div>
+                    </div>
+
+                  </div>
+
+
+                  <!-- Timeline -->
+                  <div class="contact-timeline">
+
+                    <div
+                      class="timeline-day"
+                      *ngFor="let item of groupedContacts">
+
+                      <!-- Date -->
+                      <div class="timeline-date">
+
+                        <span
+                          class="date-badge today"
+                          *ngIf="isToday2(item.date)">
+
+                          <i class="fa-solid fa-calendar-day me-2"></i>
+                          Aujourd'hui
+
+                        </span>
+
+                        <span
+                          class="date-badge"
+                          *ngIf="!isToday2(item.date)">
+
+                          <i class="fa-solid fa-calendar-days me-2"></i>
+                          {{ item.date }}
+
+                        </span>
+
+                      </div>
+
+
+                      <!-- Messages -->
+                      <div
+                        class="timeline-message"
+                        *ngFor="let contact of item.contacts">
+
+                        <!-- Ligne verticale -->
+                        <div class="timeline-line"></div>
+
+
+                        <!-- Icône -->
+                        <div class="message-icon">
+
+                          <i class="fa fa-envelope"></i>
+
+                        </div>
+
+
+                        <!-- Carte -->
+                        <div
+                          class="message-card"
+                          [class.unread]="contact.status == 0">
+
+                          <!-- Header -->
+                          <div class="message-header">
+
+                            <div class="sender-info">
+
+                              <!-- Avatar -->
+                              <div class="sender-avatar">
+
+                                {{ contact.firstName ? contact.firstName.charAt(0).toUpperCase() : '' }}
+                                {{ contact.lastName ? contact.lastName.charAt(0).toUpperCase() : '' }}
+
+                              </div>
+
+
+                              <div>
+
+                                <h6 class="sender-name mb-1">
+
+                                  {{ contact.lastName | uppercase }}
+                                  {{ contact.firstName | titlecase }}
+
+                                </h6>
+
+                                <div class="message-time">
+
+                                  <i class="fa-solid fa-clock me-1"></i>
+
+                                  {{ contact.createdAt | date:"HH:mm" }}
+
+                                </div>
+
+                              </div>
+
+                            </div>
+
+
+                            <!-- Statut -->
+                            <span
+                              *ngIf="contact.status == 0"
+                              class="status-badge unread-badge">
+
+                              <i class="fa fa-circle me-1"></i>
+                              Non lu
+
+                            </span>
+
+                            <span
+                              *ngIf="contact.status == 1"
+                              class="status-badge read-badge">
+
+                              <i class="fa fa-check me-1"></i>
+                              Lu
+
+                            </span>
+
+                          </div>
+
+
+                          <!-- Message -->
+                          <div class="message-content">
+
+                            <div class="message-label">
+
+                              <i class="fa-solid fa-comment-dots message-icon"></i>
+                              Message
+
+                            </div>
+
+                            <p class="message-text">
+                              {{ contact.message }}
+                            </p>
+
+                          </div>
+
+
+                          <!-- Footer -->
+                          <div class="message-footer">
+
+                            <button
+                              type="button"
+                              class="btn btn-primary btn-sm action-btn"
+                              (click)="openDetail(contact.publicId!)">
+
+                              <i class="fa fa-eye me-1"></i>
+                              Voir le message
+
+                            </button>
+
+
+                            <button
+                              *ngIf="(isSupAdmin$ | async) || (isAdmin$ | async)"
+                              type="button"
+                              class="btn btn-outline-danger btn-sm action-btn"
+                              (click)="openDeleteModal(contact)">
+
+                              <i class="fa fa-trash me-1"></i>
+                              Supprimer
+
+                            </button>
+
+                          </div>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+              <!-- start detail modal -->
+              <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                  <div class="modal-content">
+                    <div class="modal-header bg-primary">
+                      <h5 class="modal-title">
+                        Détail du contact
+                      </h5>
+                    </div>
+
+                    <div class="modal-body">
+                      <div class="panel-body">
+                        <div>
+                          <h4 class="text-primary"><strong>{{ contactLastname|uppercase }} {{ contactFirstname }}</strong></h4>
+                          <h5><strong><i class="fa fa-phone"></i> {{ contactPhone }}</strong></h5>
+                          <p>
+                            {{ contactMessage }}
+                          </p>
+                          <em class="pull-right">{{ contactEmail }}</em>
+                          <br>
+                          <a class="btn btn-primary btn-xs"
+                            [href]="'https://mail.google.com/mail/?view=cm&fs=1'
+                                                                  + '&to=' + contactEmail
+                                                                  + '&cc=admin@site.com'
+                                                                  + '&su=Réponse'
+                                                                  + '&body=Bonjour,'"
+                                              target="_blank">
+                                              Répondre via Gmail
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal"> Fermer </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- end detail modal -->
+
+               <!-- start delete modale -->
+                <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+                  <div class="modal-dialog modal-dialog-centered modal-sm">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title">Avertissement</h5>
+                      </div>
+                      <div class="modal-body">
+                        <p class="text-center">Voulez-vous vraiment supprimer ce contact ? </p>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal"> Fermer </button>
+                        <button class="btn btn-danger btn-sm" (click)="deleteContact(selectedContact.publicId)"><i class="fa fa-trash"></i> Supprimer</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              <!-- end delete modale -->
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
